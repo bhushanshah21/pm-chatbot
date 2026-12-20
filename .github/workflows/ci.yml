@@ -41,6 +41,22 @@ jobs:
           psql "$PM_ADVISOR_TEST_ADMIN_DSN" -c "DROP ROLE pm_owner, pm_pipeline, pm_chatbot, pm_access"
           PM_ADVISOR_TEST_ADMIN_DSN=postgresql://ci_admin:ci_admin@localhost:5432/postgres pytest -q
 
+  ingest-eval:
+    # Step 2 scorecard on the 39 sample PDFs, no database needed:
+    # every file must land on the right project and contract.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - name: Read, classify and match the sample PDFs
+        run: |
+          pm-advisor-ingest testdata/sample-pdfs \
+            --projects testdata/sample-pdfs/manifest-csv/projects.csv \
+            --manifest testdata/sample-pdfs/manifest.json
+
   bicep:
     runs-on: ubuntu-latest
     steps:

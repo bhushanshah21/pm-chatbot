@@ -18,6 +18,7 @@ import shutil
 import socket
 import subprocess
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
@@ -80,9 +81,13 @@ def server_dsn():
         shutil.rmtree(data, ignore_errors=True)
 
 
-@pytest.fixture(scope="session")
-def database(server_dsn):
-    """A fresh database with migrations applied and one login per service role."""
+@contextmanager
+def fresh_database(server_dsn):
+    """A new database with migrations applied and one login per service role.
+
+    Yields {role: dsn} for pm_pipeline, pm_chatbot, pm_access and admin, and
+    drops the database and logins afterwards.
+    """
     suffix = secrets.token_hex(4)
     dbname = f"pm_advisor_test_{suffix}"
     logins = {role: (f"t_{suffix}_{role}", secrets.token_urlsafe(18))
@@ -108,6 +113,20 @@ def database(server_dsn):
             admin.execute(sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(sql.Identifier(dbname)))
             for user, _ in logins.values():
                 admin.execute(sql.SQL("DROP ROLE IF EXISTS {}").format(sql.Identifier(user)))
+
+
+@pytest.fixture(scope="session")
+def database(server_dsn):
+    """The shared database: schema plus the sample ground truth (see seeded)."""
+    with fresh_database(server_dsn) as dsns:
+        yield dsns
+
+
+@pytest.fixture
+def empty_database(server_dsn):
+    """A database of its own for one test, with the schema and no data."""
+    with fresh_database(server_dsn) as dsns:
+        yield dsns
 
 
 @pytest.fixture(scope="session")

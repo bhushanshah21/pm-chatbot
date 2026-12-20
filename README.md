@@ -5,7 +5,8 @@ contract and change order PDFs, with every figure cited and every answer
 limited to the projects Simplifier says the PM can see.
 
 The design is in the Claude Doc *PM Advisor: document ingestion design*. This
-repository follows its build plan; **step 1, Foundation**, is what is here.
+repository follows its build plan: **step 1, Foundation** and **step 2, read
+and sort** are here.
 
 ## Step 1: Foundation
 
@@ -20,12 +21,60 @@ projects with zero leaks.
 | Migration runner | `src/pm_advisor/db/migrate.py` |
 | Per-request access scope | `src/pm_advisor/db/session.py` |
 | Sample ground-truth loader | `src/pm_advisor/seed/load_manifest.py` |
-| Eval harness (access suite now; scorers for later steps) | `src/pm_advisor/evals/` |
+| Eval harness (access suite; matching and table scores from step 2) | `src/pm_advisor/evals/` |
 | Tests | `tests/` |
 | Sample data: 39 fictional PDFs and their ground truth | `testdata/sample-pdfs/` |
 
 Everything in `testdata/` is made up for testing. Real documents never go in
 this repository.
+
+## Step 2: Read, sort and match
+
+Done when all 39 sample PDFs land on the right project and contract. They do:
+39 of 39 are matched automatically, with 0 in review and 0 on a wrong
+project, and every schedule of values and change order line table reads back
+with the manifest's line count and amounts (241 of 241).
+
+Pipeline stages 2 to 4 from the design, reading a folder laid out like the
+SharePoint library (SharePoint sync is step 8):
+
+| Stage | What it does | Where |
+|---|---|---|
+| 2 Text and layout | Text layer per page, footer removed, tables per page and joined across pages. A page with no text goes to review; no OCR. | `src/pm_advisor/ingest/textlayer.py` |
+| 3 Classify | Project summary, subcontract (layout A), work order (layout B) or change order, from the title on page 1 and the folder and file name. | `src/pm_advisor/ingest/classify.py` |
+| 4 Match | Project from the path and from page 1; a change order's contract; duplicates. | `src/pm_advisor/ingest/matching.py` |
+| Record | `pm.documents` and `pm.ingest_runs`; `pm.review_queue` lists what waits. | `src/pm_advisor/ingest/store.py`, `db/migrations/0006_*` |
+| Score | Matching, classification and line tables against `manifest.json`. | `src/pm_advisor/evals/matching.py` |
+
+A file goes live (status `matched`) only when the path and page 1 name the
+same known project, and for contracts and change orders, the same document
+number when the file name has one. Anything else goes to review with its
+reasons and up to three candidate projects, and its `project_id` stays empty
+so row-level security hides it from every reader:
+
+- path and text name different projects (a file in the wrong folder);
+- the file name has another contract or change order number than page 1;
+- no project number in the path, or none on page 1 (fuzzy candidates only);
+- a project that is not on the known list;
+- the title contradicts the folder, or there is no recognised title;
+- a second file with the same contract or change order number;
+- a change order pointing at another project's contract;
+- a page with no text, or a file that can't be read (quarantined).
+
+A change order whose contract is not matched yet waits in `pending_link`
+with its project set, and links on a later run. Reruns are safe: the same
+file and path add nothing, a file moved to another folder is matched again,
+and published or reviewer-confirmed documents are never touched.
+
+```bash
+# Dry run with the scorecard, no database
+pm-advisor-ingest testdata/sample-pdfs \
+  --projects testdata/sample-pdfs/manifest-csv/projects.csv \
+  --manifest testdata/sample-pdfs/manifest.json
+
+# Record in the database
+pm-advisor-ingest DIR --dsn postgresql://<pipeline login>@host/pm_advisor --projects projects.csv
+```
 
 ## How access works
 
@@ -83,6 +132,17 @@ pm-advisor-evals   --dsn postgresql://<chatbot login>@host/pm_advisor
 ```
 
 ## Known limits to handle in later steps
+
+- **Document numbers follow the sample.** `PRJ-2401`, `SC-2401-01` and
+  `CO-2401-003` are the patterns in `src/pm_advisor/ingest/ids.py`. The real
+  library's numbering, and whether its folders carry project numbers, are
+  still open questions; change the patterns there once they are known.
+- **The known project list is a CSV.** It stands in for Simplifier's project
+  list endpoint, which is still to be confirmed.
+- **No LLM tie-breaker yet.** Classification ties go to review. The fuzzy
+  match is a simple word overlap that only ranks candidates for a reviewer.
+- **Page text is kept in `ingest_runs.output`.** Fine for the sample; at
+  scale it belongs in Blob Storage next to the PDF.
 
 - **The chatbot login can set its own scope.** `app.allowed_projects` is a
   session setting, so any SQL the chatbot login runs could change it. That is
