@@ -1,0 +1,36 @@
+co_number,item,description,quantity,unit,unit_price,amount
+CO-2401-001,1,Over-excavation and off-haul of unsuitable soils,1850,CY,38.00,70300.00
+CO-2401-001,2,Import and place structural fill,1850,CY,42.50,78625.00
+CO-2401-001,3,Additional geotechnical testing and observation,1,LS,6400,6400.00
+CO-2401-002,1,"400A panelboard, feeders and terminations",1,LS,48200,48200.00
+CO-2401-002,2,Isolated-ground receptacle circuits,24,EA,685,16440.00
+CO-2401-002,3,RF shielding coordination,32,HR,145,4640.00
+CO-2401-003,1,Delete specified packaged rooftop units,4,EA,-61500,-246000.00
+CO-2401-003,2,Furnish and install VRF system with DOAS,1,LS,198750,198750.00
+CO-2402-001,1,Remove and replace corroded metal deck,6200,SF,9.75,60450.00
+CO-2402-001,2,Additional crane days,3,DAY,2850,8550.00
+CO-2402-002,1,Horn/strobe notification devices,38,EA,412,15656.00
+CO-2402-002,2,Duct smoke detectors,6,EA,1180,7080.00
+CO-2402-002,3,Panel reprogramming and re-test,1,LS,3250,3250.00
+CO-2402-003,1,Premium-time labor,640,HR,58.00,37120.00
+CO-2402-003,2,Additional supervision,80,HR,92.00,7360.00
+CO-2403-001,1,Wide-flange material escalation,312,TON,186.00,58032.00
+CO-2403-002,1,Mezzanine structural steel,48,TON,4150,199200.00
+CO-2403-002,2,Composite metal deck,5600,SF,7.20,40320.00
+CO-2403-002,3,Additional erection crane days,4,DAY,3100,12400.00
+CO-2403-003,1,LED high-bay fixtures,220,EA,465,102300.00
+CO-2403-003,2,Credit for specified fixtures,220,EA,-310,-68200.00
+CO-2403-003,3,Networked lighting controls,1,LS,21600,21600.00
+CO-2403-004,1,Hydraulic dock levelers,6,EA,9875,59250.00
+CO-2403-004,2,Insulated overhead sectional doors,6,EA,7420,44520.00
+CO-2403-004,3,Dock seals,6,EA,1960,11760.00
+CO-2404-001,1,Additional hold-down assemblies,312,EA,86,26832.00
+CO-2404-001,2,Framing labor for revised nailing,420,HR,74,31080.00
+CO-2404-002,1,Dual-pane low-E glazing upgrade,8400,SF,6.85,57540.00
+CO-2404-003,1,Delete kitchen fixtures and rough-in,1,LS,-38600,-38600.00
+CO-2404-003,2,Restocking charge for purchased fixtures,1,LS,2150,2150.00
+CO-2405-001,1,16 in. butterfly valves with actuators,2,EA,14800,29600.00
+CO-2405-001,2,Temporary bypass pumping,5,DAY,3450,17250.00
+CO-2405-001,3,Pipefitter labor,96,HR,118,11328.00
+CO-2405-002,1,Industrial firewall appliances,2,EA,8950,17900.00
+CO-2405-002,2,Configuration and penetration testing,64,HR,165,10560.00

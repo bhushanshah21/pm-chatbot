@@ -1,0 +1,173 @@
+contract_number,item,description,quantity,unit,unit_price,amount
+SC-2401-01,01,Mobilization and bonds,1,LS,37350,37350
+SC-2401-01,02,Erosion control and SWPPP,1,LS,49800,49800
+SC-2401-01,03,Clearing and demolition,1,LS,99600,99600
+SC-2401-01,04,Mass excavation,1,LS,273900,273900
+SC-2401-01,05,Structural fill and compaction,1,LS,224100,224100
+SC-2401-01,06,Storm drainage system,1,LS,186750,186750
+SC-2401-01,07,Sanitary sewer,1,LS,124500,124500
+SC-2401-01,08,Domestic and fire water lines,1,LS,112050,112050
+SC-2401-01,09,Fine grading,1,LS,74700,74700
+SC-2401-01,10,Aggregate base for paving,1,LS,62250,62250
+SC-2401-02,01,Mobilization,1,LS,59600,59600
+SC-2401-02,02,Spread and continuous footings,1,LS,536400,536400
+SC-2401-02,03,Grade beams and pile caps,1,LS,357600,357600
+SC-2401-02,04,Slab on grade,1,LS,655600,655600
+SC-2401-02,05,Elevated slabs and decks,1,LS,596000,596000
+SC-2401-02,06,Columns and shear walls,1,LS,476800,476800
+SC-2401-02,07,Reinforcing steel,1,LS,238400,238400
+SC-2401-02,08,"Finishing, curing and sealing",1,LS,59600,59600
+SC-2401-03,01,Mobilization and submittals,1,LS,48200,48200
+SC-2401-03,02,Underground conduit and duct bank,1,LS,192800,192800
+SC-2401-03,03,Service entrance and switchgear,1,LS,433800,433800
+SC-2401-03,04,Branch power distribution,1,LS,530200,530200
+SC-2401-03,05,Lighting fixtures and controls,1,LS,482000,482000
+SC-2401-03,06,Low-voltage rough-in,1,LS,241000,241000
+SC-2401-03,07,Fire alarm interface,1,LS,120500,120500
+SC-2401-03,08,Generator and transfer switch,1,LS,241000,241000
+SC-2401-03,09,Testing and commissioning,1,LS,120500,120500
+SC-2401-04,01,Mobilization and submittals,1,LS,65300,65300
+SC-2401-04,02,Rooftop air handling units,1,LS,783600,783600
+SC-2401-04,03,Ductwork and air distribution,1,LS,653000,653000
+SC-2401-04,04,Hydronic piping,1,LS,391800,391800
+SC-2401-04,05,Domestic water and waste piping,1,LS,522400,522400
+SC-2401-04,06,Plumbing fixtures,1,LS,326500,326500
+SC-2401-04,07,Controls and BAS,1,LS,326500,326500
+SC-2401-04,08,"Test, adjust and balance",1,LS,130600,130600
+SC-2401-04,09,Commissioning and training,1,LS,65300,65300
+SC-2402-01,01,Mobilization and safety,1,LS,45520,45520
+SC-2402-01,02,Tear-off and disposal,1,LS,204840,204840
+SC-2402-01,03,Tapered insulation,1,LS,250360,250360
+SC-2402-01,04,"TPO membrane, 80 mil",1,LS,386920,386920
+SC-2402-01,05,Sheet metal flashing and coping,1,LS,159320,159320
+SC-2402-01,06,Roof drains and overflow scuppers,1,LS,56900,56900
+SC-2402-01,07,Warranty and inspections,1,LS,34140,34140
+SC-2402-02,01,Mobilization,1,LS,32850,32850
+SC-2402-02,02,Metal stud framing,1,LS,427050,427050
+SC-2402-02,03,"Gypsum board, hang",1,LS,361350,361350
+SC-2402-02,04,"Tape and finish, Level 4",1,LS,295650,295650
+SC-2402-02,05,Acoustic ceilings,1,LS,361350,361350
+SC-2402-02,06,Acoustic insulation,1,LS,114975,114975
+SC-2402-02,07,Doors frames install,1,LS,49275,49275
+SC-2402-03,01,Design and permit drawings,1,LS,47040,47040
+SC-2402-03,02,Underground fire line and riser,1,LS,78400,78400
+SC-2402-03,03,Sprinkler mains and branch lines,1,LS,297920,297920
+SC-2402-03,04,Sprinkler heads,1,LS,109760,109760
+SC-2402-03,05,Fire alarm panel and devices,1,LS,172480,172480
+SC-2402-03,06,"Testing, inspection and fire marshal walk",1,LS,78400,78400
+SC-2403-01,01,Mobilization and bonds,1,LS,86250,86250
+SC-2403-01,02,Erosion control and SWPPP,1,LS,115000,115000
+SC-2403-01,03,Clearing and demolition,1,LS,230000,230000
+SC-2403-01,04,Mass excavation,1,LS,632500,632500
+SC-2403-01,05,Structural fill and compaction,1,LS,517500,517500
+SC-2403-01,06,Storm drainage system,1,LS,431250,431250
+SC-2403-01,07,Sanitary sewer,1,LS,287500,287500
+SC-2403-01,08,Domestic and fire water lines,1,LS,258750,258750
+SC-2403-01,09,Fine grading,1,LS,172500,172500
+SC-2403-01,10,Aggregate base for paving,1,LS,143750,143750
+SC-2403-02,01,Mobilization and bonds,1,LS,90101,90101
+SC-2403-02,02,Shop drawings and connection design,1,LS,135152,135152
+SC-2403-02,03,Area A - columns and base plates,1,LS,180202,180202
+SC-2403-02,04,Area A - girders and beams,1,LS,135152,135152
+SC-2403-02,05,Area A - open-web joists,1,LS,180202,180202
+SC-2403-02,06,"Area A - roof deck, 1.5 in. Type B",1,LS,135152,135152
+SC-2403-02,07,Area A - bracing and connections,1,LS,45051,45051
+SC-2403-02,08,Area B - columns and base plates,1,LS,180202,180202
+SC-2403-02,09,Area B - girders and beams,1,LS,135152,135152
+SC-2403-02,10,Area B - open-web joists,1,LS,180202,180202
+SC-2403-02,11,"Area B - roof deck, 1.5 in. Type B",1,LS,135152,135152
+SC-2403-02,12,Area B - bracing and connections,1,LS,45051,45051
+SC-2403-02,13,Area C - columns and base plates,1,LS,180202,180202
+SC-2403-02,14,Area C - girders and beams,1,LS,135152,135152
+SC-2403-02,15,Area C - open-web joists,1,LS,180202,180202
+SC-2403-02,16,"Area C - roof deck, 1.5 in. Type B",1,LS,135152,135152
+SC-2403-02,17,Area C - bracing and connections,1,LS,45051,45051
+SC-2403-02,18,Area D - columns and base plates,1,LS,180202,180202
+SC-2403-02,19,Area D - girders and beams,1,LS,135152,135152
+SC-2403-02,20,Area D - open-web joists,1,LS,180202,180202
+SC-2403-02,21,"Area D - roof deck, 1.5 in. Type B",1,LS,135152,135152
+SC-2403-02,22,Area D - bracing and connections,1,LS,45051,45051
+SC-2403-02,23,Area E - columns and base plates,1,LS,180202,180202
+SC-2403-02,24,Area E - girders and beams,1,LS,135152,135152
+SC-2403-02,25,Area E - open-web joists,1,LS,180202,180202
+SC-2403-02,26,"Area E - roof deck, 1.5 in. Type B",1,LS,135152,135152
+SC-2403-02,27,Area E - bracing and connections,1,LS,45051,45051
+SC-2403-02,28,Area F - columns and base plates,1,LS,180202,180202
+SC-2403-02,29,Area F - girders and beams,1,LS,135152,135152
+SC-2403-02,30,Area F - open-web joists,1,LS,180202,180202
+SC-2403-02,31,"Area F - roof deck, 1.5 in. Type B",1,LS,135152,135152
+SC-2403-02,32,Area F - bracing and connections,1,LS,45051,45051
+SC-2403-02,33,Moment frames at office,1,LS,90101,90101
+SC-2403-02,34,Canopies and dock overhangs,1,LS,90092,90092
+SC-2403-03,01,Mobilization,1,LS,102400,102400
+SC-2403-03,02,Footings and foundations,1,LS,716800,716800
+SC-2403-03,03,"Slab on grade, 7 inch",1,LS,1331200,1331200
+SC-2403-03,04,Tilt panel casting beds,1,LS,256000,256000
+SC-2403-03,05,"Tilt panels, form and pour",1,LS,1433600,1433600
+SC-2403-03,06,Panel erection and bracing,1,LS,614400,614400
+SC-2403-03,07,Embeds and reinforcing,1,LS,460800,460800
+SC-2403-03,08,Joint sealants and patching,1,LS,204800,204800
+SC-2403-04,01,Mobilization and submittals,1,LS,47800,47800
+SC-2403-04,02,Underground conduit and duct bank,1,LS,191200,191200
+SC-2403-04,03,Service entrance and switchgear,1,LS,430200,430200
+SC-2403-04,04,Branch power distribution,1,LS,525800,525800
+SC-2403-04,05,Lighting fixtures and controls,1,LS,478000,478000
+SC-2403-04,06,Low-voltage rough-in,1,LS,239000,239000
+SC-2403-04,07,Fire alarm interface,1,LS,119500,119500
+SC-2403-04,08,Generator and transfer switch,1,LS,239000,239000
+SC-2403-04,09,Testing and commissioning,1,LS,119500,119500
+SC-2403-05,01,"Hydraulic dock levelers, 7 x 8 ft, 45,000 lb",40,EA,9600,384000.00
+SC-2403-05,02,"Insulated overhead sectional doors, 9 x 10 ft",40,EA,7150,286000.00
+SC-2403-05,03,"Drive-in doors, 14 x 16 ft",4,EA,12400,49600.00
+SC-2403-05,04,Dock seals,40,EA,1850,74000.00
+SC-2403-05,05,Dock bumpers and LED dock lights,40,EA,545,21800.00
+SC-2403-05,06,Installation supervision,1,LS,21000,21000.00
+SC-2404-01,01,Mobilization,1,LS,95600,95600
+SC-2404-01,02,Mat foundation,1,LS,764800,764800
+SC-2404-01,03,Garage slab on grade,1,LS,573600,573600
+SC-2404-01,04,Podium columns and walls,1,LS,956000,956000
+SC-2404-01,05,Post-tensioned podium deck,1,LS,1434000,1434000
+SC-2404-01,06,Reinforcing and PT tendons,1,LS,669200,669200
+SC-2404-01,07,Stair and elevator cores,1,LS,286800,286800
+SC-2404-02,01,Mobilization,1,LS,78300,78300
+SC-2404-02,02,Level 2 framing,1,LS,783000,783000
+SC-2404-02,03,Level 3 framing,1,LS,743850,743850
+SC-2404-02,04,Level 4 framing,1,LS,743850,743850
+SC-2404-02,05,Level 5 framing,1,LS,704700,704700
+SC-2404-02,06,Roof trusses and sheathing,1,LS,469800,469800
+SC-2404-02,07,Shear walls and hold-downs,1,LS,391500,391500
+SC-2404-03,01,"Aluminum storefront system, thermally broken",6800,SF,96,652800.00
+SC-2404-03,02,Vinyl residential windows,412,EA,1840,758080.00
+SC-2404-03,03,Vinyl sliding patio doors,86,EA,3250,279500.00
+SC-2404-03,04,Entrance doors and hardware,8,EA,9800,78400.00
+SC-2404-03,05,Sealants and flashing,1,LS,68220,68220.00
+SC-2404-03,06,Field installation and hoisting,1,LS,125000,125000.00
+SC-2404-04,01,Mobilization and submittals,1,LS,45680,45680
+SC-2404-04,02,Underground waste and vent,1,LS,274080,274080
+SC-2404-04,03,Domestic water risers,1,LS,365440,365440
+SC-2404-04,04,Unit rough-in,1,LS,685200,685200
+SC-2404-04,05,Unit fixture trim,1,LS,456800,456800
+SC-2404-04,06,Water heaters and booster pumps,1,LS,228400,228400
+SC-2404-04,07,Retail and amenity plumbing,1,LS,159880,159880
+SC-2404-04,08,Testing and disinfection,1,LS,68520,68520
+SC-2405-01,01,"PLC control panels, NEMA 4X",6,EA,64500,387000.00
+SC-2405-01,02,"Instrumentation: flow, level and analyzers",1,LS,412000,412000.00
+SC-2405-01,03,"SCADA software, servers and HMI",1,LS,286000,286000.00
+SC-2405-01,04,Single-mode fiber network,4800,LF,18.75,90000.00
+SC-2405-01,05,Programming and integration,1240,HR,165,204600.00
+SC-2405-01,06,"Startup, cutover support and training",1,LS,106400,106400.00
+SC-2405-02,01,Mobilization and submittals,1,LS,54680,54680
+SC-2405-02,02,Temporary bypass and dewatering,1,LS,164040,164040
+SC-2405-02,03,Demolition of existing piping,1,LS,191380,191380
+SC-2405-02,04,Ductile iron process piping,1,LS,820200,820200
+SC-2405-02,05,Valves and actuators,1,LS,410100,410100
+SC-2405-02,06,"High-service pumps, furnish",1,LS,601480,601480
+SC-2405-02,07,Pump installation and alignment,1,LS,273400,273400
+SC-2405-02,08,Pipe supports and coatings,1,LS,136700,136700
+SC-2405-02,09,Testing and startup,1,LS,82020,82020
+SC-2405-03,01,Mobilization,1,LS,27360,27360
+SC-2405-03,02,Shop drawings and engineering,1,LS,45600,45600
+SC-2405-03,03,"Pre-engineered metal building, furnish",1,LS,383040,383040
+SC-2405-03,04,Building erection,1,LS,200640,200640
+SC-2405-03,05,Galvanized catwalks and stairs,1,LS,164160,164160
+SC-2405-03,06,Grating and handrail,1,LS,91200,91200

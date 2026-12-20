@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  database-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: postgres   # throwaway CI database
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PM_ADVISOR_TEST_ADMIN_DSN: postgresql://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - name: Tests as a superuser
+        run: pytest -v
+      - name: Tests as a non-superuser admin, like the Azure Flexible Server admin
+        run: |
+          # Azure's admin is not a superuser but may create allow-listed
+          # extensions. Emulate that: pre-install pgvector in template1 and
+          # use a fresh admin role with CREATEDB and CREATEROLE only.
+          psql "$PM_ADVISOR_TEST_ADMIN_DSN" -c "CREATE ROLE ci_admin LOGIN PASSWORD 'ci_admin' CREATEDB CREATEROLE"
+          psql "postgresql://postgres:postgres@localhost:5432/template1" -c "CREATE EXTENSION IF NOT EXISTS vector"
+          psql "$PM_ADVISOR_TEST_ADMIN_DSN" -c "DROP ROLE pm_owner, pm_pipeline, pm_chatbot, pm_access"
+          PM_ADVISOR_TEST_ADMIN_DSN=postgresql://ci_admin:ci_admin@localhost:5432/postgres pytest -q
+
+  bicep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and lint the Azure templates
+        run: |
+          az bicep install
+          az bicep build --file infra/main.bicep --stdout > /dev/null
+          az bicep lint --file infra/main.bicep
