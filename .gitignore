@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+.env
+*.env
+.pgdata/
+infra/*.parameters.json
+!infra/main.parameters.example.json

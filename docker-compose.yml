@@ -1,0 +1,10 @@
+# Local Postgres 16 with pgvector for the test suite:
+#   docker compose up -d db
+#   PM_ADVISOR_TEST_ADMIN_DSN=postgresql://postgres:postgres@127.0.0.1:5433/postgres pytest
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: postgres   # local throwaway database only
+    ports:
+      - "127.0.0.1:5433:5432"

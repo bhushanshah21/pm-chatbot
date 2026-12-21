@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "namePrefix": { "value": "pmadv" },
+    "environmentName": { "value": "dev" },
+    "postgresAdminObjectId": { "value": "<object id of the Entra group that administers the database>" },
+    "postgresAdminPrincipalName": { "value": "<that group's display name>" },
+    "postgresAdminPrincipalType": { "value": "Group" },
+    "serviceBusSku": { "value": "Standard" }
+  }
+}

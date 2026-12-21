@@ -1,0 +1,3142 @@
+{
+  "_note": "Ground truth for the SAMPLE PDF set. All names and figures are fictional.",
+  "general_contractor": {
+    "name": "Summit Peak Builders, Inc.",
+    "address": "1200 Alder Way, Suite 400, Portland, OR 97205",
+    "phone": "(503) 555-0100"
+  },
+  "pms": [
+    {
+      "pm_id": "PM-104",
+      "name": "Priya Raman",
+      "email": "priya.raman@summitpeak.example",
+      "phone": "(503) 555-0141"
+    },
+    {
+      "pm_id": "PM-117",
+      "name": "Marcus Ellery",
+      "email": "marcus.ellery@summitpeak.example",
+      "phone": "(503) 555-0157"
+    },
+    {
+      "pm_id": "PM-122",
+      "name": "Dana Whitfield",
+      "email": "dana.whitfield@summitpeak.example",
+      "phone": "(503) 555-0163"
+    }
+  ],
+  "project_executive": {
+    "pm_id": "PX-201",
+    "name": "Helena Brooks",
+    "email": "helena.brooks@summitpeak.example"
+  },
+  "access_map": {
+    "PM-104": [
+      "PRJ-2401",
+      "PRJ-2403"
+    ],
+    "PM-117": [
+      "PRJ-2402",
+      "PRJ-2405"
+    ],
+    "PM-122": [
+      "PRJ-2404"
+    ],
+    "PX-201": [
+      "PRJ-2401",
+      "PRJ-2402",
+      "PRJ-2403",
+      "PRJ-2404",
+      "PRJ-2405"
+    ]
+  },
+  "projects": [
+    {
+      "project_number": "PRJ-2401",
+      "name": "Harborview Medical Office Building",
+      "location": "2215 Pacific Avenue, Tacoma, WA 98402",
+      "owner": "Cascade Ridge Health Partners, LLC",
+      "owner_rep": "Elaine Moreau, Director of Facilities",
+      "pm_id": "PM-104",
+      "superintendent": "Rob Kessler",
+      "budget": 18500000.0,
+      "start_date": "2025-03-03",
+      "substantial_completion": "2026-09-30",
+      "delivery_method": "CM at Risk (GMP)",
+      "building_type": "Medical office, 4 stories, 62,000 SF",
+      "description": "New four-story medical office building with ground-floor imaging suite, surgical clinic on level 2 and general practice suites on levels 3-4. Includes 180-stall surface parking lot, site utilities and frontage improvements along Pacific Avenue.",
+      "file": "PRJ-2401_Harborview-Medical-Office/01_project/PRJ-2401_Project-Summary.pdf",
+      "pm_name": "Priya Raman",
+      "milestones": [
+        {
+          "name": "Notice to proceed",
+          "date": "2025-03-03"
+        },
+        {
+          "name": "Foundations complete",
+          "date": "2025-06-27"
+        },
+        {
+          "name": "Structure topped out",
+          "date": "2025-11-14"
+        },
+        {
+          "name": "Building dry-in",
+          "date": "2026-02-20"
+        },
+        {
+          "name": "Substantial completion",
+          "date": "2026-09-30"
+        }
+      ],
+      "budget_lines": [
+        {
+          "cost_code": "01 00 00",
+          "description": "General conditions and general requirements",
+          "budget": 1480000.0,
+          "committed": 0.0
+        },
+        {
+          "cost_code": "03 30 00",
+          "description": "Foundations and structural concrete",
+          "budget": 3158800.0,
+          "committed": 2980000.0
+        },
+        {
+          "cost_code": "23 00 00",
+          "description": "HVAC, plumbing and building automation",
+          "budget": 3460900.0,
+          "committed": 3265000.0
+        },
+        {
+          "cost_code": "26 00 00",
+          "description": "Electrical, lighting and low-voltage systems",
+          "budget": 2554600.0,
+          "committed": 2410000.0
+        },
+        {
+          "cost_code": "31 00 00",
+          "description": "Sitework, excavation and site utilities",
+          "budget": 1319700.0,
+          "committed": 1245000.0
+        },
+        {
+          "cost_code": "-",
+          "description": "Other trades (not yet committed)",
+          "budget": 5601000.0,
+          "committed": 0.0
+        },
+        {
+          "cost_code": "-",
+          "description": "Owner-approved contingency",
+          "budget": 925000.0,
+          "committed": 0.0
+        }
+      ],
+      "contracts": [
+        {
+          "contract_number": "SC-2401-01",
+          "project_number": "PRJ-2401",
+          "layout": "A",
+          "scope": "Sitework, excavation and site utilities",
+          "executed": "2025-02-18",
+          "start": "2025-03-03",
+          "completion": "2025-07-25",
+          "payment_terms": "Net 30 days from approved pay application",
+          "retainage_pct": 10.0,
+          "ld_per_day": 1200.0,
+          "notice_days": 7,
+          "warranty_months": 12,
+          "approved_change_total": 155325.0,
+          "pending_change_total": 0.0,
+          "current_contract_value": 1400325.0,
+          "current_completion": "2025-07-31",
+          "file": "PRJ-2401_Harborview-Medical-Office/02_contracts/SC-2401-01_TerraFirm-Excavation.pdf",
+          "contract_value": 1245000.0,
+          "vendor": {
+            "name": "TerraFirm Excavation & Grading, Inc.",
+            "address": "88 Quarry Road, Kent, WA 98032",
+            "contact": "Luis Ortega",
+            "phone": "(253) 555-0118",
+            "email": "lortega@terrafirm.example",
+            "license": "TERRAFE881KZ",
+            "vendor_id": "V-1001"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Mobilization and bonds",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 37350.0,
+              "amount": 37350.0
+            },
+            {
+              "item": "02",
+              "description": "Erosion control and SWPPP",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 49800.0,
+              "amount": 49800.0
+            },
+            {
+              "item": "03",
+              "description": "Clearing and demolition",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 99600.0,
+              "amount": 99600.0
+            },
+            {
+              "item": "04",
+              "description": "Mass excavation",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 273900.0,
+              "amount": 273900.0
+            },
+            {
+              "item": "05",
+              "description": "Structural fill and compaction",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 224100.0,
+              "amount": 224100.0
+            },
+            {
+              "item": "06",
+              "description": "Storm drainage system",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 186750.0,
+              "amount": 186750.0
+            },
+            {
+              "item": "07",
+              "description": "Sanitary sewer",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 124500.0,
+              "amount": 124500.0
+            },
+            {
+              "item": "08",
+              "description": "Domestic and fire water lines",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 112050.0,
+              "amount": 112050.0
+            },
+            {
+              "item": "09",
+              "description": "Fine grading",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 74700.0,
+              "amount": 74700.0
+            },
+            {
+              "item": "10",
+              "description": "Aggregate base for paving",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 62250.0,
+              "amount": 62250.0
+            }
+          ],
+          "change_orders": [
+            {
+              "co_number": "CO-2401-001",
+              "project_number": "PRJ-2401",
+              "contract_number": "SC-2401-01",
+              "vendor_name": "TerraFirm Excavation & Grading, Inc.",
+              "issued": "2025-04-02",
+              "reason_category": "Differing site condition",
+              "title": "Removal of unsuitable soils and import of structural fill",
+              "description": "During mass excavation at the building pad, the geotechnical engineer identified soft organic silt 3 to 5 feet below design subgrade across grid lines C-F. Over-excavate unsuitable material, haul off site and replace with imported structural fill compacted to 95% modified Proctor.",
+              "line_items": [
+                {
+                  "item": 1,
+                  "description": "Over-excavation and off-haul of unsuitable soils",
+                  "quantity": 1850.0,
+                  "unit": "CY",
+                  "unit_price": 38.0,
+                  "amount": 70300.0
+                },
+                {
+                  "item": 2,
+                  "description": "Import and place structural fill",
+                  "quantity": 1850.0,
+                  "unit": "CY",
+                  "unit_price": 42.5,
+                  "amount": 78625.0
+                },
+                {
+                  "item": 3,
+                  "description": "Additional geotechnical testing and observation",
+                  "quantity": 1.0,
+                  "unit": "LS",
+                  "unit_price": 6400.0,
+                  "amount": 6400.0
+                }
+              ],
+              "amount": 155325.0,
+              "schedule_days": 6,
+              "status": "Approved",
+              "status_date": "2025-04-18",
+              "decided_by": "Elaine Moreau (Owner) / Priya Raman (GC)",
+              "rejection_reason": null,
+              "original_contract_value": 1245000.0,
+              "prior_approved_changes": 0.0,
+              "contract_value_prior": 1245000.0,
+              "revised_contract_value": 1400325.0,
+              "original_completion": "2025-07-25",
+              "prior_approved_days": 0,
+              "revised_completion": "2025-07-31",
+              "file": "PRJ-2401_Harborview-Medical-Office/03_change-orders/CO-2401-001_Approved.pdf"
+            }
+          ]
+        },
+        {
+          "contract_number": "SC-2401-02",
+          "project_number": "PRJ-2401",
+          "layout": "A",
+          "scope": "Foundations and structural concrete",
+          "executed": "2025-02-24",
+          "start": "2025-04-07",
+          "completion": "2025-11-21",
+          "payment_terms": "Net 30 days from approved pay application",
+          "retainage_pct": 10.0,
+          "ld_per_day": 2500.0,
+          "notice_days": 7,
+          "warranty_months": 12,
+          "approved_change_total": 0.0,
+          "pending_change_total": 0.0,
+          "current_contract_value": 2980000.0,
+          "current_completion": "2025-11-21",
+          "file": "PRJ-2401_Harborview-Medical-Office/02_contracts/SC-2401-02_Granite-Line.pdf",
+          "contract_value": 2980000.0,
+          "vendor": {
+            "name": "Granite Line Concrete Co.",
+            "address": "4410 Basalt Avenue, Salem, OR 97301",
+            "contact": "Joanne Pryce",
+            "phone": "(503) 555-0122",
+            "email": "jpryce@granitelineconcrete.example",
+            "license": "CCB 228410",
+            "vendor_id": "V-1002"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Mobilization",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 59600.0,
+              "amount": 59600.0
+            },
+            {
+              "item": "02",
+              "description": "Spread and continuous footings",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 536400.0,
+              "amount": 536400.0
+            },
+            {
+              "item": "03",
+              "description": "Grade beams and pile caps",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 357600.0,
+              "amount": 357600.0
+            },
+            {
+              "item": "04",
+              "description": "Slab on grade",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 655600.0,
+              "amount": 655600.0
+            },
+            {
+              "item": "05",
+              "description": "Elevated slabs and decks",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 596000.0,
+              "amount": 596000.0
+            },
+            {
+              "item": "06",
+              "description": "Columns and shear walls",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 476800.0,
+              "amount": 476800.0
+            },
+            {
+              "item": "07",
+              "description": "Reinforcing steel",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 238400.0,
+              "amount": 238400.0
+            },
+            {
+              "item": "08",
+              "description": "Finishing, curing and sealing",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 59600.0,
+              "amount": 59600.0
+            }
+          ],
+          "change_orders": []
+        },
+        {
+          "contract_number": "SC-2401-03",
+          "project_number": "PRJ-2401",
+          "layout": "A",
+          "scope": "Electrical, lighting and low-voltage systems",
+          "executed": "2025-04-10",
+          "start": "2025-06-02",
+          "completion": "2026-08-28",
+          "payment_terms": "Net 45 days from approved pay application",
+          "retainage_pct": 5.0,
+          "ld_per_day": 1500.0,
+          "notice_days": 10,
+          "warranty_months": 12,
+          "approved_change_total": 69280.0,
+          "pending_change_total": 0.0,
+          "current_contract_value": 2479280.0,
+          "current_completion": "2026-09-07",
+          "file": "PRJ-2401_Harborview-Medical-Office/02_contracts/SC-2401-03_BrightWire-Electrical.pdf",
+          "contract_value": 2410000.0,
+          "vendor": {
+            "name": "BrightWire Electrical Contractors, LLC",
+            "address": "915 Voltage Street, Tacoma, WA 98409",
+            "contact": "Samir Haddad",
+            "phone": "(253) 555-0136",
+            "email": "shaddad@brightwire.example",
+            "license": "BRIGHWE902MN",
+            "vendor_id": "V-1003"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Mobilization and submittals",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 48200.0,
+              "amount": 48200.0
+            },
+            {
+              "item": "02",
+              "description": "Underground conduit and duct bank",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 192800.0,
+              "amount": 192800.0
+            },
+            {
+              "item": "03",
+              "description": "Service entrance and switchgear",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 433800.0,
+              "amount": 433800.0
+            },
+            {
+              "item": "04",
+              "description": "Branch power distribution",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 530200.0,
+              "amount": 530200.0
+            },
+            {
+              "item": "05",
+              "description": "Lighting fixtures and controls",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 482000.0,
+              "amount": 482000.0
+            },
+            {
+              "item": "06",
+              "description": "Low-voltage rough-in",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 241000.0,
+              "amount": 241000.0
+            },
+            {
+              "item": "07",
+              "description": "Fire alarm interface",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 120500.0,
+              "amount": 120500.0
+            },
+            {
+              "item": "08",
+              "description": "Generator and transfer switch",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 241000.0,
+              "amount": 241000.0
+            },
+            {
+              "item": "09",
+              "description": "Testing and commissioning",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 120500.0,
+              "amount": 120500.0
+            }
+          ],
+          "change_orders": [
+            {
+              "co_number": "CO-2401-002",
+              "project_number": "PRJ-2401",
+              "contract_number": "SC-2401-03",
+              "vendor_name": "BrightWire Electrical Contractors, LLC",
+              "issued": "2025-10-20",
+              "reason_category": "Owner request",
+              "title": "Added power for MRI imaging suite",
+              "description": "Owner added a 1.5T MRI unit to the ground-floor imaging suite after design. Provide a dedicated 400A panelboard and feeders, isolated-ground receptacle circuits, and coordination with the RF shielding vendor.",
+              "line_items": [
+                {
+                  "item": 1,
+                  "description": "400A panelboard, feeders and terminations",
+                  "quantity": 1.0,
+                  "unit": "LS",
+                  "unit_price": 48200.0,
+                  "amount": 48200.0
+                },
+                {
+                  "item": 2,
+                  "description": "Isolated-ground receptacle circuits",
+                  "quantity": 24.0,
+                  "unit": "EA",
+                  "unit_price": 685.0,
+                  "amount": 16440.0
+                },
+                {
+                  "item": 3,
+                  "description": "RF shielding coordination",
+                  "quantity": 32.0,
+                  "unit": "HR",
+                  "unit_price": 145.0,
+                  "amount": 4640.0
+                }
+              ],
+              "amount": 69280.0,
+              "schedule_days": 10,
+              "status": "Approved",
+              "status_date": "2025-11-07",
+              "decided_by": "Elaine Moreau (Owner) / Priya Raman (GC)",
+              "rejection_reason": null,
+              "original_contract_value": 2410000.0,
+              "prior_approved_changes": 0.0,
+              "contract_value_prior": 2410000.0,
+              "revised_contract_value": 2479280.0,
+              "original_completion": "2026-08-28",
+              "prior_approved_days": 0,
+              "revised_completion": "2026-09-07",
+              "file": "PRJ-2401_Harborview-Medical-Office/03_change-orders/CO-2401-002_Approved.pdf"
+            }
+          ]
+        },
+        {
+          "contract_number": "SC-2401-04",
+          "project_number": "PRJ-2401",
+          "layout": "A",
+          "scope": "HVAC, plumbing and building automation",
+          "executed": "2025-04-14",
+          "start": "2025-06-16",
+          "completion": "2026-09-04",
+          "payment_terms": "Net 45 days from approved pay application",
+          "retainage_pct": 5.0,
+          "ld_per_day": 1500.0,
+          "notice_days": 10,
+          "warranty_months": 24,
+          "approved_change_total": 0.0,
+          "pending_change_total": -47250.0,
+          "current_contract_value": 3265000.0,
+          "current_completion": "2026-09-04",
+          "file": "PRJ-2401_Harborview-Medical-Office/02_contracts/SC-2401-04_Evergreen-Mechanical.pdf",
+          "contract_value": 3265000.0,
+          "vendor": {
+            "name": "Evergreen Mechanical Services",
+            "address": "2750 Fir Crest Drive, Eugene, OR 97402",
+            "contact": "Karen Oduya",
+            "phone": "(541) 555-0147",
+            "email": "koduya@evergreenmech.example",
+            "license": "CCB 197733",
+            "vendor_id": "V-1004"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Mobilization and submittals",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 65300.0,
+              "amount": 65300.0
+            },
+            {
+              "item": "02",
+              "description": "Rooftop air handling units",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 783600.0,
+              "amount": 783600.0
+            },
+            {
+              "item": "03",
+              "description": "Ductwork and air distribution",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 653000.0,
+              "amount": 653000.0
+            },
+            {
+              "item": "04",
+              "description": "Hydronic piping",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 391800.0,
+              "amount": 391800.0
+            },
+            {
+              "item": "05",
+              "description": "Domestic water and waste piping",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 522400.0,
+              "amount": 522400.0
+            },
+            {
+              "item": "06",
+              "description": "Plumbing fixtures",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 326500.0,
+              "amount": 326500.0
+            },
+            {
+              "item": "07",
+              "description": "Controls and BAS",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 326500.0,
+              "amount": 326500.0
+            },
+            {
+              "item": "08",
+              "description": "Test, adjust and balance",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 130600.0,
+              "amount": 130600.0
+            },
+            {
+              "item": "09",
+              "description": "Commissioning and training",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 65300.0,
+              "amount": 65300.0
+            }
+          ],
+          "change_orders": [
+            {
+              "co_number": "CO-2401-003",
+              "project_number": "PRJ-2401",
+              "contract_number": "SC-2401-04",
+              "vendor_name": "Evergreen Mechanical Services",
+              "issued": "2026-02-12",
+              "reason_category": "Value engineering",
+              "title": "Substitute VRF system for specified rooftop units (credit)",
+              "description": "Value engineering proposal to delete four specified packaged rooftop units serving levels 3 and 4 and provide a variable refrigerant flow system with dedicated outdoor air unit. Net credit to the subcontract.",
+              "line_items": [
+                {
+                  "item": 1,
+                  "description": "Delete specified packaged rooftop units",
+                  "quantity": 4.0,
+                  "unit": "EA",
+                  "unit_price": -61500.0,
+                  "amount": -246000.0
+                },
+                {
+                  "item": 2,
+                  "description": "Furnish and install VRF system with DOAS",
+                  "quantity": 1.0,
+                  "unit": "LS",
+                  "unit_price": 198750.0,
+                  "amount": 198750.0
+                }
+              ],
+              "amount": -47250.0,
+              "schedule_days": 0,
+              "status": "Pending",
+              "status_date": null,
+              "decided_by": null,
+              "rejection_reason": null,
+              "original_contract_value": 3265000.0,
+              "prior_approved_changes": 0.0,
+              "contract_value_prior": 3265000.0,
+              "revised_contract_value": 3217750.0,
+              "original_completion": "2026-09-04",
+              "prior_approved_days": 0,
+              "revised_completion": "2026-09-04",
+              "file": "PRJ-2401_Harborview-Medical-Office/03_change-orders/CO-2401-003_Pending.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project_number": "PRJ-2402",
+      "name": "Willow Creek Elementary School Modernization",
+      "location": "1900 Willow Creek Drive, Boise, ID 83706",
+      "owner": "Willow Creek Joint School District No. 14",
+      "owner_rep": "Dr. Fiona Castellanos, Assistant Superintendent of Operations",
+      "pm_id": "PM-117",
+      "superintendent": "Abby Novak",
+      "budget": 12200000.0,
+      "start_date": "2025-06-16",
+      "substantial_completion": "2026-08-14",
+      "delivery_method": "Design-Bid-Build (lump sum)",
+      "building_type": "K-5 school renovation, 48,500 SF, occupied campus",
+      "description": "Phased modernization of an occupied 1968 elementary school: full roof replacement, new interior partitions and acoustic ceilings in 22 classrooms, fire sprinkler and alarm upgrade, and ADA restroom upgrades. Work is phased around the school calendar with the main shutdown during summer break.",
+      "file": "PRJ-2402_Willow-Creek-Elementary/01_project/PRJ-2402_Project-Summary.pdf",
+      "pm_name": "Marcus Ellery",
+      "milestones": [
+        {
+          "name": "Notice to proceed",
+          "date": "2025-06-16"
+        },
+        {
+          "name": "Roof replacement complete",
+          "date": "2025-09-26"
+        },
+        {
+          "name": "Phase 1 classrooms turned over",
+          "date": "2026-01-05"
+        },
+        {
+          "name": "Phase 2 classrooms turned over",
+          "date": "2026-06-12"
+        },
+        {
+          "name": "Substantial completion",
+          "date": "2026-08-14"
+        }
+      ],
+      "budget_lines": [
+        {
+          "cost_code": "01 00 00",
+          "description": "General conditions and general requirements",
+          "budget": 976000.0,
+          "committed": 0.0
+        },
+        {
+          "cost_code": "07 50 00",
+          "description": "Roof replacement, TPO membrane system",
+          "budget": 1206280.0,
+          "committed": 1138000.0
+        },
+        {
+          "cost_code": "09 20 00",
+          "description": "Interior framing, drywall and acoustic ceilings",
+          "budget": 1741050.0,
+          "committed": 1642500.0
+        },
+        {
+          "cost_code": "21 00 00",
+          "description": "Fire sprinkler and fire alarm systems",
+          "budget": 831040.0,
+          "committed": 784000.0
+        },
+        {
+          "cost_code": "-",
+          "description": "Other trades (not yet committed)",
+          "budget": 6835630.0,
+          "committed": 0.0
+        },
+        {
+          "cost_code": "-",
+          "description": "Owner-approved contingency",
+          "budget": 610000.0,
+          "committed": 0.0
+        }
+      ],
+      "contracts": [
+        {
+          "contract_number": "SC-2402-01",
+          "project_number": "PRJ-2402",
+          "layout": "A",
+          "scope": "Roof replacement, TPO membrane system",
+          "executed": "2025-05-28",
+          "start": "2025-06-16",
+          "completion": "2025-09-26",
+          "payment_terms": "Pay-when-paid, within 7 days of receipt of Owner payment",
+          "retainage_pct": 5.0,
+          "ld_per_day": 1000.0,
+          "notice_days": 7,
+          "warranty_months": 240,
+          "approved_change_total": 69000.0,
+          "pending_change_total": 0.0,
+          "current_contract_value": 1207000.0,
+          "current_completion": "2025-10-01",
+          "file": "PRJ-2402_Willow-Creek-Elementary/02_contracts/SC-2402-01_Pinnacle-Roofing.pdf",
+          "contract_value": 1138000.0,
+          "vendor": {
+            "name": "Pinnacle Roofing Systems, Inc.",
+            "address": "61 Summit Loop, Meridian, ID 83642",
+            "contact": "Trevor Lindqvist",
+            "phone": "(208) 555-0152",
+            "email": "tlindqvist@pinnacleroof.example",
+            "license": "RCE-44019",
+            "vendor_id": "V-1005"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Mobilization and safety",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 45520.0,
+              "amount": 45520.0
+            },
+            {
+              "item": "02",
+              "description": "Tear-off and disposal",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 204840.0,
+              "amount": 204840.0
+            },
+            {
+              "item": "03",
+              "description": "Tapered insulation",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 250360.0,
+              "amount": 250360.0
+            },
+            {
+              "item": "04",
+              "description": "TPO membrane, 80 mil",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 386920.0,
+              "amount": 386920.0
+            },
+            {
+              "item": "05",
+              "description": "Sheet metal flashing and coping",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 159320.0,
+              "amount": 159320.0
+            },
+            {
+              "item": "06",
+              "description": "Roof drains and overflow scuppers",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 56900.0,
+              "amount": 56900.0
+            },
+            {
+              "item": "07",
+              "description": "Warranty and inspections",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 34140.0,
+              "amount": 34140.0
+            }
+          ],
+          "change_orders": [
+            {
+              "co_number": "CO-2402-001",
+              "project_number": "PRJ-2402",
+              "contract_number": "SC-2402-01",
+              "vendor_name": "Pinnacle Roofing Systems, Inc.",
+              "issued": "2025-08-08",
+              "reason_category": "Differing site condition",
+              "title": "Replace deteriorated roof deck found during tear-off",
+              "description": "Tear-off over the gymnasium and Wing B exposed corroded metal deck that does not meet fastening requirements. Remove and replace damaged deck with 1.5 in. 20 ga Type B deck, including extra crane days.",
+              "line_items": [
+                {
+                  "item": 1,
+                  "description": "Remove and replace corroded metal deck",
+                  "quantity": 6200.0,
+                  "unit": "SF",
+                  "unit_price": 9.75,
+                  "amount": 60450.0
+                },
+                {
+                  "item": 2,
+                  "description": "Additional crane days",
+                  "quantity": 3.0,
+                  "unit": "DAY",
+                  "unit_price": 2850.0,
+                  "amount": 8550.0
+                }
+              ],
+              "amount": 69000.0,
+              "schedule_days": 5,
+              "status": "Approved",
+              "status_date": "2025-08-22",
+              "decided_by": "Dr. Fiona Castellanos (Owner) / Marcus Ellery (GC)",
+              "rejection_reason": null,
+              "original_contract_value": 1138000.0,
+              "prior_approved_changes": 0.0,
+              "contract_value_prior": 1138000.0,
+              "revised_contract_value": 1207000.0,
+              "original_completion": "2025-09-26",
+              "prior_approved_days": 0,
+              "revised_completion": "2025-10-01",
+              "file": "PRJ-2402_Willow-Creek-Elementary/03_change-orders/CO-2402-001_Approved.pdf"
+            }
+          ]
+        },
+        {
+          "contract_number": "SC-2402-02",
+          "project_number": "PRJ-2402",
+          "layout": "A",
+          "scope": "Interior framing, drywall and acoustic ceilings",
+          "executed": "2025-06-02",
+          "start": "2025-07-07",
+          "completion": "2026-06-12",
+          "payment_terms": "Pay-when-paid, within 7 days of receipt of Owner payment",
+          "retainage_pct": 5.0,
+          "ld_per_day": 750.0,
+          "notice_days": 7,
+          "warranty_months": 12,
+          "approved_change_total": 0.0,
+          "pending_change_total": 0.0,
+          "current_contract_value": 1642500.0,
+          "current_completion": "2026-06-12",
+          "file": "PRJ-2402_Willow-Creek-Elementary/02_contracts/SC-2402-02_Keystone-Drywall.pdf",
+          "contract_value": 1642500.0,
+          "vendor": {
+            "name": "Keystone Drywall & Interiors",
+            "address": "3308 Gypsum Lane, Nampa, ID 83651",
+            "contact": "Alma Reyes",
+            "phone": "(208) 555-0161",
+            "email": "areyes@keystoneinteriors.example",
+            "license": "RCE-38211",
+            "vendor_id": "V-1006"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Mobilization",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 32850.0,
+              "amount": 32850.0
+            },
+            {
+              "item": "02",
+              "description": "Metal stud framing",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 427050.0,
+              "amount": 427050.0
+            },
+            {
+              "item": "03",
+              "description": "Gypsum board, hang",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 361350.0,
+              "amount": 361350.0
+            },
+            {
+              "item": "04",
+              "description": "Tape and finish, Level 4",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 295650.0,
+              "amount": 295650.0
+            },
+            {
+              "item": "05",
+              "description": "Acoustic ceilings",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 361350.0,
+              "amount": 361350.0
+            },
+            {
+              "item": "06",
+              "description": "Acoustic insulation",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 114975.0,
+              "amount": 114975.0
+            },
+            {
+              "item": "07",
+              "description": "Doors frames install",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 49275.0,
+              "amount": 49275.0
+            }
+          ],
+          "change_orders": [
+            {
+              "co_number": "CO-2402-003",
+              "project_number": "PRJ-2402",
+              "contract_number": "SC-2402-02",
+              "vendor_name": "Keystone Drywall & Interiors",
+              "issued": "2026-04-20",
+              "reason_category": "Acceleration",
+              "title": "Overtime to recover Phase 2 classroom schedule",
+              "description": "Subcontractor requests premium-time compensation to recover a three-week delay in Phase 2 ceiling installation so classrooms can be turned over on June 12, 2026.",
+              "line_items": [
+                {
+                  "item": 1,
+                  "description": "Premium-time labor",
+                  "quantity": 640.0,
+                  "unit": "HR",
+                  "unit_price": 58.0,
+                  "amount": 37120.0
+                },
+                {
+                  "item": 2,
+                  "description": "Additional supervision",
+                  "quantity": 80.0,
+                  "unit": "HR",
+                  "unit_price": 92.0,
+                  "amount": 7360.0
+                }
+              ],
+              "amount": 44480.0,
+              "schedule_days": 0,
+              "status": "Rejected",
+              "status_date": "2026-05-04",
+              "decided_by": "Marcus Ellery (GC)",
+              "rejection_reason": "Delay was caused by late subcontractor material deliveries; acceleration is at subcontractor's own cost under Article 6.",
+              "original_contract_value": 1642500.0,
+              "prior_approved_changes": 0.0,
+              "contract_value_prior": 1642500.0,
+              "revised_contract_value": 1686980.0,
+              "original_completion": "2026-06-12",
+              "prior_approved_days": 0,
+              "revised_completion": "2026-06-12",
+              "file": "PRJ-2402_Willow-Creek-Elementary/03_change-orders/CO-2402-003_Rejected.pdf"
+            }
+          ]
+        },
+        {
+          "contract_number": "SC-2402-03",
+          "project_number": "PRJ-2402",
+          "layout": "A",
+          "scope": "Fire sprinkler and fire alarm systems",
+          "executed": "2025-06-05",
+          "start": "2025-07-14",
+          "completion": "2026-07-17",
+          "payment_terms": "Pay-when-paid, within 7 days of receipt of Owner payment",
+          "retainage_pct": 5.0,
+          "ld_per_day": 500.0,
+          "notice_days": 7,
+          "warranty_months": 12,
+          "approved_change_total": 25986.0,
+          "pending_change_total": 0.0,
+          "current_contract_value": 809986.0,
+          "current_completion": "2026-07-17",
+          "file": "PRJ-2402_Willow-Creek-Elementary/02_contracts/SC-2402-03_Sentinel-Fire.pdf",
+          "contract_value": 784000.0,
+          "vendor": {
+            "name": "Sentinel Fire Protection, Inc.",
+            "address": "700 Hydrant Court, Boise, ID 83709",
+            "contact": "Gareth Mills",
+            "phone": "(208) 555-0174",
+            "email": "gmills@sentinelfp.example",
+            "license": "RCE-40987",
+            "vendor_id": "V-1007"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Design and permit drawings",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 47040.0,
+              "amount": 47040.0
+            },
+            {
+              "item": "02",
+              "description": "Underground fire line and riser",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 78400.0,
+              "amount": 78400.0
+            },
+            {
+              "item": "03",
+              "description": "Sprinkler mains and branch lines",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 297920.0,
+              "amount": 297920.0
+            },
+            {
+              "item": "04",
+              "description": "Sprinkler heads",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 109760.0,
+              "amount": 109760.0
+            },
+            {
+              "item": "05",
+              "description": "Fire alarm panel and devices",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 172480.0,
+              "amount": 172480.0
+            },
+            {
+              "item": "06",
+              "description": "Testing, inspection and fire marshal walk",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 78400.0,
+              "amount": 78400.0
+            }
+          ],
+          "change_orders": [
+            {
+              "co_number": "CO-2402-002",
+              "project_number": "PRJ-2402",
+              "contract_number": "SC-2402-03",
+              "vendor_name": "Sentinel Fire Protection, Inc.",
+              "issued": "2026-01-06",
+              "reason_category": "Code requirement",
+              "title": "Additional fire alarm devices per fire marshal plan review",
+              "description": "Fire marshal plan review comments require additional horn/strobe coverage in the corridors and library, and duct smoke detectors at six relocated air handlers.",
+              "line_items": [
+                {
+                  "item": 1,
+                  "description": "Horn/strobe notification devices",
+                  "quantity": 38.0,
+                  "unit": "EA",
+                  "unit_price": 412.0,
+                  "amount": 15656.0
+                },
+                {
+                  "item": 2,
+                  "description": "Duct smoke detectors",
+                  "quantity": 6.0,
+                  "unit": "EA",
+                  "unit_price": 1180.0,
+                  "amount": 7080.0
+                },
+                {
+                  "item": 3,
+                  "description": "Panel reprogramming and re-test",
+                  "quantity": 1.0,
+                  "unit": "LS",
+                  "unit_price": 3250.0,
+                  "amount": 3250.0
+                }
+              ],
+              "amount": 25986.0,
+              "schedule_days": 0,
+              "status": "Approved",
+              "status_date": "2026-01-15",
+              "decided_by": "Dr. Fiona Castellanos (Owner) / Marcus Ellery (GC)",
+              "rejection_reason": null,
+              "original_contract_value": 784000.0,
+              "prior_approved_changes": 0.0,
+              "contract_value_prior": 784000.0,
+              "revised_contract_value": 809986.0,
+              "original_completion": "2026-07-17",
+              "prior_approved_days": 0,
+              "revised_completion": "2026-07-17",
+              "file": "PRJ-2402_Willow-Creek-Elementary/03_change-orders/CO-2402-002_Approved.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project_number": "PRJ-2403",
+      "name": "Northgate Logistics Warehouse",
+      "location": "7700 Northgate Industrial Way, Reno, NV 89506",
+      "owner": "Silverline Distribution Holdings, LLC",
+      "owner_rep": "Grant Okafor, VP Real Estate",
+      "pm_id": "PM-104",
+      "superintendent": "Tomas Ibarra",
+      "budget": 24800000.0,
+      "start_date": "2025-09-08",
+      "substantial_completion": "2027-01-29",
+      "delivery_method": "Design-Build (GMP)",
+      "building_type": "Tilt-up distribution warehouse, 412,000 SF, 36 ft clear",
+      "description": "Ground-up tilt-up concrete distribution warehouse with 40 dock positions, 4 drive-in doors, 8,000 SF two-story office, truck courts and trailer parking for 120 trailers. Site includes mass grading of 28 acres and new water, sewer and storm connections.",
+      "file": "PRJ-2403_Northgate-Logistics-Warehouse/01_project/PRJ-2403_Project-Summary.pdf",
+      "pm_name": "Priya Raman",
+      "milestones": [
+        {
+          "name": "Notice to proceed",
+          "date": "2025-09-08"
+        },
+        {
+          "name": "Mass grading complete",
+          "date": "2025-12-19"
+        },
+        {
+          "name": "Tilt panels erected",
+          "date": "2026-05-08"
+        },
+        {
+          "name": "Roof structure complete",
+          "date": "2026-08-21"
+        },
+        {
+          "name": "Substantial completion",
+          "date": "2027-01-29"
+        }
+      ],
+      "budget_lines": [
+        {
+          "cost_code": "01 00 00",
+          "description": "General conditions and general requirements",
+          "budget": 1984000.0,
+          "committed": 0.0
+        },
+        {
+          "cost_code": "03 47 00",
+          "description": "Tilt-up wall panels and slab on grade",
+          "budget": 5427200.0,
+          "committed": 5120000.0
+        },
+        {
+          "cost_code": "05 12 00",
+          "description": "Structural steel, joists and metal deck",
+          "budget": 4727600.0,
+          "committed": 4460000.0
+        },
+        {
+          "cost_code": "11 13 00",
+          "description": "Dock levelers, seals and overhead doors",
+          "budget": 886584.0,
+          "committed": 836400.0
+        },
+        {
+          "cost_code": "26 00 00",
+          "description": "Electrical service, power and warehouse lighting",
+          "budget": 2533400.0,
+          "committed": 2390000.0
+        },
+        {
+          "cost_code": "31 00 00",
+          "description": "Mass grading and wet utilities",
+          "budget": 3047500.0,
+          "committed": 2875000.0
+        },
+        {
+          "cost_code": "-",
+          "description": "Other trades (not yet committed)",
+          "budget": 4953716.0,
+          "committed": 0.0
+        },
+        {
+          "cost_code": "-",
+          "description": "Owner-approved contingency",
+          "budget": 1240000.0,
+          "committed": 0.0
+        }
+      ],
+      "contracts": [
+        {
+          "contract_number": "SC-2403-01",
+          "project_number": "PRJ-2403",
+          "layout": "A",
+          "scope": "Mass grading and wet utilities",
+          "executed": "2025-08-20",
+          "start": "2025-09-08",
+          "completion": "2026-01-30",
+          "payment_terms": "Net 30 days from approved pay application",
+          "retainage_pct": 10.0,
+          "ld_per_day": 2000.0,
+          "notice_days": 7,
+          "warranty_months": 12,
+          "approved_change_total": 0.0,
+          "pending_change_total": 0.0,
+          "current_contract_value": 2875000.0,
+          "current_completion": "2026-01-30",
+          "file": "PRJ-2403_Northgate-Logistics-Warehouse/02_contracts/SC-2403-01_TerraFirm-Excavation.pdf",
+          "contract_value": 2875000.0,
+          "vendor": {
+            "name": "TerraFirm Excavation & Grading, Inc.",
+            "address": "88 Quarry Road, Kent, WA 98032",
+            "contact": "Luis Ortega",
+            "phone": "(253) 555-0118",
+            "email": "lortega@terrafirm.example",
+            "license": "TERRAFE881KZ",
+            "vendor_id": "V-1001"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Mobilization and bonds",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 86250.0,
+              "amount": 86250.0
+            },
+            {
+              "item": "02",
+              "description": "Erosion control and SWPPP",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 115000.0,
+              "amount": 115000.0
+            },
+            {
+              "item": "03",
+              "description": "Clearing and demolition",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 230000.0,
+              "amount": 230000.0
+            },
+            {
+              "item": "04",
+              "description": "Mass excavation",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 632500.0,
+              "amount": 632500.0
+            },
+            {
+              "item": "05",
+              "description": "Structural fill and compaction",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 517500.0,
+              "amount": 517500.0
+            },
+            {
+              "item": "06",
+              "description": "Storm drainage system",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 431250.0,
+              "amount": 431250.0
+            },
+            {
+              "item": "07",
+              "description": "Sanitary sewer",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 287500.0,
+              "amount": 287500.0
+            },
+            {
+              "item": "08",
+              "description": "Domestic and fire water lines",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 258750.0,
+              "amount": 258750.0
+            },
+            {
+              "item": "09",
+              "description": "Fine grading",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 172500.0,
+              "amount": 172500.0
+            },
+            {
+              "item": "10",
+              "description": "Aggregate base for paving",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 143750.0,
+              "amount": 143750.0
+            }
+          ],
+          "change_orders": []
+        },
+        {
+          "contract_number": "SC-2403-02",
+          "project_number": "PRJ-2403",
+          "layout": "A",
+          "scope": "Structural steel, joists and metal deck",
+          "executed": "2025-10-01",
+          "start": "2026-03-02",
+          "completion": "2026-08-21",
+          "payment_terms": "Net 30 days from approved pay application",
+          "retainage_pct": 10.0,
+          "ld_per_day": 3000.0,
+          "notice_days": 10,
+          "warranty_months": 12,
+          "approved_change_total": 309952.0,
+          "pending_change_total": 0.0,
+          "current_contract_value": 4769952.0,
+          "current_completion": "2026-09-02",
+          "file": "PRJ-2403_Northgate-Logistics-Warehouse/02_contracts/SC-2403-02_Ironclad-Steel.pdf",
+          "contract_value": 4460000.0,
+          "vendor": {
+            "name": "Ironclad Steel Erectors, Inc.",
+            "address": "19 Foundry Row, Sparks, NV 89431",
+            "contact": "Nadia Petrov",
+            "phone": "(775) 555-0183",
+            "email": "npetrov@ironcladsteel.example",
+            "license": "NV 0084412",
+            "vendor_id": "V-1008"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Mobilization and bonds",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 90101.0,
+              "amount": 90101.0
+            },
+            {
+              "item": "02",
+              "description": "Shop drawings and connection design",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 135152.0,
+              "amount": 135152.0
+            },
+            {
+              "item": "03",
+              "description": "Area A - columns and base plates",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 180202.0,
+              "amount": 180202.0
+            },
+            {
+              "item": "04",
+              "description": "Area A - girders and beams",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 135152.0,
+              "amount": 135152.0
+            },
+            {
+              "item": "05",
+              "description": "Area A - open-web joists",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 180202.0,
+              "amount": 180202.0
+            },
+            {
+              "item": "06",
+              "description": "Area A - roof deck, 1.5 in. Type B",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 135152.0,
+              "amount": 135152.0
+            },
+            {
+              "item": "07",
+              "description": "Area A - bracing and connections",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 45051.0,
+              "amount": 45051.0
+            },
+            {
+              "item": "08",
+              "description": "Area B - columns and base plates",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 180202.0,
+              "amount": 180202.0
+            },
+            {
+              "item": "09",
+              "description": "Area B - girders and beams",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 135152.0,
+              "amount": 135152.0
+            },
+            {
+              "item": "10",
+              "description": "Area B - open-web joists",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 180202.0,
+              "amount": 180202.0
+            },
+            {
+              "item": "11",
+              "description": "Area B - roof deck, 1.5 in. Type B",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 135152.0,
+              "amount": 135152.0
+            },
+            {
+              "item": "12",
+              "description": "Area B - bracing and connections",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 45051.0,
+              "amount": 45051.0
+            },
+            {
+              "item": "13",
+              "description": "Area C - columns and base plates",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 180202.0,
+              "amount": 180202.0
+            },
+            {
+              "item": "14",
+              "description": "Area C - girders and beams",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 135152.0,
+              "amount": 135152.0
+            },
+            {
+              "item": "15",
+              "description": "Area C - open-web joists",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 180202.0,
+              "amount": 180202.0
+            },
+            {
+              "item": "16",
+              "description": "Area C - roof deck, 1.5 in. Type B",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 135152.0,
+              "amount": 135152.0
+            },
+            {
+              "item": "17",
+              "description": "Area C - bracing and connections",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 45051.0,
+              "amount": 45051.0
+            },
+            {
+              "item": "18",
+              "description": "Area D - columns and base plates",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 180202.0,
+              "amount": 180202.0
+            },
+            {
+              "item": "19",
+              "description": "Area D - girders and beams",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 135152.0,
+              "amount": 135152.0
+            },
+            {
+              "item": "20",
+              "description": "Area D - open-web joists",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 180202.0,
+              "amount": 180202.0
+            },
+            {
+              "item": "21",
+              "description": "Area D - roof deck, 1.5 in. Type B",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 135152.0,
+              "amount": 135152.0
+            },
+            {
+              "item": "22",
+              "description": "Area D - bracing and connections",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 45051.0,
+              "amount": 45051.0
+            },
+            {
+              "item": "23",
+              "description": "Area E - columns and base plates",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 180202.0,
+              "amount": 180202.0
+            },
+            {
+              "item": "24",
+              "description": "Area E - girders and beams",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 135152.0,
+              "amount": 135152.0
+            },
+            {
+              "item": "25",
+              "description": "Area E - open-web joists",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 180202.0,
+              "amount": 180202.0
+            },
+            {
+              "item": "26",
+              "description": "Area E - roof deck, 1.5 in. Type B",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 135152.0,
+              "amount": 135152.0
+            },
+            {
+              "item": "27",
+              "description": "Area E - bracing and connections",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 45051.0,
+              "amount": 45051.0
+            },
+            {
+              "item": "28",
+              "description": "Area F - columns and base plates",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 180202.0,
+              "amount": 180202.0
+            },
+            {
+              "item": "29",
+              "description": "Area F - girders and beams",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 135152.0,
+              "amount": 135152.0
+            },
+            {
+              "item": "30",
+              "description": "Area F - open-web joists",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 180202.0,
+              "amount": 180202.0
+            },
+            {
+              "item": "31",
+              "description": "Area F - roof deck, 1.5 in. Type B",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 135152.0,
+              "amount": 135152.0
+            },
+            {
+              "item": "32",
+              "description": "Area F - bracing and connections",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 45051.0,
+              "amount": 45051.0
+            },
+            {
+              "item": "33",
+              "description": "Moment frames at office",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 90101.0,
+              "amount": 90101.0
+            },
+            {
+              "item": "34",
+              "description": "Canopies and dock overhangs",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 90092.0,
+              "amount": 90092.0
+            }
+          ],
+          "change_orders": [
+            {
+              "co_number": "CO-2403-001",
+              "project_number": "PRJ-2403",
+              "contract_number": "SC-2403-02",
+              "vendor_name": "Ironclad Steel Erectors, Inc.",
+              "issued": "2026-01-08",
+              "reason_category": "Escalation",
+              "title": "Structural steel material price escalation",
+              "description": "Mill price increase on wide-flange shapes between bid and mill order, payable under the material escalation clause of the subcontract (Article 4.4). Escalation applied to 312 tons at the documented index difference.",
+              "line_items": [
+                {
+                  "item": 1,
+                  "description": "Wide-flange material escalation",
+                  "quantity": 312.0,
+                  "unit": "TON",
+                  "unit_price": 186.0,
+                  "amount": 58032.0
+                }
+              ],
+              "amount": 58032.0,
+              "schedule_days": 0,
+              "status": "Approved",
+              "status_date": "2026-01-20",
+              "decided_by": "Grant Okafor (Owner) / Priya Raman (GC)",
+              "rejection_reason": null,
+              "original_contract_value": 4460000.0,
+              "prior_approved_changes": 0.0,
+              "contract_value_prior": 4460000.0,
+              "revised_contract_value": 4518032.0,
+              "original_completion": "2026-08-21",
+              "prior_approved_days": 0,
+              "revised_completion": "2026-08-21",
+              "file": "PRJ-2403_Northgate-Logistics-Warehouse/03_change-orders/CO-2403-001_Approved.pdf"
+            },
+            {
+              "co_number": "CO-2403-002",
+              "project_number": "PRJ-2403",
+              "contract_number": "SC-2403-02",
+              "vendor_name": "Ironclad Steel Erectors, Inc.",
+              "issued": "2026-02-23",
+              "reason_category": "Owner request",
+              "title": "Added mezzanine framing at office area",
+              "description": "Owner revision R3 adds a 5,600 SF storage mezzanine adjacent to the office. Furnish and erect mezzanine framing, composite deck and additional crane days.",
+              "line_items": [
+                {
+                  "item": 1,
+                  "description": "Mezzanine structural steel",
+                  "quantity": 48.0,
+                  "unit": "TON",
+                  "unit_price": 4150.0,
+                  "amount": 199200.0
+                },
+                {
+                  "item": 2,
+                  "description": "Composite metal deck",
+                  "quantity": 5600.0,
+                  "unit": "SF",
+                  "unit_price": 7.2,
+                  "amount": 40320.0
+                },
+                {
+                  "item": 3,
+                  "description": "Additional erection crane days",
+                  "quantity": 4.0,
+                  "unit": "DAY",
+                  "unit_price": 3100.0,
+                  "amount": 12400.0
+                }
+              ],
+              "amount": 251920.0,
+              "schedule_days": 12,
+              "status": "Approved",
+              "status_date": "2026-03-09",
+              "decided_by": "Grant Okafor (Owner) / Priya Raman (GC)",
+              "rejection_reason": null,
+              "original_contract_value": 4460000.0,
+              "prior_approved_changes": 58032.0,
+              "contract_value_prior": 4518032.0,
+              "revised_contract_value": 4769952.0,
+              "original_completion": "2026-08-21",
+              "prior_approved_days": 0,
+              "revised_completion": "2026-09-02",
+              "file": "PRJ-2403_Northgate-Logistics-Warehouse/03_change-orders/CO-2403-002_Approved.pdf"
+            }
+          ]
+        },
+        {
+          "contract_number": "SC-2403-03",
+          "project_number": "PRJ-2403",
+          "layout": "A",
+          "scope": "Tilt-up wall panels and slab on grade",
+          "executed": "2025-09-29",
+          "start": "2025-12-01",
+          "completion": "2026-05-08",
+          "payment_terms": "Net 30 days from approved pay application",
+          "retainage_pct": 10.0,
+          "ld_per_day": 3500.0,
+          "notice_days": 10,
+          "warranty_months": 12,
+          "approved_change_total": 0.0,
+          "pending_change_total": 0.0,
+          "current_contract_value": 5120000.0,
+          "current_completion": "2026-05-08",
+          "file": "PRJ-2403_Northgate-Logistics-Warehouse/02_contracts/SC-2403-03_Granite-Line.pdf",
+          "contract_value": 5120000.0,
+          "vendor": {
+            "name": "Granite Line Concrete Co.",
+            "address": "4410 Basalt Avenue, Salem, OR 97301",
+            "contact": "Joanne Pryce",
+            "phone": "(503) 555-0122",
+            "email": "jpryce@granitelineconcrete.example",
+            "license": "CCB 228410",
+            "vendor_id": "V-1002"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Mobilization",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 102400.0,
+              "amount": 102400.0
+            },
+            {
+              "item": "02",
+              "description": "Footings and foundations",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 716800.0,
+              "amount": 716800.0
+            },
+            {
+              "item": "03",
+              "description": "Slab on grade, 7 inch",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 1331200.0,
+              "amount": 1331200.0
+            },
+            {
+              "item": "04",
+              "description": "Tilt panel casting beds",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 256000.0,
+              "amount": 256000.0
+            },
+            {
+              "item": "05",
+              "description": "Tilt panels, form and pour",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 1433600.0,
+              "amount": 1433600.0
+            },
+            {
+              "item": "06",
+              "description": "Panel erection and bracing",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 614400.0,
+              "amount": 614400.0
+            },
+            {
+              "item": "07",
+              "description": "Embeds and reinforcing",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 460800.0,
+              "amount": 460800.0
+            },
+            {
+              "item": "08",
+              "description": "Joint sealants and patching",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 204800.0,
+              "amount": 204800.0
+            }
+          ],
+          "change_orders": []
+        },
+        {
+          "contract_number": "SC-2403-04",
+          "project_number": "PRJ-2403",
+          "layout": "A",
+          "scope": "Electrical service, power and warehouse lighting",
+          "executed": "2025-11-17",
+          "start": "2026-04-06",
+          "completion": "2027-01-15",
+          "payment_terms": "Net 30 days from approved pay application",
+          "retainage_pct": 10.0,
+          "ld_per_day": 1500.0,
+          "notice_days": 10,
+          "warranty_months": 12,
+          "approved_change_total": 0.0,
+          "pending_change_total": 0.0,
+          "current_contract_value": 2390000.0,
+          "current_completion": "2027-01-15",
+          "file": "PRJ-2403_Northgate-Logistics-Warehouse/02_contracts/SC-2403-04_BrightWire-Electrical.pdf",
+          "contract_value": 2390000.0,
+          "vendor": {
+            "name": "BrightWire Electrical Contractors, LLC",
+            "address": "915 Voltage Street, Tacoma, WA 98409",
+            "contact": "Samir Haddad",
+            "phone": "(253) 555-0136",
+            "email": "shaddad@brightwire.example",
+            "license": "BRIGHWE902MN",
+            "vendor_id": "V-1003"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Mobilization and submittals",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 47800.0,
+              "amount": 47800.0
+            },
+            {
+              "item": "02",
+              "description": "Underground conduit and duct bank",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 191200.0,
+              "amount": 191200.0
+            },
+            {
+              "item": "03",
+              "description": "Service entrance and switchgear",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 430200.0,
+              "amount": 430200.0
+            },
+            {
+              "item": "04",
+              "description": "Branch power distribution",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 525800.0,
+              "amount": 525800.0
+            },
+            {
+              "item": "05",
+              "description": "Lighting fixtures and controls",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 478000.0,
+              "amount": 478000.0
+            },
+            {
+              "item": "06",
+              "description": "Low-voltage rough-in",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 239000.0,
+              "amount": 239000.0
+            },
+            {
+              "item": "07",
+              "description": "Fire alarm interface",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 119500.0,
+              "amount": 119500.0
+            },
+            {
+              "item": "08",
+              "description": "Generator and transfer switch",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 239000.0,
+              "amount": 239000.0
+            },
+            {
+              "item": "09",
+              "description": "Testing and commissioning",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 119500.0,
+              "amount": 119500.0
+            }
+          ],
+          "change_orders": [
+            {
+              "co_number": "CO-2403-003",
+              "project_number": "PRJ-2403",
+              "contract_number": "SC-2403-04",
+              "vendor_name": "BrightWire Electrical Contractors, LLC",
+              "issued": "2026-06-29",
+              "reason_category": "Owner request",
+              "title": "Upgrade warehouse lighting to LED high-bay with sensors",
+              "description": "Proposal to replace specified fluorescent high-bay fixtures with LED high-bay fixtures and occupancy-based lighting controls.",
+              "line_items": [
+                {
+                  "item": 1,
+                  "description": "LED high-bay fixtures",
+                  "quantity": 220.0,
+                  "unit": "EA",
+                  "unit_price": 465.0,
+                  "amount": 102300.0
+                },
+                {
+                  "item": 2,
+                  "description": "Credit for specified fixtures",
+                  "quantity": 220.0,
+                  "unit": "EA",
+                  "unit_price": -310.0,
+                  "amount": -68200.0
+                },
+                {
+                  "item": 3,
+                  "description": "Networked lighting controls",
+                  "quantity": 1.0,
+                  "unit": "LS",
+                  "unit_price": 21600.0,
+                  "amount": 21600.0
+                }
+              ],
+              "amount": 55700.0,
+              "schedule_days": 0,
+              "status": "Rejected",
+              "status_date": "2026-07-15",
+              "decided_by": "Grant Okafor (Owner)",
+              "rejection_reason": "Owner will purchase fixtures directly under its national account; work to proceed as originally specified.",
+              "original_contract_value": 2390000.0,
+              "prior_approved_changes": 0.0,
+              "contract_value_prior": 2390000.0,
+              "revised_contract_value": 2445700.0,
+              "original_completion": "2027-01-15",
+              "prior_approved_days": 0,
+              "revised_completion": "2027-01-15",
+              "file": "PRJ-2403_Northgate-Logistics-Warehouse/03_change-orders/CO-2403-003_Rejected.pdf"
+            }
+          ]
+        },
+        {
+          "contract_number": "SC-2403-05",
+          "project_number": "PRJ-2403",
+          "layout": "B",
+          "scope": "Dock levelers, seals and overhead doors",
+          "executed": "2026-02-09",
+          "start": "2026-08-03",
+          "completion": "2026-11-20",
+          "payment_terms": "Net 30 days; 30% deposit released at material release",
+          "retainage_pct": 5.0,
+          "ld_per_day": 800.0,
+          "notice_days": 10,
+          "warranty_months": 24,
+          "approved_change_total": 0.0,
+          "pending_change_total": 115530.0,
+          "current_contract_value": 836400.0,
+          "current_completion": "2026-11-20",
+          "file": "PRJ-2403_Northgate-Logistics-Warehouse/02_contracts/SC-2403-05_Northwind-Dock.pdf",
+          "contract_value": 836400.0,
+          "vendor": {
+            "name": "Northwind Dock & Door Systems",
+            "address": "5120 Freight Parkway, Reno, NV 89502",
+            "contact": "Colin Ashby",
+            "phone": "(775) 555-0190",
+            "email": "cashby@northwinddock.example",
+            "license": "NV 0091276",
+            "vendor_id": "V-1009"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Hydraulic dock levelers, 7 x 8 ft, 45,000 lb",
+              "quantity": 40.0,
+              "unit": "EA",
+              "unit_price": 9600.0,
+              "amount": 384000.0
+            },
+            {
+              "item": "02",
+              "description": "Insulated overhead sectional doors, 9 x 10 ft",
+              "quantity": 40.0,
+              "unit": "EA",
+              "unit_price": 7150.0,
+              "amount": 286000.0
+            },
+            {
+              "item": "03",
+              "description": "Drive-in doors, 14 x 16 ft",
+              "quantity": 4.0,
+              "unit": "EA",
+              "unit_price": 12400.0,
+              "amount": 49600.0
+            },
+            {
+              "item": "04",
+              "description": "Dock seals",
+              "quantity": 40.0,
+              "unit": "EA",
+              "unit_price": 1850.0,
+              "amount": 74000.0
+            },
+            {
+              "item": "05",
+              "description": "Dock bumpers and LED dock lights",
+              "quantity": 40.0,
+              "unit": "EA",
+              "unit_price": 545.0,
+              "amount": 21800.0
+            },
+            {
+              "item": "06",
+              "description": "Installation supervision",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 21000.0,
+              "amount": 21000.0
+            }
+          ],
+          "change_orders": [
+            {
+              "co_number": "CO-2403-004",
+              "project_number": "PRJ-2403",
+              "contract_number": "SC-2403-05",
+              "vendor_name": "Northwind Dock & Door Systems",
+              "issued": "2026-10-02",
+              "reason_category": "Owner request",
+              "title": "Add six dock positions on the east elevation",
+              "description": "Owner tenant requirement adds six dock positions on the east elevation. Furnish and install levelers, overhead doors and seals matching the base contract.",
+              "line_items": [
+                {
+                  "item": 1,
+                  "description": "Hydraulic dock levelers",
+                  "quantity": 6.0,
+                  "unit": "EA",
+                  "unit_price": 9875.0,
+                  "amount": 59250.0
+                },
+                {
+                  "item": 2,
+                  "description": "Insulated overhead sectional doors",
+                  "quantity": 6.0,
+                  "unit": "EA",
+                  "unit_price": 7420.0,
+                  "amount": 44520.0
+                },
+                {
+                  "item": 3,
+                  "description": "Dock seals",
+                  "quantity": 6.0,
+                  "unit": "EA",
+                  "unit_price": 1960.0,
+                  "amount": 11760.0
+                }
+              ],
+              "amount": 115530.0,
+              "schedule_days": 8,
+              "status": "Pending",
+              "status_date": null,
+              "decided_by": null,
+              "rejection_reason": null,
+              "original_contract_value": 836400.0,
+              "prior_approved_changes": 0.0,
+              "contract_value_prior": 836400.0,
+              "revised_contract_value": 951930.0,
+              "original_completion": "2026-11-20",
+              "prior_approved_days": 0,
+              "revised_completion": "2026-11-28",
+              "file": "PRJ-2403_Northgate-Logistics-Warehouse/03_change-orders/CO-2403-004_Pending.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project_number": "PRJ-2404",
+      "name": "Riverbend Mixed-Use Residences",
+      "location": "310 Riverbend Plaza, Sacramento, CA 95811",
+      "owner": "Riverbend Urban Partners, LP",
+      "owner_rep": "Simone Achterberg, Development Manager",
+      "pm_id": "PM-122",
+      "superintendent": "Wes Calloway",
+      "budget": 31400000.0,
+      "start_date": "2025-01-13",
+      "substantial_completion": "2026-12-18",
+      "delivery_method": "Negotiated GMP",
+      "building_type": "5-over-1 mixed use, 164 units over retail, 198,000 SF",
+      "description": "Five-story wood-frame residential building over a concrete podium with 164 apartments, 9,500 SF of ground-floor retail, a rooftop amenity deck and a 120-stall podium garage.",
+      "file": "PRJ-2404_Riverbend-Mixed-Use/01_project/PRJ-2404_Project-Summary.pdf",
+      "pm_name": "Dana Whitfield",
+      "milestones": [
+        {
+          "name": "Notice to proceed",
+          "date": "2025-01-13"
+        },
+        {
+          "name": "Podium deck complete",
+          "date": "2025-06-20"
+        },
+        {
+          "name": "Framing topped out",
+          "date": "2025-12-12"
+        },
+        {
+          "name": "Building envelope complete",
+          "date": "2026-05-29"
+        },
+        {
+          "name": "Substantial completion",
+          "date": "2026-12-18"
+        }
+      ],
+      "budget_lines": [
+        {
+          "cost_code": "01 00 00",
+          "description": "General conditions and general requirements",
+          "budget": 2512000.0,
+          "committed": 0.0
+        },
+        {
+          "cost_code": "03 38 00",
+          "description": "Podium concrete, post-tensioned deck and cores",
+          "budget": 5066800.0,
+          "committed": 4780000.0
+        },
+        {
+          "cost_code": "06 10 00",
+          "description": "Wood framing, levels 2 through 5 and roof",
+          "budget": 4149900.0,
+          "committed": 3915000.0
+        },
+        {
+          "cost_code": "08 40 00",
+          "description": "Storefront, windows and sliding doors",
+          "budget": 2079720.0,
+          "committed": 1962000.0
+        },
+        {
+          "cost_code": "22 00 00",
+          "description": "Plumbing systems, residential and retail",
+          "budget": 2421040.0,
+          "committed": 2284000.0
+        },
+        {
+          "cost_code": "-",
+          "description": "Other trades (not yet committed)",
+          "budget": 13600540.0,
+          "committed": 0.0
+        },
+        {
+          "cost_code": "-",
+          "description": "Owner-approved contingency",
+          "budget": 1570000.0,
+          "committed": 0.0
+        }
+      ],
+      "contracts": [
+        {
+          "contract_number": "SC-2404-01",
+          "project_number": "PRJ-2404",
+          "layout": "A",
+          "scope": "Podium concrete, post-tensioned deck and cores",
+          "executed": "2024-12-16",
+          "start": "2025-01-13",
+          "completion": "2025-06-20",
+          "payment_terms": "Net 30 days from approved pay application",
+          "retainage_pct": 10.0,
+          "ld_per_day": 4000.0,
+          "notice_days": 7,
+          "warranty_months": 12,
+          "approved_change_total": 0.0,
+          "pending_change_total": 0.0,
+          "current_contract_value": 4780000.0,
+          "current_completion": "2025-06-20",
+          "file": "PRJ-2404_Riverbend-Mixed-Use/02_contracts/SC-2404-01_Granite-Line.pdf",
+          "contract_value": 4780000.0,
+          "vendor": {
+            "name": "Granite Line Concrete Co.",
+            "address": "4410 Basalt Avenue, Salem, OR 97301",
+            "contact": "Joanne Pryce",
+            "phone": "(503) 555-0122",
+            "email": "jpryce@granitelineconcrete.example",
+            "license": "CCB 228410",
+            "vendor_id": "V-1002"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Mobilization",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 95600.0,
+              "amount": 95600.0
+            },
+            {
+              "item": "02",
+              "description": "Mat foundation",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 764800.0,
+              "amount": 764800.0
+            },
+            {
+              "item": "03",
+              "description": "Garage slab on grade",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 573600.0,
+              "amount": 573600.0
+            },
+            {
+              "item": "04",
+              "description": "Podium columns and walls",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 956000.0,
+              "amount": 956000.0
+            },
+            {
+              "item": "05",
+              "description": "Post-tensioned podium deck",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 1434000.0,
+              "amount": 1434000.0
+            },
+            {
+              "item": "06",
+              "description": "Reinforcing and PT tendons",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 669200.0,
+              "amount": 669200.0
+            },
+            {
+              "item": "07",
+              "description": "Stair and elevator cores",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 286800.0,
+              "amount": 286800.0
+            }
+          ],
+          "change_orders": []
+        },
+        {
+          "contract_number": "SC-2404-02",
+          "project_number": "PRJ-2404",
+          "layout": "A",
+          "scope": "Wood framing, levels 2 through 5 and roof",
+          "executed": "2025-03-03",
+          "start": "2025-06-23",
+          "completion": "2025-12-12",
+          "payment_terms": "Net 30 days from approved pay application",
+          "retainage_pct": 10.0,
+          "ld_per_day": 3500.0,
+          "notice_days": 7,
+          "warranty_months": 12,
+          "approved_change_total": 57912.0,
+          "pending_change_total": 0.0,
+          "current_contract_value": 3972912.0,
+          "current_completion": "2025-12-16",
+          "file": "PRJ-2404_Riverbend-Mixed-Use/02_contracts/SC-2404-02_Cascade-Timber.pdf",
+          "contract_value": 3915000.0,
+          "vendor": {
+            "name": "Cascade Timber Framing, LLC",
+            "address": "1440 Cedar Mill Road, Roseville, CA 95678",
+            "contact": "Hector Vance",
+            "phone": "(916) 555-0115",
+            "email": "hvance@cascadetimber.example",
+            "license": "CSLB 1098834",
+            "vendor_id": "V-1010"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Mobilization",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 78300.0,
+              "amount": 78300.0
+            },
+            {
+              "item": "02",
+              "description": "Level 2 framing",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 783000.0,
+              "amount": 783000.0
+            },
+            {
+              "item": "03",
+              "description": "Level 3 framing",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 743850.0,
+              "amount": 743850.0
+            },
+            {
+              "item": "04",
+              "description": "Level 4 framing",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 743850.0,
+              "amount": 743850.0
+            },
+            {
+              "item": "05",
+              "description": "Level 5 framing",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 704700.0,
+              "amount": 704700.0
+            },
+            {
+              "item": "06",
+              "description": "Roof trusses and sheathing",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 469800.0,
+              "amount": 469800.0
+            },
+            {
+              "item": "07",
+              "description": "Shear walls and hold-downs",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 391500.0,
+              "amount": 391500.0
+            }
+          ],
+          "change_orders": [
+            {
+              "co_number": "CO-2404-001",
+              "project_number": "PRJ-2404",
+              "contract_number": "SC-2404-02",
+              "vendor_name": "Cascade Timber Framing, LLC",
+              "issued": "2025-07-28",
+              "reason_category": "Design change / RFI",
+              "title": "Revised shear wall nailing and hold-downs per RFI 47",
+              "description": "Structural engineer's response to RFI 47 revises shear wall nailing schedule on levels 2-3 and adds hold-downs at corridor walls.",
+              "line_items": [
+                {
+                  "item": 1,
+                  "description": "Additional hold-down assemblies",
+                  "quantity": 312.0,
+                  "unit": "EA",
+                  "unit_price": 86.0,
+                  "amount": 26832.0
+                },
+                {
+                  "item": 2,
+                  "description": "Framing labor for revised nailing",
+                  "quantity": 420.0,
+                  "unit": "HR",
+                  "unit_price": 74.0,
+                  "amount": 31080.0
+                }
+              ],
+              "amount": 57912.0,
+              "schedule_days": 4,
+              "status": "Approved",
+              "status_date": "2025-08-11",
+              "decided_by": "Simone Achterberg (Owner) / Dana Whitfield (GC)",
+              "rejection_reason": null,
+              "original_contract_value": 3915000.0,
+              "prior_approved_changes": 0.0,
+              "contract_value_prior": 3915000.0,
+              "revised_contract_value": 3972912.0,
+              "original_completion": "2025-12-12",
+              "prior_approved_days": 0,
+              "revised_completion": "2025-12-16",
+              "file": "PRJ-2404_Riverbend-Mixed-Use/03_change-orders/CO-2404-001_Approved.pdf"
+            }
+          ]
+        },
+        {
+          "contract_number": "SC-2404-03",
+          "project_number": "PRJ-2404",
+          "layout": "B",
+          "scope": "Storefront, windows and sliding doors",
+          "executed": "2025-05-19",
+          "start": "2025-11-03",
+          "completion": "2026-05-29",
+          "payment_terms": "Net 45 days from approved pay application",
+          "retainage_pct": 5.0,
+          "ld_per_day": 1200.0,
+          "notice_days": 10,
+          "warranty_months": 60,
+          "approved_change_total": 57540.0,
+          "pending_change_total": 0.0,
+          "current_contract_value": 2019540.0,
+          "current_completion": "2026-06-01",
+          "file": "PRJ-2404_Riverbend-Mixed-Use/02_contracts/SC-2404-03_Clearview-Glazing.pdf",
+          "contract_value": 1962000.0,
+          "vendor": {
+            "name": "Clearview Glazing Co.",
+            "address": "230 Pane Street, West Sacramento, CA 95691",
+            "contact": "Mei Lin Zhao",
+            "phone": "(916) 555-0128",
+            "email": "mzhao@clearviewglazing.example",
+            "license": "CSLB 1067719",
+            "vendor_id": "V-1011"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Aluminum storefront system, thermally broken",
+              "quantity": 6800.0,
+              "unit": "SF",
+              "unit_price": 96.0,
+              "amount": 652800.0
+            },
+            {
+              "item": "02",
+              "description": "Vinyl residential windows",
+              "quantity": 412.0,
+              "unit": "EA",
+              "unit_price": 1840.0,
+              "amount": 758080.0
+            },
+            {
+              "item": "03",
+              "description": "Vinyl sliding patio doors",
+              "quantity": 86.0,
+              "unit": "EA",
+              "unit_price": 3250.0,
+              "amount": 279500.0
+            },
+            {
+              "item": "04",
+              "description": "Entrance doors and hardware",
+              "quantity": 8.0,
+              "unit": "EA",
+              "unit_price": 9800.0,
+              "amount": 78400.0
+            },
+            {
+              "item": "05",
+              "description": "Sealants and flashing",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 68220.0,
+              "amount": 68220.0
+            },
+            {
+              "item": "06",
+              "description": "Field installation and hoisting",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 125000.0,
+              "amount": 125000.0
+            }
+          ],
+          "change_orders": [
+            {
+              "co_number": "CO-2404-002",
+              "project_number": "PRJ-2404",
+              "contract_number": "SC-2404-03",
+              "vendor_name": "Clearview Glazing Co.",
+              "issued": "2025-10-13",
+              "reason_category": "Code requirement",
+              "title": "Upgrade residential glazing to dual-pane low-E",
+              "description": "Title 24 energy compliance review requires upgrading residential window and slider glazing to dual-pane low-E with argon fill.",
+              "line_items": [
+                {
+                  "item": 1,
+                  "description": "Dual-pane low-E glazing upgrade",
+                  "quantity": 8400.0,
+                  "unit": "SF",
+                  "unit_price": 6.85,
+                  "amount": 57540.0
+                }
+              ],
+              "amount": 57540.0,
+              "schedule_days": 3,
+              "status": "Approved",
+              "status_date": "2025-10-27",
+              "decided_by": "Simone Achterberg (Owner) / Dana Whitfield (GC)",
+              "rejection_reason": null,
+              "original_contract_value": 1962000.0,
+              "prior_approved_changes": 0.0,
+              "contract_value_prior": 1962000.0,
+              "revised_contract_value": 2019540.0,
+              "original_completion": "2026-05-29",
+              "prior_approved_days": 0,
+              "revised_completion": "2026-06-01",
+              "file": "PRJ-2404_Riverbend-Mixed-Use/03_change-orders/CO-2404-002_Approved.pdf"
+            }
+          ]
+        },
+        {
+          "contract_number": "SC-2404-04",
+          "project_number": "PRJ-2404",
+          "layout": "A",
+          "scope": "Plumbing systems, residential and retail",
+          "executed": "2025-02-10",
+          "start": "2025-03-17",
+          "completion": "2026-11-20",
+          "payment_terms": "Net 30 days from approved pay application",
+          "retainage_pct": 10.0,
+          "ld_per_day": 1500.0,
+          "notice_days": 7,
+          "warranty_months": 12,
+          "approved_change_total": -36450.0,
+          "pending_change_total": 0.0,
+          "current_contract_value": 2247550.0,
+          "current_completion": "2026-11-20",
+          "file": "PRJ-2404_Riverbend-Mixed-Use/02_contracts/SC-2404-04_AquaFlow-Plumbing.pdf",
+          "contract_value": 2284000.0,
+          "vendor": {
+            "name": "AquaFlow Plumbing, Inc.",
+            "address": "975 Riverside Blvd, Sacramento, CA 95818",
+            "contact": "Derek Antwi",
+            "phone": "(916) 555-0139",
+            "email": "dantwi@aquaflowplumbing.example",
+            "license": "CSLB 1041253",
+            "vendor_id": "V-1012"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Mobilization and submittals",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 45680.0,
+              "amount": 45680.0
+            },
+            {
+              "item": "02",
+              "description": "Underground waste and vent",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 274080.0,
+              "amount": 274080.0
+            },
+            {
+              "item": "03",
+              "description": "Domestic water risers",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 365440.0,
+              "amount": 365440.0
+            },
+            {
+              "item": "04",
+              "description": "Unit rough-in",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 685200.0,
+              "amount": 685200.0
+            },
+            {
+              "item": "05",
+              "description": "Unit fixture trim",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 456800.0,
+              "amount": 456800.0
+            },
+            {
+              "item": "06",
+              "description": "Water heaters and booster pumps",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 228400.0,
+              "amount": 228400.0
+            },
+            {
+              "item": "07",
+              "description": "Retail and amenity plumbing",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 159880.0,
+              "amount": 159880.0
+            },
+            {
+              "item": "08",
+              "description": "Testing and disinfection",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 68520.0,
+              "amount": 68520.0
+            }
+          ],
+          "change_orders": [
+            {
+              "co_number": "CO-2404-003",
+              "project_number": "PRJ-2404",
+              "contract_number": "SC-2404-04",
+              "vendor_name": "AquaFlow Plumbing, Inc.",
+              "issued": "2026-03-23",
+              "reason_category": "Owner request",
+              "title": "Delete rooftop amenity kitchen plumbing (credit)",
+              "description": "Owner deleted the rooftop amenity kitchen. Delete fixtures and rough-in for the kitchen, less restocking charges for fixtures already purchased.",
+              "line_items": [
+                {
+                  "item": 1,
+                  "description": "Delete kitchen fixtures and rough-in",
+                  "quantity": 1.0,
+                  "unit": "LS",
+                  "unit_price": -38600.0,
+                  "amount": -38600.0
+                },
+                {
+                  "item": 2,
+                  "description": "Restocking charge for purchased fixtures",
+                  "quantity": 1.0,
+                  "unit": "LS",
+                  "unit_price": 2150.0,
+                  "amount": 2150.0
+                }
+              ],
+              "amount": -36450.0,
+              "schedule_days": 0,
+              "status": "Approved",
+              "status_date": "2026-04-06",
+              "decided_by": "Simone Achterberg (Owner) / Dana Whitfield (GC)",
+              "rejection_reason": null,
+              "original_contract_value": 2284000.0,
+              "prior_approved_changes": 0.0,
+              "contract_value_prior": 2284000.0,
+              "revised_contract_value": 2247550.0,
+              "original_completion": "2026-11-20",
+              "prior_approved_days": 0,
+              "revised_completion": "2026-11-20",
+              "file": "PRJ-2404_Riverbend-Mixed-Use/03_change-orders/CO-2404-003_Approved.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project_number": "PRJ-2405",
+      "name": "Cedar Point Water Treatment Plant Upgrade",
+      "location": "4100 Cedar Point Road, Eugene, OR 97408",
+      "owner": "Cedar Point Municipal Utility District",
+      "owner_rep": "Raymond Ostrowski, P.E., District Engineer",
+      "pm_id": "PM-117",
+      "superintendent": "Lena Fairbanks",
+      "budget": 9600000.0,
+      "start_date": "2026-02-02",
+      "substantial_completion": "2027-06-30",
+      "delivery_method": "Progressive Design-Build",
+      "building_type": "Water treatment upgrade, 12 MGD capacity, plant stays in service",
+      "description": "Upgrade of a 12 MGD surface water treatment plant while it stays in service: new filter-gallery process piping and high-service pumps, plant-wide SCADA replacement, and a new pre-engineered metal building with access catwalks for the chemical feed area.",
+      "file": "PRJ-2405_Cedar-Point-WTP-Upgrade/01_project/PRJ-2405_Project-Summary.pdf",
+      "pm_name": "Marcus Ellery",
+      "milestones": [
+        {
+          "name": "Notice to proceed",
+          "date": "2026-02-02"
+        },
+        {
+          "name": "Chemical building enclosed",
+          "date": "2026-07-31"
+        },
+        {
+          "name": "High-service pumps commissioned",
+          "date": "2026-12-11"
+        },
+        {
+          "name": "SCADA cutover",
+          "date": "2027-04-16"
+        },
+        {
+          "name": "Substantial completion",
+          "date": "2027-06-30"
+        }
+      ],
+      "budget_lines": [
+        {
+          "cost_code": "01 00 00",
+          "description": "General conditions and general requirements",
+          "budget": 768000.0,
+          "committed": 0.0
+        },
+        {
+          "cost_code": "13 34 19",
+          "description": "Pre-engineered metal building and access catwalks",
+          "budget": 966720.0,
+          "committed": 912000.0
+        },
+        {
+          "cost_code": "40 05 00",
+          "description": "Process piping, valves and high-service pumps",
+          "budget": 2898040.0,
+          "committed": 2734000.0
+        },
+        {
+          "cost_code": "40 90 00",
+          "description": "SCADA, PLC panels and instrumentation",
+          "budget": 1575160.0,
+          "committed": 1486000.0
+        },
+        {
+          "cost_code": "-",
+          "description": "Other trades (not yet committed)",
+          "budget": 2912080.0,
+          "committed": 0.0
+        },
+        {
+          "cost_code": "-",
+          "description": "Owner-approved contingency",
+          "budget": 480000.0,
+          "committed": 0.0
+        }
+      ],
+      "contracts": [
+        {
+          "contract_number": "SC-2405-01",
+          "project_number": "PRJ-2405",
+          "layout": "B",
+          "scope": "SCADA, PLC panels and instrumentation",
+          "executed": "2026-03-16",
+          "start": "2026-05-04",
+          "completion": "2027-04-16",
+          "payment_terms": "Net 30 days from approved invoice",
+          "retainage_pct": 5.0,
+          "ld_per_day": 1000.0,
+          "notice_days": 14,
+          "warranty_months": 24,
+          "approved_change_total": 0.0,
+          "pending_change_total": 28460.0,
+          "current_contract_value": 1486000.0,
+          "current_completion": "2027-04-16",
+          "file": "PRJ-2405_Cedar-Point-WTP-Upgrade/02_contracts/SC-2405-01_Delta-Process.pdf",
+          "contract_value": 1486000.0,
+          "vendor": {
+            "name": "Delta Process Controls, Inc.",
+            "address": "48 Turbine Way, Springfield, OR 97477",
+            "contact": "Ingrid Solberg",
+            "phone": "(541) 555-0166",
+            "email": "isolberg@deltaprocess.example",
+            "license": "CCB 204568",
+            "vendor_id": "V-1013"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "PLC control panels, NEMA 4X",
+              "quantity": 6.0,
+              "unit": "EA",
+              "unit_price": 64500.0,
+              "amount": 387000.0
+            },
+            {
+              "item": "02",
+              "description": "Instrumentation: flow, level and analyzers",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 412000.0,
+              "amount": 412000.0
+            },
+            {
+              "item": "03",
+              "description": "SCADA software, servers and HMI",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 286000.0,
+              "amount": 286000.0
+            },
+            {
+              "item": "04",
+              "description": "Single-mode fiber network",
+              "quantity": 4800.0,
+              "unit": "LF",
+              "unit_price": 18.75,
+              "amount": 90000.0
+            },
+            {
+              "item": "05",
+              "description": "Programming and integration",
+              "quantity": 1240.0,
+              "unit": "HR",
+              "unit_price": 165.0,
+              "amount": 204600.0
+            },
+            {
+              "item": "06",
+              "description": "Startup, cutover support and training",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 106400.0,
+              "amount": 106400.0
+            }
+          ],
+          "change_orders": [
+            {
+              "co_number": "CO-2405-002",
+              "project_number": "PRJ-2405",
+              "contract_number": "SC-2405-01",
+              "vendor_name": "Delta Process Controls, Inc.",
+              "issued": "2026-11-30",
+              "reason_category": "Owner request",
+              "title": "Add industrial firewall and secure remote access",
+              "description": "District IT security standard issued after award requires an industrial firewall pair between the SCADA and business networks and a secure remote access gateway.",
+              "line_items": [
+                {
+                  "item": 1,
+                  "description": "Industrial firewall appliances",
+                  "quantity": 2.0,
+                  "unit": "EA",
+                  "unit_price": 8950.0,
+                  "amount": 17900.0
+                },
+                {
+                  "item": 2,
+                  "description": "Configuration and penetration testing",
+                  "quantity": 64.0,
+                  "unit": "HR",
+                  "unit_price": 165.0,
+                  "amount": 10560.0
+                }
+              ],
+              "amount": 28460.0,
+              "schedule_days": 0,
+              "status": "Pending",
+              "status_date": null,
+              "decided_by": null,
+              "rejection_reason": null,
+              "original_contract_value": 1486000.0,
+              "prior_approved_changes": 0.0,
+              "contract_value_prior": 1486000.0,
+              "revised_contract_value": 1514460.0,
+              "original_completion": "2027-04-16",
+              "prior_approved_days": 0,
+              "revised_completion": "2027-04-16",
+              "file": "PRJ-2405_Cedar-Point-WTP-Upgrade/03_change-orders/CO-2405-002_Pending.pdf"
+            }
+          ]
+        },
+        {
+          "contract_number": "SC-2405-02",
+          "project_number": "PRJ-2405",
+          "layout": "A",
+          "scope": "Process piping, valves and high-service pumps",
+          "executed": "2026-03-02",
+          "start": "2026-04-13",
+          "completion": "2026-12-11",
+          "payment_terms": "Net 30 days from approved pay application",
+          "retainage_pct": 5.0,
+          "ld_per_day": 2000.0,
+          "notice_days": 14,
+          "warranty_months": 24,
+          "approved_change_total": 58178.0,
+          "pending_change_total": 0.0,
+          "current_contract_value": 2792178.0,
+          "current_completion": "2026-12-20",
+          "file": "PRJ-2405_Cedar-Point-WTP-Upgrade/02_contracts/SC-2405-02_Evergreen-Mechanical.pdf",
+          "contract_value": 2734000.0,
+          "vendor": {
+            "name": "Evergreen Mechanical Services",
+            "address": "2750 Fir Crest Drive, Eugene, OR 97402",
+            "contact": "Karen Oduya",
+            "phone": "(541) 555-0147",
+            "email": "koduya@evergreenmech.example",
+            "license": "CCB 197733",
+            "vendor_id": "V-1004"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Mobilization and submittals",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 54680.0,
+              "amount": 54680.0
+            },
+            {
+              "item": "02",
+              "description": "Temporary bypass and dewatering",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 164040.0,
+              "amount": 164040.0
+            },
+            {
+              "item": "03",
+              "description": "Demolition of existing piping",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 191380.0,
+              "amount": 191380.0
+            },
+            {
+              "item": "04",
+              "description": "Ductile iron process piping",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 820200.0,
+              "amount": 820200.0
+            },
+            {
+              "item": "05",
+              "description": "Valves and actuators",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 410100.0,
+              "amount": 410100.0
+            },
+            {
+              "item": "06",
+              "description": "High-service pumps, furnish",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 601480.0,
+              "amount": 601480.0
+            },
+            {
+              "item": "07",
+              "description": "Pump installation and alignment",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 273400.0,
+              "amount": 273400.0
+            },
+            {
+              "item": "08",
+              "description": "Pipe supports and coatings",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 136700.0,
+              "amount": 136700.0
+            },
+            {
+              "item": "09",
+              "description": "Testing and startup",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 82020.0,
+              "amount": 82020.0
+            }
+          ],
+          "change_orders": [
+            {
+              "co_number": "CO-2405-001",
+              "project_number": "PRJ-2405",
+              "contract_number": "SC-2405-02",
+              "vendor_name": "Evergreen Mechanical Services",
+              "issued": "2026-06-08",
+              "reason_category": "Differing site condition",
+              "title": "Replace corroded existing 16-inch valves",
+              "description": "Exposed existing 16 in. filter effluent butterfly valves are seized and corroded and cannot be reused as shown. Replace two valves, including temporary bypass pumping to keep the plant in service.",
+              "line_items": [
+                {
+                  "item": 1,
+                  "description": "16 in. butterfly valves with actuators",
+                  "quantity": 2.0,
+                  "unit": "EA",
+                  "unit_price": 14800.0,
+                  "amount": 29600.0
+                },
+                {
+                  "item": 2,
+                  "description": "Temporary bypass pumping",
+                  "quantity": 5.0,
+                  "unit": "DAY",
+                  "unit_price": 3450.0,
+                  "amount": 17250.0
+                },
+                {
+                  "item": 3,
+                  "description": "Pipefitter labor",
+                  "quantity": 96.0,
+                  "unit": "HR",
+                  "unit_price": 118.0,
+                  "amount": 11328.0
+                }
+              ],
+              "amount": 58178.0,
+              "schedule_days": 9,
+              "status": "Approved",
+              "status_date": "2026-06-22",
+              "decided_by": "Raymond Ostrowski (Owner) / Marcus Ellery (GC)",
+              "rejection_reason": null,
+              "original_contract_value": 2734000.0,
+              "prior_approved_changes": 0.0,
+              "contract_value_prior": 2734000.0,
+              "revised_contract_value": 2792178.0,
+              "original_completion": "2026-12-11",
+              "prior_approved_days": 0,
+              "revised_completion": "2026-12-20",
+              "file": "PRJ-2405_Cedar-Point-WTP-Upgrade/03_change-orders/CO-2405-001_Approved.pdf"
+            }
+          ]
+        },
+        {
+          "contract_number": "SC-2405-03",
+          "project_number": "PRJ-2405",
+          "layout": "A",
+          "scope": "Pre-engineered metal building and access catwalks",
+          "executed": "2026-02-23",
+          "start": "2026-04-20",
+          "completion": "2026-07-31",
+          "payment_terms": "Net 30 days from approved pay application",
+          "retainage_pct": 10.0,
+          "ld_per_day": 750.0,
+          "notice_days": 10,
+          "warranty_months": 12,
+          "approved_change_total": 0.0,
+          "pending_change_total": 0.0,
+          "current_contract_value": 912000.0,
+          "current_completion": "2026-07-31",
+          "file": "PRJ-2405_Cedar-Point-WTP-Upgrade/02_contracts/SC-2405-03_Ironclad-Steel.pdf",
+          "contract_value": 912000.0,
+          "vendor": {
+            "name": "Ironclad Steel Erectors, Inc.",
+            "address": "19 Foundry Row, Sparks, NV 89431",
+            "contact": "Nadia Petrov",
+            "phone": "(775) 555-0183",
+            "email": "npetrov@ironcladsteel.example",
+            "license": "NV 0084412",
+            "vendor_id": "V-1008"
+          },
+          "schedule_of_values": [
+            {
+              "item": "01",
+              "description": "Mobilization",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 27360.0,
+              "amount": 27360.0
+            },
+            {
+              "item": "02",
+              "description": "Shop drawings and engineering",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 45600.0,
+              "amount": 45600.0
+            },
+            {
+              "item": "03",
+              "description": "Pre-engineered metal building, furnish",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 383040.0,
+              "amount": 383040.0
+            },
+            {
+              "item": "04",
+              "description": "Building erection",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 200640.0,
+              "amount": 200640.0
+            },
+            {
+              "item": "05",
+              "description": "Galvanized catwalks and stairs",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 164160.0,
+              "amount": 164160.0
+            },
+            {
+              "item": "06",
+              "description": "Grating and handrail",
+              "quantity": 1.0,
+              "unit": "LS",
+              "unit_price": 91200.0,
+              "amount": 91200.0
+            }
+          ],
+          "change_orders": []
+        }
+      ]
+    }
+  ]
+}
