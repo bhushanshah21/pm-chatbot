@@ -6,7 +6,8 @@ limited to the projects Simplifier says the PM can see.
 
 The design is in the Claude Doc *PM Advisor: document ingestion design*. This
 repository follows its build plan: **step 1, Foundation**, **step 2, read
-and sort** and **step 3, extraction and publishing** are here.
+and sort**, **step 3, extraction and publishing** and **step 4, the review
+screen** are here.
 
 ## Step 1: Foundation
 
@@ -174,6 +175,85 @@ job only calls the API when the prompt, schemas, model or PDFs change; a full
 run is roughly $5 to $10 with the default model (an estimate from token
 counts; the job prints the actual tokens and cost).
 
+## Step 4: Review screen
+
+Done when a deliberately broken value lands in the queue and the correction
+is saved as ground truth. It does: a subcontract sum planted as
+$1,254,000.00 (printed $1,245,000.00) waits in the queue with its two failed
+checks; the reviewer types the printed value, every check runs again, two
+PM Controls Managers approve, and the contract is published at
+$1,245,000.00 with the fix in the audit trail and the whole answer saved as
+ground truth (`tests/test_review_db.py`, and offline `tests/test_review.py`).
+
+![The review screen after the fix](docs/step4-review-screen.png)
+
+| Part | Where |
+|---|---|
+| Queue rules: corrections, re-checks, approvals, reject, new project or contract | `src/pm_advisor/review/service.py` |
+| Corrections applied over the model's answer, second-review rule | `src/pm_advisor/review/corrections.py` |
+| The screen (WSGI, server-rendered HTML, no JavaScript) | `src/pm_advisor/review/web.py`, `review.css` |
+| Postgres store, ground truth export | `src/pm_advisor/review/store.py` |
+| Who may use it: the PM Controls Manager role (CSV stand-in for Simplifier) | `src/pm_advisor/review/roles.py`, `testdata/review/reviewers.csv` |
+| Audit trail, corrections, ground truth, the `pm_review` role, status `rejected` | `db/migrations/0008_review.sql` |
+| In-memory store and a demo with planted errors | `src/pm_advisor/review/memory.py`, `demo.py` |
+
+**What the reviewer sees.** The queue lists every document waiting, why
+(the failed checks from step 3, or step 2's matching reasons), and since
+when, with anything over the 2 business day turnaround marked. A document
+shows its failed checks, every extracted field and table cell beside the
+PDF page with the selected value boxed, and the page text with the quoted
+line marked. Fields a failed check points at are highlighted.
+
+**What the reviewer can do,** each one a row in `pm.review_actions` with
+who, when, the old and the new value:
+
+- correct a field (value, page, quote) or a table cell, and save: every
+  step 3 check runs again on the corrected answer against what is
+  published now. If a figure changes but its quote doesn't, the quote moves
+  to the line where the new value is printed;
+- approve and publish, only when every check passes. A corrected figure must
+  still be printed on its page, so a value the document doesn't show can't
+  be published. A corrected amount of $100,000 or more (`--second-review-over`)
+  needs a second, different PM Controls Manager; a new correction resets the
+  approvals;
+- give the file its project, contract and change order. With figures
+  already read, the checks re-run against the new match; without, it goes
+  back to the pipeline (status `matched`, `match_method` `reviewer`);
+- reject with a reason (status `rejected`, never picked up again).
+
+Publishing writes exactly what step 3 writes for a clean document (business
+rows, status history, provenance with the reviewer's run), plus a
+`pm.ground_truth` row holding the published answer in the model's own shape,
+with the corrected paths and the reviewers. `pm-advisor-review
+export-ground-truth` writes those as recorded answers, the format of
+`testdata/extraction-fixtures/`, so reviewed documents join the eval set.
+
+**Safeguards.** The audit table is append-only: no role has UPDATE or
+DELETE on it and a trigger refuses them, and TRUNCATE, even for the owner.
+None of the review tables is readable by the chatbot. A document a reviewer
+has started on is held for them: the pipeline doesn't re-run it. A form
+opened before someone else changed the document is refused, and every form
+carries a token tied to the user. Document text is shown escaped, and the
+pages allow no scripts.
+
+**Who gets in.** The screen asks a role source on every request whether the
+signed-in user has the PM Controls Manager role. Until the Simplifier access
+service exists (step 7) that is a CSV (`--roles`); `SimplifierRoleSource` is
+the placeholder. The user comes from the platform's sign-in header
+(`--auth-header X-MS-CLIENT-PRINCIPAL-NAME` behind Container Apps
+authentication with Entra ID), or `--dev-user` on localhost. The screen's
+database login is a member of `pm_review`.
+
+```bash
+# No database: the sample PDFs with three planted errors, in memory
+pm-advisor-review demo --dev-user controls.manager@example.com
+# then open http://127.0.0.1:8080/
+
+# Against a database
+pm-advisor-review serve --dsn postgresql://<review login>@host/pm_advisor \
+  --roles reviewers.csv --pdf-root <library folder> --auth-header X-MS-CLIENT-PRINCIPAL-NAME
+```
+
 ## How access works
 
 ```
@@ -230,6 +310,17 @@ pm-advisor-evals   --dsn postgresql://<chatbot login>@host/pm_advisor
 ```
 
 ## Known limits to handle in later steps
+
+- **The review screen covers corrections, not new versions.** A second
+  file for a contract or change order that is already published (the "not
+  already published from another file" check) can only be rejected for now;
+  marking it the current version and superseding the old one is still to
+  build. Rows can't be added to or removed from a table on the screen
+  either, only corrected.
+- **The review screen is a single-process server** (`wsgiref`), enough for
+  one role's queue. Put it behind the Container Apps ingress with built-in
+  authentication; the PDFs it shows come from a folder until Blob Storage
+  holds them (step 8).
 
 - **Document numbers follow the sample.** `PRJ-2401`, `SC-2401-01` and
   `CO-2401-003` are the patterns in `src/pm_advisor/ingest/ids.py`. The real

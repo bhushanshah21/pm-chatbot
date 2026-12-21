@@ -27,7 +27,7 @@ from pm_advisor.ingest.catalog import Catalog
 from pm_advisor.ingest.pipeline import QUARANTINED, DocumentResult, ingest_folder
 
 # Statuses and methods that ingestion never overwrites.
-SETTLED_STATUSES = ("published", "superseded", "out_of_scope")
+SETTLED_STATUSES = ("published", "superseded", "out_of_scope", "rejected")
 SETTLED_METHODS = ("reviewer", "ground_truth")
 
 MATCH_OUTCOME = {"matched": "succeeded", "pending_link": "skipped", "in_review": "review"}
@@ -57,9 +57,17 @@ def register_projects(conn, catalog: Catalog) -> int:
 
 
 def settled_hashes(conn) -> set[str]:
+    """Files ingestion leaves alone: published or closed, matched by a person,
+    or held by a reviewer who has started on them (step 4's review screen)."""
     return {r[0] for r in conn.execute(
-        "SELECT sha256 FROM pm.documents WHERE status = ANY(%s) OR match_method = ANY(%s)",
+        """SELECT sha256 FROM pm.documents d WHERE status = ANY(%s) OR match_method = ANY(%s)
+           OR EXISTS (SELECT 1 FROM pm.review_actions a WHERE a.document_id = d.document_id)""",
         (list(SETTLED_STATUSES), list(SETTLED_METHODS)))}
+
+
+def _held(conn, document_id) -> bool:
+    return conn.execute("SELECT EXISTS (SELECT 1 FROM pm.review_actions WHERE document_id = %s)",
+                        (document_id,)).fetchone()[0]
 
 
 def _json(value) -> dict | None:
@@ -94,7 +102,7 @@ def record(conn, res: DocumentResult, report: RecordReport | None = None) -> str
         row = conn.execute(
             "SELECT document_id, status, match_method FROM pm.documents WHERE sha256 = %s FOR UPDATE",
             (res.sha256,)).fetchone()
-        if row and (row[1] in SETTLED_STATUSES or row[2] in SETTLED_METHODS):
+        if row and (row[1] in SETTLED_STATUSES or row[2] in SETTLED_METHODS or _held(conn, row[0])):
             report.kept += 1
             return str(row[0])
 

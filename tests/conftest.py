@@ -85,13 +85,13 @@ def server_dsn():
 def fresh_database(server_dsn):
     """A new database with migrations applied and one login per service role.
 
-    Yields {role: dsn} for pm_pipeline, pm_chatbot, pm_access and admin, and
+    Yields {role: dsn} for pm_pipeline, pm_chatbot, pm_access, pm_review and admin, and
     drops the database and logins afterwards.
     """
     suffix = secrets.token_hex(4)
     dbname = f"pm_advisor_test_{suffix}"
     logins = {role: (f"t_{suffix}_{role}", secrets.token_urlsafe(18))
-              for role in ("pm_pipeline", "pm_chatbot", "pm_access")}
+              for role in ("pm_pipeline", "pm_chatbot", "pm_access", "pm_review")}
 
     with psycopg.connect(server_dsn, autocommit=True) as admin:
         admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(dbname)))
