@@ -1,0 +1,144 @@
+{
+ "doc_type": "change_order",
+ "file": "PRJ-2405_Cedar-Point-WTP-Upgrade/03_change-orders/CO-2405-001_Approved.pdf",
+ "model": "synthetic",
+ "output": {
+  "amount": {
+   "page": 1,
+   "quote": "Total this Change Order $58,178.00",
+   "value": "$58,178.00"
+  },
+  "co_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2405 Change Order No. CO-2405-001",
+   "value": "CO-2405-001"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2405-02 Reason code Differing site condition",
+   "value": "SC-2405-02"
+  },
+  "contract_value_prior": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $2,734,000.00 This Change Order +9 days",
+   "value": "$2,734,000.00"
+  },
+  "decided_by": {
+   "page": 1,
+   "quote": "Raymond Ostrowski (Owner) / Marcus Ellery (GC)",
+   "value": "Raymond Ostrowski (Owner) / Marcus Ellery (GC)"
+  },
+  "description": {
+   "page": 1,
+   "quote": "Exposed existing 16 in. filter effluent butterfly valves are seized and corroded and cannot be reused as shown. Replace two valves, including temporary bypass pumping to keep the plant in service.",
+   "value": "Exposed existing 16 in. filter effluent butterfly valves are seized and corroded and cannot be reused as shown. Replace two valves, including temporary bypass pumping to keep the plant in service."
+  },
+  "issued": {
+   "page": 1,
+   "quote": "Project Cedar Point Water Treatment Plant Upgrade Date issued 06/08/2026",
+   "value": "06/08/2026"
+  },
+  "lines": [
+   {
+    "amount": "$29,600.00",
+    "description": "16 in. butterfly valves with actuators",
+    "item": "1",
+    "page": 1,
+    "quantity": "2",
+    "unit": "EA",
+    "unit_price": "$14,800.00"
+   },
+   {
+    "amount": "$17,250.00",
+    "description": "Temporary bypass pumping",
+    "item": "2",
+    "page": 1,
+    "quantity": "5",
+    "unit": "DAY",
+    "unit_price": "$3,450.00"
+   },
+   {
+    "amount": "$11,328.00",
+    "description": "Pipefitter labor",
+    "item": "3",
+    "page": 1,
+    "quantity": "96",
+    "unit": "HR",
+    "unit_price": "$118.00"
+   }
+  ],
+  "notes": "",
+  "original_completion": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $2,734,000.00 Original completion 12/11/2026",
+   "value": "12/11/2026"
+  },
+  "original_contract_value": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $2,734,000.00 Original completion 12/11/2026",
+   "value": "$2,734,000.00"
+  },
+  "prior_approved_changes": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "$0.00"
+  },
+  "prior_approved_days": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "0 days"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2405 Change Order No. CO-2405-001",
+   "value": "PRJ-2405"
+  },
+  "reason_category": {
+   "page": 1,
+   "quote": "Differing site condition",
+   "value": "Differing site condition"
+  },
+  "rejection_reason": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "revised_completion": {
+   "page": 1,
+   "quote": "Subcontract Sum will be increased by this Change Order $58,178.00 Revised completion 12/20/2026",
+   "value": "12/20/2026"
+  },
+  "revised_contract_value": {
+   "page": 1,
+   "quote": "New Subcontract Sum including this Change Order $2,792,178.00",
+   "value": "$2,792,178.00"
+  },
+  "schedule_days": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $2,734,000.00 This Change Order +9 days",
+   "value": "+9 days"
+  },
+  "status": {
+   "page": 1,
+   "quote": "Status: APPROVED on 06/22/2026 by Raymond Ostrowski (Owner) / Marcus Ellery (GC).",
+   "value": "APPROVED"
+  },
+  "status_date": {
+   "page": 1,
+   "quote": "Status: APPROVED on 06/22/2026 by Raymond Ostrowski (Owner) / Marcus Ellery (GC).",
+   "value": "06/22/2026"
+  },
+  "title": {
+   "page": 1,
+   "quote": "Replace corroded existing 16-inch valves",
+   "value": "Replace corroded existing 16-inch valves"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "Evergreen Mechanical Services",
+   "value": "Evergreen Mechanical Services"
+  }
+ },
+ "sha256": "21e269a0711f71bf0372658958035e81e946c88a18527b9b7ebb2d89fe10a098",
+ "source": "synthetic-from-manifest"
+}

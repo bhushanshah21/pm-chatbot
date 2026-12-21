@@ -1,0 +1,144 @@
+{
+ "doc_type": "change_order",
+ "file": "PRJ-2403_Northgate-Logistics-Warehouse/03_change-orders/CO-2403-003_Rejected.pdf",
+ "model": "synthetic",
+ "output": {
+  "amount": {
+   "page": 1,
+   "quote": "Total this Change Order $55,700.00",
+   "value": "$55,700.00"
+  },
+  "co_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2403 Change Order No. CO-2403-003",
+   "value": "CO-2403-003"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2403-04 Reason code Owner request",
+   "value": "SC-2403-04"
+  },
+  "contract_value_prior": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $2,390,000.00 This Change Order 0 days",
+   "value": "$2,390,000.00"
+  },
+  "decided_by": {
+   "page": 1,
+   "quote": "Grant Okafor (Owner)",
+   "value": "Grant Okafor (Owner)"
+  },
+  "description": {
+   "page": 1,
+   "quote": "Proposal to replace specified fluorescent high-bay fixtures with LED high-bay fixtures and occupancy-based lighting controls.",
+   "value": "Proposal to replace specified fluorescent high-bay fixtures with LED high-bay fixtures and occupancy-based lighting controls."
+  },
+  "issued": {
+   "page": 1,
+   "quote": "Project Northgate Logistics Warehouse Date issued 06/29/2026",
+   "value": "06/29/2026"
+  },
+  "lines": [
+   {
+    "amount": "$102,300.00",
+    "description": "LED high-bay fixtures",
+    "item": "1",
+    "page": 1,
+    "quantity": "220",
+    "unit": "EA",
+    "unit_price": "$465.00"
+   },
+   {
+    "amount": "($68,200.00)",
+    "description": "Credit for specified fixtures",
+    "item": "2",
+    "page": 1,
+    "quantity": "220",
+    "unit": "EA",
+    "unit_price": "($310.00)"
+   },
+   {
+    "amount": "$21,600.00",
+    "description": "Networked lighting controls",
+    "item": "3",
+    "page": 1,
+    "quantity": "1",
+    "unit": "LS",
+    "unit_price": "$21,600.00"
+   }
+  ],
+  "notes": "",
+  "original_completion": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $2,390,000.00 Original completion 01/15/2027",
+   "value": "01/15/2027"
+  },
+  "original_contract_value": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $2,390,000.00 Original completion 01/15/2027",
+   "value": "$2,390,000.00"
+  },
+  "prior_approved_changes": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "$0.00"
+  },
+  "prior_approved_days": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "0 days"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2403 Change Order No. CO-2403-003",
+   "value": "PRJ-2403"
+  },
+  "reason_category": {
+   "page": 1,
+   "quote": "Owner request",
+   "value": "Owner request"
+  },
+  "rejection_reason": {
+   "page": 1,
+   "quote": "Owner will purchase fixtures directly under its national account; work to proceed as originally specified.",
+   "value": "Owner will purchase fixtures directly under its national account; work to proceed as originally specified."
+  },
+  "revised_completion": {
+   "page": 1,
+   "quote": "Subcontract Sum will be increased by this Change Order $55,700.00 Revised completion (not 01/15/2027",
+   "value": "01/15/2027"
+  },
+  "revised_contract_value": {
+   "page": 1,
+   "quote": "New Subcontract Sum including this Change Order $2,445,700.00",
+   "value": "$2,445,700.00"
+  },
+  "schedule_days": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $2,390,000.00 This Change Order 0 days",
+   "value": "0 days"
+  },
+  "status": {
+   "page": 1,
+   "quote": "Status: REJECTED on 07/15/2026 by Grant Okafor (Owner).",
+   "value": "REJECTED"
+  },
+  "status_date": {
+   "page": 1,
+   "quote": "Status: REJECTED on 07/15/2026 by Grant Okafor (Owner).",
+   "value": "07/15/2026"
+  },
+  "title": {
+   "page": 1,
+   "quote": "Upgrade warehouse lighting to LED high-bay with sensors",
+   "value": "Upgrade warehouse lighting to LED high-bay with sensors"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "BrightWire Electrical Contractors, LLC",
+   "value": "BrightWire Electrical Contractors, LLC"
+  }
+ },
+ "sha256": "0baccacacffa73f4447a3173b2ba722c82a3522ef2297d734cf055be5398b9ca",
+ "source": "synthetic-from-manifest"
+}

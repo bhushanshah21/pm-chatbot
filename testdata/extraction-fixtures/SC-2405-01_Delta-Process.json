@@ -1,0 +1,166 @@
+{
+ "doc_type": "work_order",
+ "file": "PRJ-2405_Cedar-Point-WTP-Upgrade/02_contracts/SC-2405-01_Delta-Process.pdf",
+ "model": "synthetic",
+ "output": {
+  "completion": {
+   "page": 1,
+   "quote": "Project Marcus Ellery Work period 05/04/2026 to 04/16/2027",
+   "value": "04/16/2027"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "SC-2405-01",
+   "value": "SC-2405-01"
+  },
+  "contract_value": {
+   "page": 1,
+   "quote": "Total order value $1,486,000.00",
+   "value": "$1,486,000.00"
+  },
+  "executed": {
+   "page": 1,
+   "quote": "SUBCONTRACT WORK ORDER 03/16/2026",
+   "value": "03/16/2026"
+  },
+  "ld_per_day": {
+   "page": 1,
+   "quote": "subject to liquidated damages of $1,000.00 per day.",
+   "value": "$1,000.00"
+  },
+  "lines": [
+   {
+    "amount": "$387,000.00",
+    "description": "PLC control panels, NEMA 4X",
+    "item": "01",
+    "page": 1,
+    "quantity": "6",
+    "unit": "EA",
+    "unit_price": "$64,500.00"
+   },
+   {
+    "amount": "$412,000.00",
+    "description": "Instrumentation: flow, level and analyzers",
+    "item": "02",
+    "page": 1,
+    "quantity": "1",
+    "unit": "LS",
+    "unit_price": "$412,000.00"
+   },
+   {
+    "amount": "$286,000.00",
+    "description": "SCADA software, servers and HMI",
+    "item": "03",
+    "page": 1,
+    "quantity": "1",
+    "unit": "LS",
+    "unit_price": "$286,000.00"
+   },
+   {
+    "amount": "$90,000.00",
+    "description": "Single-mode fiber network",
+    "item": "04",
+    "page": 1,
+    "quantity": "4,800",
+    "unit": "LF",
+    "unit_price": "$18.75"
+   },
+   {
+    "amount": "$204,600.00",
+    "description": "Programming and integration",
+    "item": "05",
+    "page": 1,
+    "quantity": "1,240",
+    "unit": "HR",
+    "unit_price": "$165.00"
+   },
+   {
+    "amount": "$106,400.00",
+    "description": "Startup, cutover support and training",
+    "item": "06",
+    "page": 1,
+    "quantity": "1",
+    "unit": "LS",
+    "unit_price": "$106,400.00"
+   }
+  ],
+  "notes": "",
+  "notice_days": {
+   "page": 1,
+   "quote": "3. Changes. Claims for added cost or time must be submitted in writing within 14 days. Only a written Change Order",
+   "value": "14 days"
+  },
+  "payment_terms": {
+   "page": 1,
+   "quote": "Net 30 days from approved invoice",
+   "value": "Net 30 days from approved invoice"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project PRJ-2405 Vendor contact Ingrid Solberg",
+   "value": "PRJ-2405"
+  },
+  "retainage_pct": {
+   "page": 1,
+   "quote": "1. Payment. Net 30 days from approved invoice. Retainage: 5% of each invoice, released at final acceptance.",
+   "value": "5%"
+  },
+  "schedule_total": {
+   "page": 1,
+   "quote": "Total order value $1,486,000.00",
+   "value": "$1,486,000.00"
+  },
+  "scope": {
+   "page": 1,
+   "quote": "SCADA, PLC panels and instrumentation",
+   "value": "SCADA, PLC panels and instrumentation"
+  },
+  "start_date": {
+   "page": 1,
+   "quote": "Project Marcus Ellery Work period 05/04/2026 to 04/16/2027",
+   "value": "05/04/2026"
+  },
+  "vendor_address": {
+   "page": 1,
+   "quote": "48 Turbine Way, Springfield, OR 97477",
+   "value": "48 Turbine Way, Springfield, OR 97477"
+  },
+  "vendor_contact": {
+   "page": 1,
+   "quote": "Ingrid Solberg",
+   "value": "Ingrid Solberg"
+  },
+  "vendor_email": {
+   "page": 1,
+   "quote": "isolberg@deltaprocess.example",
+   "value": "isolberg@deltaprocess.example"
+  },
+  "vendor_id": {
+   "page": 1,
+   "quote": "97205 Vendor ID V-1013",
+   "value": "V-1013"
+  },
+  "vendor_license": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "Delta Process Controls, Inc.",
+   "value": "Delta Process Controls, Inc."
+  },
+  "vendor_phone": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "warranty_months": {
+   "page": 1,
+   "quote": "4. Warranty. 24 months parts and labor from acceptance.",
+   "value": "24 months"
+  }
+ },
+ "sha256": "99c2528e657b5336a6f0323ac30e7dd27027c41a319b5abfa0a384968fe28b3e",
+ "source": "synthetic-from-manifest"
+}

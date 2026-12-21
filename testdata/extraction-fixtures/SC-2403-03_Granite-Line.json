@@ -1,0 +1,184 @@
+{
+ "doc_type": "subcontract",
+ "file": "PRJ-2403_Northgate-Logistics-Warehouse/02_contracts/SC-2403-03_Granite-Line.pdf",
+ "model": "synthetic",
+ "output": {
+  "completion": {
+   "page": 1,
+   "quote": "Subcontractor shall commence the Work on December 1, 2025 and shall achieve completion of the Work no later than May 8, 2026, subject to adjustments by Change Order. Time is of the essence.",
+   "value": "May 8, 2026"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2403-03",
+   "value": "SC-2403-03"
+  },
+  "contract_value": {
+   "page": 1,
+   "quote": "Contractor shall pay Subcontractor for performance of the Work the sum of $5,120,000.00 (the \"Subcontract Sum\"),",
+   "value": "$5,120,000.00"
+  },
+  "executed": {
+   "page": 1,
+   "quote": "Agreement date September 29, 2025",
+   "value": "September 29, 2025"
+  },
+  "ld_per_day": {
+   "page": 1,
+   "quote": "damages of $3,500.00 per calendar day of delay attributable to Subcontractor. Subcontractor is responsible at its",
+   "value": "$3,500.00"
+  },
+  "lines": [
+   {
+    "amount": "$102,400.00",
+    "description": "Mobilization",
+    "item": "01",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$716,800.00",
+    "description": "Footings and foundations",
+    "item": "02",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$1,331,200.00",
+    "description": "Slab on grade, 7 inch",
+    "item": "03",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$256,000.00",
+    "description": "Tilt panel casting beds",
+    "item": "04",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$1,433,600.00",
+    "description": "Tilt panels, form and pour",
+    "item": "05",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$614,400.00",
+    "description": "Panel erection and bracing",
+    "item": "06",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$460,800.00",
+    "description": "Embeds and reinforcing",
+    "item": "07",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$204,800.00",
+    "description": "Joint sealants and patching",
+    "item": "08",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   }
+  ],
+  "notes": "",
+  "notice_days": {
+   "page": 1,
+   "quote": "notice of any claim for additional cost or time within 10 calendar days of the event giving rise to the claim. No",
+   "value": "10 calendar days"
+  },
+  "payment_terms": {
+   "page": 1,
+   "quote": "Net 30 days from approved pay application",
+   "value": "Net 30 days from approved pay application"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project PRJ-2403 - Northgate Logistics Warehouse",
+   "value": "PRJ-2403"
+  },
+  "retainage_pct": {
+   "page": 1,
+   "quote": "4.2 Retainage of 10% shall be withheld from each progress payment and released upon final completion and",
+   "value": "10%"
+  },
+  "schedule_total": {
+   "page": 2,
+   "quote": "TOTAL SUBCONTRACT SUM $5,120,000.00 100.0%",
+   "value": "$5,120,000.00"
+  },
+  "scope": {
+   "page": 1,
+   "quote": "Tilt-up wall panels and slab on grade",
+   "value": "Tilt-up wall panels and slab on grade"
+  },
+  "start_date": {
+   "page": 1,
+   "quote": "Subcontractor shall commence the Work on December 1, 2025 and shall achieve completion of the Work no later",
+   "value": "December 1, 2025"
+  },
+  "vendor_address": {
+   "page": 1,
+   "quote": "4410 Basalt Avenue, Salem, OR 97301",
+   "value": "4410 Basalt Avenue, Salem, OR 97301"
+  },
+  "vendor_contact": {
+   "page": 1,
+   "quote": "Joanne Pryce",
+   "value": "Joanne Pryce"
+  },
+  "vendor_email": {
+   "page": 1,
+   "quote": "jpryce@granitelineconcrete.example",
+   "value": "jpryce@granitelineconcrete.example"
+  },
+  "vendor_id": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "vendor_license": {
+   "page": 1,
+   "quote": "CCB 228410",
+   "value": "CCB 228410"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "Granite Line Concrete Co.",
+   "value": "Granite Line Concrete Co."
+  },
+  "vendor_phone": {
+   "page": 1,
+   "quote": "(503) 555-0122",
+   "value": "(503) 555-0122"
+  },
+  "warranty_months": {
+   "page": 2,
+   "quote": "Subcontractor warrants the Work against defects in materials and workmanship for 12 months from substantial",
+   "value": "12 months"
+  }
+ },
+ "sha256": "c80695223a4fbbddefcb156eb07a327cf9f4a04bf62e87f2dff88154255f97e1",
+ "source": "synthetic-from-manifest"
+}

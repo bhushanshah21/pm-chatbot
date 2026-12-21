@@ -1,0 +1,418 @@
+{
+ "doc_type": "subcontract",
+ "file": "PRJ-2403_Northgate-Logistics-Warehouse/02_contracts/SC-2403-02_Ironclad-Steel.pdf",
+ "model": "synthetic",
+ "output": {
+  "completion": {
+   "page": 1,
+   "quote": "Subcontractor shall commence the Work on March 2, 2026 and shall achieve completion of the Work no later than August 21, 2026, subject to adjustments by Change Order. Time is of the essence.",
+   "value": "August 21, 2026"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2403-02",
+   "value": "SC-2403-02"
+  },
+  "contract_value": {
+   "page": 1,
+   "quote": "Contractor shall pay Subcontractor for performance of the Work the sum of $4,460,000.00 (the \"Subcontract Sum\"),",
+   "value": "$4,460,000.00"
+  },
+  "executed": {
+   "page": 1,
+   "quote": "Agreement date October 1, 2025",
+   "value": "October 1, 2025"
+  },
+  "ld_per_day": {
+   "page": 1,
+   "quote": "damages of $3,000.00 per calendar day of delay attributable to Subcontractor. Subcontractor is responsible at its",
+   "value": "$3,000.00"
+  },
+  "lines": [
+   {
+    "amount": "$90,101.00",
+    "description": "Mobilization and bonds",
+    "item": "01",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$135,152.00",
+    "description": "Shop drawings and connection design",
+    "item": "02",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$180,202.00",
+    "description": "Area A - columns and base plates",
+    "item": "03",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$135,152.00",
+    "description": "Area A - girders and beams",
+    "item": "04",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$180,202.00",
+    "description": "Area A - open-web joists",
+    "item": "05",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$135,152.00",
+    "description": "Area A - roof deck, 1.5 in. Type B",
+    "item": "06",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$45,051.00",
+    "description": "Area A - bracing and connections",
+    "item": "07",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$180,202.00",
+    "description": "Area B - columns and base plates",
+    "item": "08",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$135,152.00",
+    "description": "Area B - girders and beams",
+    "item": "09",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$180,202.00",
+    "description": "Area B - open-web joists",
+    "item": "10",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$135,152.00",
+    "description": "Area B - roof deck, 1.5 in. Type B",
+    "item": "11",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$45,051.00",
+    "description": "Area B - bracing and connections",
+    "item": "12",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$180,202.00",
+    "description": "Area C - columns and base plates",
+    "item": "13",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$135,152.00",
+    "description": "Area C - girders and beams",
+    "item": "14",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$180,202.00",
+    "description": "Area C - open-web joists",
+    "item": "15",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$135,152.00",
+    "description": "Area C - roof deck, 1.5 in. Type B",
+    "item": "16",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$45,051.00",
+    "description": "Area C - bracing and connections",
+    "item": "17",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$180,202.00",
+    "description": "Area D - columns and base plates",
+    "item": "18",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$135,152.00",
+    "description": "Area D - girders and beams",
+    "item": "19",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$180,202.00",
+    "description": "Area D - open-web joists",
+    "item": "20",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$135,152.00",
+    "description": "Area D - roof deck, 1.5 in. Type B",
+    "item": "21",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$45,051.00",
+    "description": "Area D - bracing and connections",
+    "item": "22",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$180,202.00",
+    "description": "Area E - columns and base plates",
+    "item": "23",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$135,152.00",
+    "description": "Area E - girders and beams",
+    "item": "24",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$180,202.00",
+    "description": "Area E - open-web joists",
+    "item": "25",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$135,152.00",
+    "description": "Area E - roof deck, 1.5 in. Type B",
+    "item": "26",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$45,051.00",
+    "description": "Area E - bracing and connections",
+    "item": "27",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$180,202.00",
+    "description": "Area F - columns and base plates",
+    "item": "28",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$135,152.00",
+    "description": "Area F - girders and beams",
+    "item": "29",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$180,202.00",
+    "description": "Area F - open-web joists",
+    "item": "30",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$135,152.00",
+    "description": "Area F - roof deck, 1.5 in. Type B",
+    "item": "31",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$45,051.00",
+    "description": "Area F - bracing and connections",
+    "item": "32",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$90,101.00",
+    "description": "Moment frames at office",
+    "item": "33",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$90,092.00",
+    "description": "Canopies and dock overhangs",
+    "item": "34",
+    "page": 3,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   }
+  ],
+  "notes": "",
+  "notice_days": {
+   "page": 1,
+   "quote": "notice of any claim for additional cost or time within 10 calendar days of the event giving rise to the claim. No",
+   "value": "10 calendar days"
+  },
+  "payment_terms": {
+   "page": 1,
+   "quote": "Net 30 days from approved pay application",
+   "value": "Net 30 days from approved pay application"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "PRJ-2403.",
+   "value": "PRJ-2403"
+  },
+  "retainage_pct": {
+   "page": 1,
+   "quote": "4.2 Retainage of 10% shall be withheld from each progress payment and released upon final completion and",
+   "value": "10%"
+  },
+  "schedule_total": {
+   "page": 3,
+   "quote": "TOTAL SUBCONTRACT SUM $4,460,000.00 100.0%",
+   "value": "$4,460,000.00"
+  },
+  "scope": {
+   "page": 1,
+   "quote": "Structural steel, joists and metal deck",
+   "value": "Structural steel, joists and metal deck"
+  },
+  "start_date": {
+   "page": 1,
+   "quote": "Subcontractor shall commence the Work on March 2, 2026 and shall achieve completion of the Work no later than",
+   "value": "March 2, 2026"
+  },
+  "vendor_address": {
+   "page": 1,
+   "quote": "19 Foundry Row, Sparks, NV 89431",
+   "value": "19 Foundry Row, Sparks, NV 89431"
+  },
+  "vendor_contact": {
+   "page": 1,
+   "quote": "Nadia Petrov",
+   "value": "Nadia Petrov"
+  },
+  "vendor_email": {
+   "page": 1,
+   "quote": "npetrov@ironcladsteel.example",
+   "value": "npetrov@ironcladsteel.example"
+  },
+  "vendor_id": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "vendor_license": {
+   "page": 1,
+   "quote": "NV 0084412",
+   "value": "NV 0084412"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "Ironclad Steel Erectors, Inc.",
+   "value": "Ironclad Steel Erectors, Inc."
+  },
+  "vendor_phone": {
+   "page": 1,
+   "quote": "(775) 555-0183",
+   "value": "(775) 555-0183"
+  },
+  "warranty_months": {
+   "page": 2,
+   "quote": "Subcontractor warrants the Work against defects in materials and workmanship for 12 months from substantial",
+   "value": "12 months"
+  }
+ },
+ "sha256": "16b2fdbfe7d430bc7c3bdd1cd8b5487f10670b7a5d6d58f2039b7a0449146853",
+ "source": "synthetic-from-manifest"
+}

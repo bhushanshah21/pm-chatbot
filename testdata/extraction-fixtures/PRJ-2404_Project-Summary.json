@@ -1,0 +1,163 @@
+{
+ "doc_type": "project_summary",
+ "file": "PRJ-2404_Riverbend-Mixed-Use/01_project/PRJ-2404_Project-Summary.pdf",
+ "model": "synthetic",
+ "output": {
+  "budget": {
+   "page": 1,
+   "quote": "Approved budget Start date Substantial completion Duration $31,400,000 01/13/2025 12/18/2026 704 calendar days",
+   "value": "$31,400,000"
+  },
+  "budget_lines": [
+   {
+    "budget": "$2,512,000",
+    "committed": "-",
+    "cost_code": "01 00 00",
+    "description": "General conditions and general requirements",
+    "page": 1
+   },
+   {
+    "budget": "$5,066,800",
+    "committed": "$4,780,000",
+    "cost_code": "03 38 00",
+    "description": "Podium concrete, post-tensioned deck and cores",
+    "page": 1
+   },
+   {
+    "budget": "$4,149,900",
+    "committed": "$3,915,000",
+    "cost_code": "06 10 00",
+    "description": "Wood framing, levels 2 through 5 and roof",
+    "page": 1
+   },
+   {
+    "budget": "$2,079,720",
+    "committed": "$1,962,000",
+    "cost_code": "08 40 00",
+    "description": "Storefront, windows and sliding doors",
+    "page": 1
+   },
+   {
+    "budget": "$2,421,040",
+    "committed": "$2,284,000",
+    "cost_code": "22 00 00",
+    "description": "Plumbing systems, residential and retail",
+    "page": 1
+   },
+   {
+    "budget": "$13,600,540",
+    "committed": "-",
+    "cost_code": "-",
+    "description": "Other trades (not yet committed)",
+    "page": 1
+   },
+   {
+    "budget": "$1,570,000",
+    "committed": "-",
+    "cost_code": "-",
+    "description": "Owner-approved contingency",
+    "page": 1
+   }
+  ],
+  "budget_total": {
+   "page": 1,
+   "quote": "TOTAL $31,400,000 $12,941,000",
+   "value": "$31,400,000"
+  },
+  "building_type": {
+   "page": 1,
+   "quote": "5-over-1 mixed use, 164 units over retail, 198,000 SF",
+   "value": "5-over-1 mixed use, 164 units over retail, 198,000 SF"
+  },
+  "delivery_method": {
+   "page": 1,
+   "quote": "Negotiated GMP",
+   "value": "Negotiated GMP"
+  },
+  "description": {
+   "page": 1,
+   "quote": "Five-story wood-frame residential building over a concrete podium with 164 apartments, 9,500 SF of ground-floor retail, a rooftop amenity deck and a 120-stall podium garage.",
+   "value": "Five-story wood-frame residential building over a concrete podium with 164 apartments, 9,500 SF of ground-floor retail, a rooftop amenity deck and a 120-stall podium garage."
+  },
+  "location": {
+   "page": 1,
+   "quote": "310 Riverbend Plaza, Sacramento, CA 95811",
+   "value": "310 Riverbend Plaza, Sacramento, CA 95811"
+  },
+  "milestones": [
+   {
+    "date": "01/13/2025",
+    "name": "Notice to proceed",
+    "page": 2
+   },
+   {
+    "date": "06/20/2025",
+    "name": "Podium deck complete",
+    "page": 2
+   },
+   {
+    "date": "12/12/2025",
+    "name": "Framing topped out",
+    "page": 2
+   },
+   {
+    "date": "05/29/2026",
+    "name": "Building envelope complete",
+    "page": 2
+   },
+   {
+    "date": "12/18/2026",
+    "name": "Substantial completion",
+    "page": 1
+   }
+  ],
+  "name": {
+   "page": 1,
+   "quote": "Riverbend Mixed-Use Residences",
+   "value": "Riverbend Mixed-Use Residences"
+  },
+  "notes": "",
+  "owner": {
+   "page": 1,
+   "quote": "Riverbend Urban Partners, LP",
+   "value": "Riverbend Urban Partners, LP"
+  },
+  "owner_rep": {
+   "page": 1,
+   "quote": "Simone Achterberg, Development Manager",
+   "value": "Simone Achterberg, Development Manager"
+  },
+  "pm_id": {
+   "page": 1,
+   "quote": "Project Manager Dana Whitfield (PM-122) dana.whitfield@summitpeak.example (503) 555-0163",
+   "value": "PM-122"
+  },
+  "pm_name": {
+   "page": 1,
+   "quote": "Dana Whitfield",
+   "value": "Dana Whitfield"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project number PRJ-2404",
+   "value": "PRJ-2404"
+  },
+  "start_date": {
+   "page": 1,
+   "quote": "Approved budget Start date Substantial completion Duration $31,400,000 01/13/2025 12/18/2026 704 calendar days",
+   "value": "01/13/2025"
+  },
+  "substantial_completion": {
+   "page": 2,
+   "quote": "5 Substantial completion 12/18/2026",
+   "value": "12/18/2026"
+  },
+  "superintendent": {
+   "page": 1,
+   "quote": "Wes Calloway",
+   "value": "Wes Calloway"
+  }
+ },
+ "sha256": "19908505124b290d6e9b918265c0eabf91bfcb0bdc39501d7dc00983e21552a4",
+ "source": "synthetic-from-manifest"
+}

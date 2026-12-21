@@ -1,0 +1,170 @@
+{
+ "doc_type": "project_summary",
+ "file": "PRJ-2403_Northgate-Logistics-Warehouse/01_project/PRJ-2403_Project-Summary.pdf",
+ "model": "synthetic",
+ "output": {
+  "budget": {
+   "page": 1,
+   "quote": "Approved budget Start date Substantial completion Duration $24,800,000 09/08/2025 01/29/2027 508 calendar days",
+   "value": "$24,800,000"
+  },
+  "budget_lines": [
+   {
+    "budget": "$1,984,000",
+    "committed": "-",
+    "cost_code": "01 00 00",
+    "description": "General conditions and general requirements",
+    "page": 1
+   },
+   {
+    "budget": "$5,427,200",
+    "committed": "$5,120,000",
+    "cost_code": "03 47 00",
+    "description": "Tilt-up wall panels and slab on grade",
+    "page": 1
+   },
+   {
+    "budget": "$4,727,600",
+    "committed": "$4,460,000",
+    "cost_code": "05 12 00",
+    "description": "Structural steel, joists and metal deck",
+    "page": 1
+   },
+   {
+    "budget": "$886,584",
+    "committed": "$836,400",
+    "cost_code": "11 13 00",
+    "description": "Dock levelers, seals and overhead doors",
+    "page": 1
+   },
+   {
+    "budget": "$2,533,400",
+    "committed": "$2,390,000",
+    "cost_code": "26 00 00",
+    "description": "Electrical service, power and warehouse lighting",
+    "page": 1
+   },
+   {
+    "budget": "$3,047,500",
+    "committed": "$2,875,000",
+    "cost_code": "31 00 00",
+    "description": "Mass grading and wet utilities",
+    "page": 1
+   },
+   {
+    "budget": "$4,953,716",
+    "committed": "-",
+    "cost_code": "-",
+    "description": "Other trades (not yet committed)",
+    "page": 1
+   },
+   {
+    "budget": "$1,240,000",
+    "committed": "-",
+    "cost_code": "-",
+    "description": "Owner-approved contingency",
+    "page": 1
+   }
+  ],
+  "budget_total": {
+   "page": 1,
+   "quote": "TOTAL $24,800,000 $15,681,400",
+   "value": "$24,800,000"
+  },
+  "building_type": {
+   "page": 1,
+   "quote": "Tilt-up distribution warehouse, 412,000 SF, 36 ft clear",
+   "value": "Tilt-up distribution warehouse, 412,000 SF, 36 ft clear"
+  },
+  "delivery_method": {
+   "page": 1,
+   "quote": "Design-Build (GMP)",
+   "value": "Design-Build (GMP)"
+  },
+  "description": {
+   "page": 1,
+   "quote": "Ground-up tilt-up concrete distribution warehouse with 40 dock positions, 4 drive-in doors, 8,000 SF two-story office, truck courts and trailer parking for 120 trailers. Site includes mass grading of 28 acres and new water, sewer and storm connections.",
+   "value": "Ground-up tilt-up concrete distribution warehouse with 40 dock positions, 4 drive-in doors, 8,000 SF two-story office, truck courts and trailer parking for 120 trailers. Site includes mass grading of 28 acres and new water, sewer and storm connections."
+  },
+  "location": {
+   "page": 1,
+   "quote": "7700 Northgate Industrial Way, Reno, NV 89506",
+   "value": "7700 Northgate Industrial Way, Reno, NV 89506"
+  },
+  "milestones": [
+   {
+    "date": "09/08/2025",
+    "name": "Notice to proceed",
+    "page": 2
+   },
+   {
+    "date": "12/19/2025",
+    "name": "Mass grading complete",
+    "page": 2
+   },
+   {
+    "date": "05/08/2026",
+    "name": "Tilt panels erected",
+    "page": 2
+   },
+   {
+    "date": "08/21/2026",
+    "name": "Roof structure complete",
+    "page": 2
+   },
+   {
+    "date": "01/29/2027",
+    "name": "Substantial completion",
+    "page": 1
+   }
+  ],
+  "name": {
+   "page": 1,
+   "quote": "Northgate Logistics Warehouse",
+   "value": "Northgate Logistics Warehouse"
+  },
+  "notes": "",
+  "owner": {
+   "page": 1,
+   "quote": "Silverline Distribution Holdings, LLC",
+   "value": "Silverline Distribution Holdings, LLC"
+  },
+  "owner_rep": {
+   "page": 1,
+   "quote": "Grant Okafor, VP Real Estate",
+   "value": "Grant Okafor, VP Real Estate"
+  },
+  "pm_id": {
+   "page": 1,
+   "quote": "Project Manager Priya Raman (PM-104) priya.raman@summitpeak.example (503) 555-0141",
+   "value": "PM-104"
+  },
+  "pm_name": {
+   "page": 1,
+   "quote": "Priya Raman",
+   "value": "Priya Raman"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project number PRJ-2403",
+   "value": "PRJ-2403"
+  },
+  "start_date": {
+   "page": 1,
+   "quote": "Approved budget Start date Substantial completion Duration $24,800,000 09/08/2025 01/29/2027 508 calendar days",
+   "value": "09/08/2025"
+  },
+  "substantial_completion": {
+   "page": 2,
+   "quote": "5 Substantial completion 01/29/2027",
+   "value": "01/29/2027"
+  },
+  "superintendent": {
+   "page": 1,
+   "quote": "Tomas Ibarra",
+   "value": "Tomas Ibarra"
+  }
+ },
+ "sha256": "76da768818d185e9fe041616668b126fb85f451216f3c07911781d58b34c859f",
+ "source": "synthetic-from-manifest"
+}

@@ -1,0 +1,135 @@
+{
+ "doc_type": "change_order",
+ "file": "PRJ-2401_Harborview-Medical-Office/03_change-orders/CO-2401-003_Pending.pdf",
+ "model": "synthetic",
+ "output": {
+  "amount": {
+   "page": 1,
+   "quote": "Total this Change Order ($47,250.00)",
+   "value": "($47,250.00)"
+  },
+  "co_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2401 Change Order No. CO-2401-003",
+   "value": "CO-2401-003"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2401-04 Reason code Value engineering",
+   "value": "SC-2401-04"
+  },
+  "contract_value_prior": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $3,265,000.00 This Change Order 0 days",
+   "value": "$3,265,000.00"
+  },
+  "decided_by": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "description": {
+   "page": 1,
+   "quote": "Value engineering proposal to delete four specified packaged rooftop units serving levels 3 and 4 and provide a variable refrigerant flow system with dedicated outdoor air unit. Net credit to the subcontract.",
+   "value": "Value engineering proposal to delete four specified packaged rooftop units serving levels 3 and 4 and provide a variable refrigerant flow system with dedicated outdoor air unit. Net credit to the subcontract."
+  },
+  "issued": {
+   "page": 1,
+   "quote": "Project Harborview Medical Office Building Date issued 02/12/2026",
+   "value": "02/12/2026"
+  },
+  "lines": [
+   {
+    "amount": "($246,000.00)",
+    "description": "Delete specified packaged rooftop units",
+    "item": "1",
+    "page": 1,
+    "quantity": "4",
+    "unit": "EA",
+    "unit_price": "($61,500.00)"
+   },
+   {
+    "amount": "$198,750.00",
+    "description": "Furnish and install VRF system with DOAS",
+    "item": "2",
+    "page": 1,
+    "quantity": "1",
+    "unit": "LS",
+    "unit_price": "$198,750.00"
+   }
+  ],
+  "notes": "",
+  "original_completion": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $3,265,000.00 Original completion 09/04/2026",
+   "value": "09/04/2026"
+  },
+  "original_contract_value": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $3,265,000.00 Original completion 09/04/2026",
+   "value": "$3,265,000.00"
+  },
+  "prior_approved_changes": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "$0.00"
+  },
+  "prior_approved_days": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "0 days"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2401 Change Order No. CO-2401-003",
+   "value": "PRJ-2401"
+  },
+  "reason_category": {
+   "page": 1,
+   "quote": "Value engineering",
+   "value": "Value engineering"
+  },
+  "rejection_reason": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "revised_completion": {
+   "page": 1,
+   "quote": "Subcontract Sum will be decreased by this Change Order ($47,250.00) Revised completion (if 09/04/2026",
+   "value": "09/04/2026"
+  },
+  "revised_contract_value": {
+   "page": 1,
+   "quote": "New Subcontract Sum including this Change Order (if $3,217,750.00",
+   "value": "$3,217,750.00"
+  },
+  "schedule_days": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $3,265,000.00 This Change Order 0 days",
+   "value": "0 days"
+  },
+  "status": {
+   "page": 1,
+   "quote": "Status: PENDING - submitted 02/12/2026, awaiting Owner review. Not valid for payment until approved.",
+   "value": "PENDING"
+  },
+  "status_date": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "title": {
+   "page": 1,
+   "quote": "Substitute VRF system for specified rooftop units (credit)",
+   "value": "Substitute VRF system for specified rooftop units (credit)"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "Evergreen Mechanical Services",
+   "value": "Evergreen Mechanical Services"
+  }
+ },
+ "sha256": "422b73fd64c9669ba62d8a757852069761bed12ca8d2ef870158be7cfe8485a0",
+ "source": "synthetic-from-manifest"
+}

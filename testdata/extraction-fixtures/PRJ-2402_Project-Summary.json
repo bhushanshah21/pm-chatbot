@@ -1,0 +1,156 @@
+{
+ "doc_type": "project_summary",
+ "file": "PRJ-2402_Willow-Creek-Elementary/01_project/PRJ-2402_Project-Summary.pdf",
+ "model": "synthetic",
+ "output": {
+  "budget": {
+   "page": 1,
+   "quote": "Approved budget Start date Substantial completion Duration $12,200,000 06/16/2025 08/14/2026 424 calendar days",
+   "value": "$12,200,000"
+  },
+  "budget_lines": [
+   {
+    "budget": "$976,000",
+    "committed": "-",
+    "cost_code": "01 00 00",
+    "description": "General conditions and general requirements",
+    "page": 1
+   },
+   {
+    "budget": "$1,206,280",
+    "committed": "$1,138,000",
+    "cost_code": "07 50 00",
+    "description": "Roof replacement, TPO membrane system",
+    "page": 1
+   },
+   {
+    "budget": "$1,741,050",
+    "committed": "$1,642,500",
+    "cost_code": "09 20 00",
+    "description": "Interior framing, drywall and acoustic ceilings",
+    "page": 1
+   },
+   {
+    "budget": "$831,040",
+    "committed": "$784,000",
+    "cost_code": "21 00 00",
+    "description": "Fire sprinkler and fire alarm systems",
+    "page": 1
+   },
+   {
+    "budget": "$6,835,630",
+    "committed": "-",
+    "cost_code": "-",
+    "description": "Other trades (not yet committed)",
+    "page": 1
+   },
+   {
+    "budget": "$610,000",
+    "committed": "-",
+    "cost_code": "-",
+    "description": "Owner-approved contingency",
+    "page": 1
+   }
+  ],
+  "budget_total": {
+   "page": 1,
+   "quote": "TOTAL $12,200,000 $3,564,500",
+   "value": "$12,200,000"
+  },
+  "building_type": {
+   "page": 1,
+   "quote": "K-5 school renovation, 48,500 SF, occupied campus",
+   "value": "K-5 school renovation, 48,500 SF, occupied campus"
+  },
+  "delivery_method": {
+   "page": 1,
+   "quote": "Design-Bid-Build (lump sum)",
+   "value": "Design-Bid-Build (lump sum)"
+  },
+  "description": {
+   "page": 1,
+   "quote": "Phased modernization of an occupied 1968 elementary school: full roof replacement, new interior partitions and acoustic ceilings in 22 classrooms, fire sprinkler and alarm upgrade, and ADA restroom upgrades. Work is phased around the school calendar with the main shutdown during summer break.",
+   "value": "Phased modernization of an occupied 1968 elementary school: full roof replacement, new interior partitions and acoustic ceilings in 22 classrooms, fire sprinkler and alarm upgrade, and ADA restroom upgrades. Work is phased around the school calendar with the main shutdown during summer break."
+  },
+  "location": {
+   "page": 1,
+   "quote": "1900 Willow Creek Drive, Boise, ID 83706",
+   "value": "1900 Willow Creek Drive, Boise, ID 83706"
+  },
+  "milestones": [
+   {
+    "date": "06/16/2025",
+    "name": "Notice to proceed",
+    "page": 2
+   },
+   {
+    "date": "09/26/2025",
+    "name": "Roof replacement complete",
+    "page": 2
+   },
+   {
+    "date": "01/05/2026",
+    "name": "Phase 1 classrooms turned over",
+    "page": 2
+   },
+   {
+    "date": "06/12/2026",
+    "name": "Phase 2 classrooms turned over",
+    "page": 2
+   },
+   {
+    "date": "08/14/2026",
+    "name": "Substantial completion",
+    "page": 1
+   }
+  ],
+  "name": {
+   "page": 1,
+   "quote": "Willow Creek Elementary School Modernization",
+   "value": "Willow Creek Elementary School Modernization"
+  },
+  "notes": "",
+  "owner": {
+   "page": 1,
+   "quote": "Willow Creek Joint School District No. 14",
+   "value": "Willow Creek Joint School District No. 14"
+  },
+  "owner_rep": {
+   "page": 1,
+   "quote": "Dr. Fiona Castellanos, Assistant Superintendent of Operations",
+   "value": "Dr. Fiona Castellanos, Assistant Superintendent of Operations"
+  },
+  "pm_id": {
+   "page": 1,
+   "quote": "Project Manager Marcus Ellery (PM-117) marcus.ellery@summitpeak.example (503) 555-0157",
+   "value": "PM-117"
+  },
+  "pm_name": {
+   "page": 1,
+   "quote": "Marcus Ellery",
+   "value": "Marcus Ellery"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project number PRJ-2402",
+   "value": "PRJ-2402"
+  },
+  "start_date": {
+   "page": 1,
+   "quote": "Approved budget Start date Substantial completion Duration $12,200,000 06/16/2025 08/14/2026 424 calendar days",
+   "value": "06/16/2025"
+  },
+  "substantial_completion": {
+   "page": 2,
+   "quote": "5 Substantial completion 08/14/2026",
+   "value": "08/14/2026"
+  },
+  "superintendent": {
+   "page": 1,
+   "quote": "Abby Novak",
+   "value": "Abby Novak"
+  }
+ },
+ "sha256": "88f95d22191380745b16317cd37966bf678402c1b7ce092d6b368315c1dfd2c2",
+ "source": "synthetic-from-manifest"
+}

@@ -1,0 +1,184 @@
+{
+ "doc_type": "subcontract",
+ "file": "PRJ-2404_Riverbend-Mixed-Use/02_contracts/SC-2404-04_AquaFlow-Plumbing.pdf",
+ "model": "synthetic",
+ "output": {
+  "completion": {
+   "page": 1,
+   "quote": "Subcontractor shall commence the Work on March 17, 2025 and shall achieve completion of the Work no later than November 20, 2026, subject to adjustments by Change Order. Time is of the essence.",
+   "value": "November 20, 2026"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2404-04",
+   "value": "SC-2404-04"
+  },
+  "contract_value": {
+   "page": 1,
+   "quote": "Contractor shall pay Subcontractor for performance of the Work the sum of $2,284,000.00 (the \"Subcontract Sum\"),",
+   "value": "$2,284,000.00"
+  },
+  "executed": {
+   "page": 1,
+   "quote": "Agreement date February 10, 2025",
+   "value": "February 10, 2025"
+  },
+  "ld_per_day": {
+   "page": 1,
+   "quote": "damages of $1,500.00 per calendar day of delay attributable to Subcontractor. Subcontractor is responsible at its",
+   "value": "$1,500.00"
+  },
+  "lines": [
+   {
+    "amount": "$45,680.00",
+    "description": "Mobilization and submittals",
+    "item": "01",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$274,080.00",
+    "description": "Underground waste and vent",
+    "item": "02",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$365,440.00",
+    "description": "Domestic water risers",
+    "item": "03",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$685,200.00",
+    "description": "Unit rough-in",
+    "item": "04",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$456,800.00",
+    "description": "Unit fixture trim",
+    "item": "05",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$228,400.00",
+    "description": "Water heaters and booster pumps",
+    "item": "06",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$159,880.00",
+    "description": "Retail and amenity plumbing",
+    "item": "07",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$68,520.00",
+    "description": "Testing and disinfection",
+    "item": "08",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   }
+  ],
+  "notes": "",
+  "notice_days": {
+   "page": 1,
+   "quote": "notice of any claim for additional cost or time within 7 calendar days of the event giving rise to the claim. No",
+   "value": "7 calendar days"
+  },
+  "payment_terms": {
+   "page": 1,
+   "quote": "Net 30 days from approved pay application",
+   "value": "Net 30 days from approved pay application"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "PRJ-2404.",
+   "value": "PRJ-2404"
+  },
+  "retainage_pct": {
+   "page": 1,
+   "quote": "4.2 Retainage of 10% shall be withheld from each progress payment and released upon final completion and",
+   "value": "10%"
+  },
+  "schedule_total": {
+   "page": 2,
+   "quote": "TOTAL SUBCONTRACT SUM $2,284,000.00 100.0%",
+   "value": "$2,284,000.00"
+  },
+  "scope": {
+   "page": 1,
+   "quote": "Plumbing systems, residential and retail",
+   "value": "Plumbing systems, residential and retail"
+  },
+  "start_date": {
+   "page": 1,
+   "quote": "Subcontractor shall commence the Work on March 17, 2025 and shall achieve completion of the Work no later than",
+   "value": "March 17, 2025"
+  },
+  "vendor_address": {
+   "page": 1,
+   "quote": "975 Riverside Blvd, Sacramento, CA 95818",
+   "value": "975 Riverside Blvd, Sacramento, CA 95818"
+  },
+  "vendor_contact": {
+   "page": 1,
+   "quote": "Derek Antwi",
+   "value": "Derek Antwi"
+  },
+  "vendor_email": {
+   "page": 1,
+   "quote": "dantwi@aquaflowplumbing.example",
+   "value": "dantwi@aquaflowplumbing.example"
+  },
+  "vendor_id": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "vendor_license": {
+   "page": 1,
+   "quote": "CSLB 1041253",
+   "value": "CSLB 1041253"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "AquaFlow Plumbing, Inc.",
+   "value": "AquaFlow Plumbing, Inc."
+  },
+  "vendor_phone": {
+   "page": 1,
+   "quote": "(916) 555-0139",
+   "value": "(916) 555-0139"
+  },
+  "warranty_months": {
+   "page": 2,
+   "quote": "Subcontractor warrants the Work against defects in materials and workmanship for 12 months from substantial",
+   "value": "12 months"
+  }
+ },
+ "sha256": "7de30124e30b3228700db7a10fe246ef118e43d2091cdb2a283458c105c0c863",
+ "source": "synthetic-from-manifest"
+}

@@ -1,0 +1,144 @@
+{
+ "doc_type": "change_order",
+ "file": "PRJ-2403_Northgate-Logistics-Warehouse/03_change-orders/CO-2403-004_Pending.pdf",
+ "model": "synthetic",
+ "output": {
+  "amount": {
+   "page": 1,
+   "quote": "Total this Change Order $115,530.00",
+   "value": "$115,530.00"
+  },
+  "co_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2403 Change Order No. CO-2403-004",
+   "value": "CO-2403-004"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2403-05 Reason code Owner request",
+   "value": "SC-2403-05"
+  },
+  "contract_value_prior": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $836,400.00 This Change Order +8 days",
+   "value": "$836,400.00"
+  },
+  "decided_by": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "description": {
+   "page": 1,
+   "quote": "Owner tenant requirement adds six dock positions on the east elevation. Furnish and install levelers, overhead doors and seals matching the base contract.",
+   "value": "Owner tenant requirement adds six dock positions on the east elevation. Furnish and install levelers, overhead doors and seals matching the base contract."
+  },
+  "issued": {
+   "page": 1,
+   "quote": "Project Northgate Logistics Warehouse Date issued 10/02/2026",
+   "value": "10/02/2026"
+  },
+  "lines": [
+   {
+    "amount": "$59,250.00",
+    "description": "Hydraulic dock levelers",
+    "item": "1",
+    "page": 1,
+    "quantity": "6",
+    "unit": "EA",
+    "unit_price": "$9,875.00"
+   },
+   {
+    "amount": "$44,520.00",
+    "description": "Insulated overhead sectional doors",
+    "item": "2",
+    "page": 1,
+    "quantity": "6",
+    "unit": "EA",
+    "unit_price": "$7,420.00"
+   },
+   {
+    "amount": "$11,760.00",
+    "description": "Dock seals",
+    "item": "3",
+    "page": 1,
+    "quantity": "6",
+    "unit": "EA",
+    "unit_price": "$1,960.00"
+   }
+  ],
+  "notes": "",
+  "original_completion": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $836,400.00 Original completion 11/20/2026",
+   "value": "11/20/2026"
+  },
+  "original_contract_value": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $836,400.00 Original completion 11/20/2026",
+   "value": "$836,400.00"
+  },
+  "prior_approved_changes": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "$0.00"
+  },
+  "prior_approved_days": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "0 days"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2403 Change Order No. CO-2403-004",
+   "value": "PRJ-2403"
+  },
+  "reason_category": {
+   "page": 1,
+   "quote": "Owner request",
+   "value": "Owner request"
+  },
+  "rejection_reason": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "revised_completion": {
+   "page": 1,
+   "quote": "Subcontract Sum will be increased by this Change Order $115,530.00 Revised completion (if 11/28/2026",
+   "value": "11/28/2026"
+  },
+  "revised_contract_value": {
+   "page": 1,
+   "quote": "New Subcontract Sum including this Change Order (if $951,930.00",
+   "value": "$951,930.00"
+  },
+  "schedule_days": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $836,400.00 This Change Order +8 days",
+   "value": "+8 days"
+  },
+  "status": {
+   "page": 1,
+   "quote": "Status: PENDING - submitted 10/02/2026, awaiting Owner review. Not valid for payment until approved.",
+   "value": "PENDING"
+  },
+  "status_date": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "title": {
+   "page": 1,
+   "quote": "Add six dock positions on the east elevation",
+   "value": "Add six dock positions on the east elevation"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "Northwind Dock & Door Systems",
+   "value": "Northwind Dock & Door Systems"
+  }
+ },
+ "sha256": "d9c3a7e9df265a253958711f6639c78921ff69d343f913178580bc06cc2edd02",
+ "source": "synthetic-from-manifest"
+}
