@@ -1,0 +1,193 @@
+{
+ "doc_type": "subcontract",
+ "file": "PRJ-2401_Harborview-Medical-Office/02_contracts/SC-2401-03_BrightWire-Electrical.pdf",
+ "model": "synthetic",
+ "output": {
+  "completion": {
+   "page": 1,
+   "quote": "Subcontractor shall commence the Work on June 2, 2025 and shall achieve completion of the Work no later than August 28, 2026, subject to adjustments by Change Order. Time is of the essence.",
+   "value": "August 28, 2026"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2401-03",
+   "value": "SC-2401-03"
+  },
+  "contract_value": {
+   "page": 1,
+   "quote": "Contractor shall pay Subcontractor for performance of the Work the sum of $2,410,000.00 (the \"Subcontract Sum\"),",
+   "value": "$2,410,000.00"
+  },
+  "executed": {
+   "page": 1,
+   "quote": "Agreement date April 10, 2025",
+   "value": "April 10, 2025"
+  },
+  "ld_per_day": {
+   "page": 1,
+   "quote": "damages of $1,500.00 per calendar day of delay attributable to Subcontractor. Subcontractor is responsible at its",
+   "value": "$1,500.00"
+  },
+  "lines": [
+   {
+    "amount": "$48,200.00",
+    "description": "Mobilization and submittals",
+    "item": "01",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$192,800.00",
+    "description": "Underground conduit and duct bank",
+    "item": "02",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$433,800.00",
+    "description": "Service entrance and switchgear",
+    "item": "03",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$530,200.00",
+    "description": "Branch power distribution",
+    "item": "04",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$482,000.00",
+    "description": "Lighting fixtures and controls",
+    "item": "05",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$241,000.00",
+    "description": "Low-voltage rough-in",
+    "item": "06",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$120,500.00",
+    "description": "Fire alarm interface",
+    "item": "07",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$241,000.00",
+    "description": "Generator and transfer switch",
+    "item": "08",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$120,500.00",
+    "description": "Testing and commissioning",
+    "item": "09",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   }
+  ],
+  "notes": "",
+  "notice_days": {
+   "page": 1,
+   "quote": "notice of any claim for additional cost or time within 10 calendar days of the event giving rise to the claim. No",
+   "value": "10 calendar days"
+  },
+  "payment_terms": {
+   "page": 1,
+   "quote": "Net 45 days from approved pay application",
+   "value": "Net 45 days from approved pay application"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "PRJ-2401.",
+   "value": "PRJ-2401"
+  },
+  "retainage_pct": {
+   "page": 1,
+   "quote": "4.2 Retainage of 5% shall be withheld from each progress payment and released upon final completion and",
+   "value": "5%"
+  },
+  "schedule_total": {
+   "page": 2,
+   "quote": "TOTAL SUBCONTRACT SUM $2,410,000.00 100.0%",
+   "value": "$2,410,000.00"
+  },
+  "scope": {
+   "page": 1,
+   "quote": "Electrical, lighting and low-voltage systems",
+   "value": "Electrical, lighting and low-voltage systems"
+  },
+  "start_date": {
+   "page": 1,
+   "quote": "Subcontractor shall commence the Work on June 2, 2025 and shall achieve completion of the Work no later than",
+   "value": "June 2, 2025"
+  },
+  "vendor_address": {
+   "page": 1,
+   "quote": "915 Voltage Street, Tacoma, WA 98409",
+   "value": "915 Voltage Street, Tacoma, WA 98409"
+  },
+  "vendor_contact": {
+   "page": 1,
+   "quote": "Samir Haddad",
+   "value": "Samir Haddad"
+  },
+  "vendor_email": {
+   "page": 1,
+   "quote": "shaddad@brightwire.example",
+   "value": "shaddad@brightwire.example"
+  },
+  "vendor_id": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "vendor_license": {
+   "page": 1,
+   "quote": "BRIGHWE902MN",
+   "value": "BRIGHWE902MN"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "BrightWire Electrical Contractors, LLC",
+   "value": "BrightWire Electrical Contractors, LLC"
+  },
+  "vendor_phone": {
+   "page": 1,
+   "quote": "(253) 555-0136",
+   "value": "(253) 555-0136"
+  },
+  "warranty_months": {
+   "page": 2,
+   "quote": "Subcontractor warrants the Work against defects in materials and workmanship for 12 months from substantial",
+   "value": "12 months"
+  }
+ },
+ "sha256": "48ee43170104a043cd5c3ca151c1c6479aeb4e221efff13e4849a55d19c9db5d",
+ "source": "synthetic-from-manifest"
+}

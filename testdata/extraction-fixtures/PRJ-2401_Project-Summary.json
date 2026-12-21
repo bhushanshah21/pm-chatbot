@@ -1,0 +1,163 @@
+{
+ "doc_type": "project_summary",
+ "file": "PRJ-2401_Harborview-Medical-Office/01_project/PRJ-2401_Project-Summary.pdf",
+ "model": "synthetic",
+ "output": {
+  "budget": {
+   "page": 1,
+   "quote": "Approved budget Start date Substantial completion Duration $18,500,000 03/03/2025 09/30/2026 576 calendar days",
+   "value": "$18,500,000"
+  },
+  "budget_lines": [
+   {
+    "budget": "$1,480,000",
+    "committed": "-",
+    "cost_code": "01 00 00",
+    "description": "General conditions and general requirements",
+    "page": 1
+   },
+   {
+    "budget": "$3,158,800",
+    "committed": "$2,980,000",
+    "cost_code": "03 30 00",
+    "description": "Foundations and structural concrete",
+    "page": 1
+   },
+   {
+    "budget": "$3,460,900",
+    "committed": "$3,265,000",
+    "cost_code": "23 00 00",
+    "description": "HVAC, plumbing and building automation",
+    "page": 1
+   },
+   {
+    "budget": "$2,554,600",
+    "committed": "$2,410,000",
+    "cost_code": "26 00 00",
+    "description": "Electrical, lighting and low-voltage systems",
+    "page": 1
+   },
+   {
+    "budget": "$1,319,700",
+    "committed": "$1,245,000",
+    "cost_code": "31 00 00",
+    "description": "Sitework, excavation and site utilities",
+    "page": 1
+   },
+   {
+    "budget": "$5,601,000",
+    "committed": "-",
+    "cost_code": "-",
+    "description": "Other trades (not yet committed)",
+    "page": 1
+   },
+   {
+    "budget": "$925,000",
+    "committed": "-",
+    "cost_code": "-",
+    "description": "Owner-approved contingency",
+    "page": 1
+   }
+  ],
+  "budget_total": {
+   "page": 1,
+   "quote": "TOTAL $18,500,000 $9,900,000",
+   "value": "$18,500,000"
+  },
+  "building_type": {
+   "page": 1,
+   "quote": "Medical office, 4 stories, 62,000 SF",
+   "value": "Medical office, 4 stories, 62,000 SF"
+  },
+  "delivery_method": {
+   "page": 1,
+   "quote": "CM at Risk (GMP)",
+   "value": "CM at Risk (GMP)"
+  },
+  "description": {
+   "page": 1,
+   "quote": "New four-story medical office building with ground-floor imaging suite, surgical clinic on level 2 and general practice suites on levels 3-4. Includes 180-stall surface parking lot, site utilities and frontage improvements along Pacific Avenue.",
+   "value": "New four-story medical office building with ground-floor imaging suite, surgical clinic on level 2 and general practice suites on levels 3-4. Includes 180-stall surface parking lot, site utilities and frontage improvements along Pacific Avenue."
+  },
+  "location": {
+   "page": 1,
+   "quote": "2215 Pacific Avenue, Tacoma, WA 98402",
+   "value": "2215 Pacific Avenue, Tacoma, WA 98402"
+  },
+  "milestones": [
+   {
+    "date": "03/03/2025",
+    "name": "Notice to proceed",
+    "page": 2
+   },
+   {
+    "date": "06/27/2025",
+    "name": "Foundations complete",
+    "page": 2
+   },
+   {
+    "date": "11/14/2025",
+    "name": "Structure topped out",
+    "page": 2
+   },
+   {
+    "date": "02/20/2026",
+    "name": "Building dry-in",
+    "page": 2
+   },
+   {
+    "date": "09/30/2026",
+    "name": "Substantial completion",
+    "page": 1
+   }
+  ],
+  "name": {
+   "page": 1,
+   "quote": "Harborview Medical Office Building",
+   "value": "Harborview Medical Office Building"
+  },
+  "notes": "",
+  "owner": {
+   "page": 1,
+   "quote": "Cascade Ridge Health Partners, LLC",
+   "value": "Cascade Ridge Health Partners, LLC"
+  },
+  "owner_rep": {
+   "page": 1,
+   "quote": "Elaine Moreau, Director of Facilities",
+   "value": "Elaine Moreau, Director of Facilities"
+  },
+  "pm_id": {
+   "page": 1,
+   "quote": "Project Manager Priya Raman (PM-104) priya.raman@summitpeak.example (503) 555-0141",
+   "value": "PM-104"
+  },
+  "pm_name": {
+   "page": 1,
+   "quote": "Priya Raman",
+   "value": "Priya Raman"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project number PRJ-2401",
+   "value": "PRJ-2401"
+  },
+  "start_date": {
+   "page": 1,
+   "quote": "Approved budget Start date Substantial completion Duration $18,500,000 03/03/2025 09/30/2026 576 calendar days",
+   "value": "03/03/2025"
+  },
+  "substantial_completion": {
+   "page": 2,
+   "quote": "5 Substantial completion 09/30/2026",
+   "value": "09/30/2026"
+  },
+  "superintendent": {
+   "page": 1,
+   "quote": "Rob Kessler",
+   "value": "Rob Kessler"
+  }
+ },
+ "sha256": "83e2f50c80e02319ff16c9014a4aef259f55efb7ee6412cda5bf9e4518f4c123",
+ "source": "synthetic-from-manifest"
+}

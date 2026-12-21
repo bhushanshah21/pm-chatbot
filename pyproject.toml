@@ -7,7 +7,7 @@ name = "pm-advisor"
 version = "0.1.0"
 description = "PM advisor: document ingestion and chatbot backend"
 requires-python = ">=3.11"
-dependencies = ["psycopg[binary]>=3.1", "pdfplumber>=0.11"]
+dependencies = ["psycopg[binary]>=3.1", "pdfplumber>=0.11", "anthropic>=2.23,<3"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
@@ -17,6 +17,7 @@ pm-advisor-migrate = "pm_advisor.db.migrate:main"
 pm-advisor-seed = "pm_advisor.seed.load_manifest:main"
 pm-advisor-evals = "pm_advisor.evals.__main__:main"
 pm-advisor-ingest = "pm_advisor.ingest.__main__:main"
+pm-advisor-extract = "pm_advisor.extract.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

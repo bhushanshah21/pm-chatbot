@@ -1,0 +1,126 @@
+{
+ "doc_type": "change_order",
+ "file": "PRJ-2404_Riverbend-Mixed-Use/03_change-orders/CO-2404-002_Approved.pdf",
+ "model": "synthetic",
+ "output": {
+  "amount": {
+   "page": 1,
+   "quote": "Total this Change Order $57,540.00",
+   "value": "$57,540.00"
+  },
+  "co_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2404 Change Order No. CO-2404-002",
+   "value": "CO-2404-002"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2404-03 Reason code Code requirement",
+   "value": "SC-2404-03"
+  },
+  "contract_value_prior": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $1,962,000.00 This Change Order +3 days",
+   "value": "$1,962,000.00"
+  },
+  "decided_by": {
+   "page": 1,
+   "quote": "Simone Achterberg (Owner) / Dana Whitfield (GC)",
+   "value": "Simone Achterberg (Owner) / Dana Whitfield (GC)"
+  },
+  "description": {
+   "page": 1,
+   "quote": "Title 24 energy compliance review requires upgrading residential window and slider glazing to dual-pane low-E with argon fill.",
+   "value": "Title 24 energy compliance review requires upgrading residential window and slider glazing to dual-pane low-E with argon fill."
+  },
+  "issued": {
+   "page": 1,
+   "quote": "Project Riverbend Mixed-Use Residences Date issued 10/13/2025",
+   "value": "10/13/2025"
+  },
+  "lines": [
+   {
+    "amount": "$57,540.00",
+    "description": "Dual-pane low-E glazing upgrade",
+    "item": "1",
+    "page": 1,
+    "quantity": "8,400",
+    "unit": "SF",
+    "unit_price": "$6.85"
+   }
+  ],
+  "notes": "",
+  "original_completion": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $1,962,000.00 Original completion 05/29/2026",
+   "value": "05/29/2026"
+  },
+  "original_contract_value": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $1,962,000.00 Original completion 05/29/2026",
+   "value": "$1,962,000.00"
+  },
+  "prior_approved_changes": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "$0.00"
+  },
+  "prior_approved_days": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "0 days"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2404 Change Order No. CO-2404-002",
+   "value": "PRJ-2404"
+  },
+  "reason_category": {
+   "page": 1,
+   "quote": "Code requirement",
+   "value": "Code requirement"
+  },
+  "rejection_reason": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "revised_completion": {
+   "page": 1,
+   "quote": "Subcontract Sum will be increased by this Change Order $57,540.00 Revised completion 06/01/2026",
+   "value": "06/01/2026"
+  },
+  "revised_contract_value": {
+   "page": 1,
+   "quote": "New Subcontract Sum including this Change Order $2,019,540.00",
+   "value": "$2,019,540.00"
+  },
+  "schedule_days": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $1,962,000.00 This Change Order +3 days",
+   "value": "+3 days"
+  },
+  "status": {
+   "page": 1,
+   "quote": "Status: APPROVED on 10/27/2025 by Simone Achterberg (Owner) / Dana Whitfield (GC).",
+   "value": "APPROVED"
+  },
+  "status_date": {
+   "page": 1,
+   "quote": "Status: APPROVED on 10/27/2025 by Simone Achterberg (Owner) / Dana Whitfield (GC).",
+   "value": "10/27/2025"
+  },
+  "title": {
+   "page": 1,
+   "quote": "Upgrade residential glazing to dual-pane low-E",
+   "value": "Upgrade residential glazing to dual-pane low-E"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "Clearview Glazing Co.",
+   "value": "Clearview Glazing Co."
+  }
+ },
+ "sha256": "fb190a584f8dffd36dc7413df3ac2b4f4d4c132e19ec34c83a8245a360e896bb",
+ "source": "synthetic-from-manifest"
+}

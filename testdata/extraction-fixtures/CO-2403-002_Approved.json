@@ -1,0 +1,144 @@
+{
+ "doc_type": "change_order",
+ "file": "PRJ-2403_Northgate-Logistics-Warehouse/03_change-orders/CO-2403-002_Approved.pdf",
+ "model": "synthetic",
+ "output": {
+  "amount": {
+   "page": 1,
+   "quote": "Total this Change Order $251,920.00",
+   "value": "$251,920.00"
+  },
+  "co_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2403 Change Order No. CO-2403-002",
+   "value": "CO-2403-002"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2403-02 Reason code Owner request",
+   "value": "SC-2403-02"
+  },
+  "contract_value_prior": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $4,518,032.00 This Change Order +12 days",
+   "value": "$4,518,032.00"
+  },
+  "decided_by": {
+   "page": 1,
+   "quote": "Grant Okafor (Owner) / Priya Raman (GC)",
+   "value": "Grant Okafor (Owner) / Priya Raman (GC)"
+  },
+  "description": {
+   "page": 1,
+   "quote": "Owner revision R3 adds a 5,600 SF storage mezzanine adjacent to the office. Furnish and erect mezzanine framing, composite deck and additional crane days.",
+   "value": "Owner revision R3 adds a 5,600 SF storage mezzanine adjacent to the office. Furnish and erect mezzanine framing, composite deck and additional crane days."
+  },
+  "issued": {
+   "page": 1,
+   "quote": "Project Northgate Logistics Warehouse Date issued 02/23/2026",
+   "value": "02/23/2026"
+  },
+  "lines": [
+   {
+    "amount": "$199,200.00",
+    "description": "Mezzanine structural steel",
+    "item": "1",
+    "page": 1,
+    "quantity": "48",
+    "unit": "TON",
+    "unit_price": "$4,150.00"
+   },
+   {
+    "amount": "$40,320.00",
+    "description": "Composite metal deck",
+    "item": "2",
+    "page": 1,
+    "quantity": "5,600",
+    "unit": "SF",
+    "unit_price": "$7.20"
+   },
+   {
+    "amount": "$12,400.00",
+    "description": "Additional erection crane days",
+    "item": "3",
+    "page": 1,
+    "quantity": "4",
+    "unit": "DAY",
+    "unit_price": "$3,100.00"
+   }
+  ],
+  "notes": "",
+  "original_completion": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $4,460,000.00 Original completion 08/21/2026",
+   "value": "08/21/2026"
+  },
+  "original_contract_value": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $4,460,000.00 Original completion 08/21/2026",
+   "value": "$4,460,000.00"
+  },
+  "prior_approved_changes": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $58,032.00 Prior approved extensions 0 days",
+   "value": "$58,032.00"
+  },
+  "prior_approved_days": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $58,032.00 Prior approved extensions 0 days",
+   "value": "0 days"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2403 Change Order No. CO-2403-002",
+   "value": "PRJ-2403"
+  },
+  "reason_category": {
+   "page": 1,
+   "quote": "Owner request",
+   "value": "Owner request"
+  },
+  "rejection_reason": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "revised_completion": {
+   "page": 1,
+   "quote": "Subcontract Sum will be increased by this Change Order $251,920.00 Revised completion 09/02/2026",
+   "value": "09/02/2026"
+  },
+  "revised_contract_value": {
+   "page": 1,
+   "quote": "New Subcontract Sum including this Change Order $4,769,952.00",
+   "value": "$4,769,952.00"
+  },
+  "schedule_days": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $4,518,032.00 This Change Order +12 days",
+   "value": "+12 days"
+  },
+  "status": {
+   "page": 1,
+   "quote": "Status: APPROVED on 03/09/2026 by Grant Okafor (Owner) / Priya Raman (GC).",
+   "value": "APPROVED"
+  },
+  "status_date": {
+   "page": 1,
+   "quote": "Status: APPROVED on 03/09/2026 by Grant Okafor (Owner) / Priya Raman (GC).",
+   "value": "03/09/2026"
+  },
+  "title": {
+   "page": 1,
+   "quote": "Added mezzanine framing at office area",
+   "value": "Added mezzanine framing at office area"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "Ironclad Steel Erectors, Inc.",
+   "value": "Ironclad Steel Erectors, Inc."
+  }
+ },
+ "sha256": "d827779f039145240f6fe2eaf29b1add345e7a37326832a225426e24b2cd5475",
+ "source": "synthetic-from-manifest"
+}

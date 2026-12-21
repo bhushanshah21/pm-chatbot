@@ -1,0 +1,166 @@
+{
+ "doc_type": "work_order",
+ "file": "PRJ-2404_Riverbend-Mixed-Use/02_contracts/SC-2404-03_Clearview-Glazing.pdf",
+ "model": "synthetic",
+ "output": {
+  "completion": {
+   "page": 1,
+   "quote": "Project Dana Whitfield Work period 11/03/2025 to 05/29/2026",
+   "value": "05/29/2026"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "SC-2404-03",
+   "value": "SC-2404-03"
+  },
+  "contract_value": {
+   "page": 1,
+   "quote": "Total order value $1,962,000.00",
+   "value": "$1,962,000.00"
+  },
+  "executed": {
+   "page": 1,
+   "quote": "SUBCONTRACT WORK ORDER 05/19/2025",
+   "value": "05/19/2025"
+  },
+  "ld_per_day": {
+   "page": 1,
+   "quote": "subject to liquidated damages of $1,200.00 per day.",
+   "value": "$1,200.00"
+  },
+  "lines": [
+   {
+    "amount": "$652,800.00",
+    "description": "Aluminum storefront system, thermally broken",
+    "item": "01",
+    "page": 1,
+    "quantity": "6,800",
+    "unit": "SF",
+    "unit_price": "$96.00"
+   },
+   {
+    "amount": "$758,080.00",
+    "description": "Vinyl residential windows",
+    "item": "02",
+    "page": 1,
+    "quantity": "412",
+    "unit": "EA",
+    "unit_price": "$1,840.00"
+   },
+   {
+    "amount": "$279,500.00",
+    "description": "Vinyl sliding patio doors",
+    "item": "03",
+    "page": 1,
+    "quantity": "86",
+    "unit": "EA",
+    "unit_price": "$3,250.00"
+   },
+   {
+    "amount": "$78,400.00",
+    "description": "Entrance doors and hardware",
+    "item": "04",
+    "page": 1,
+    "quantity": "8",
+    "unit": "EA",
+    "unit_price": "$9,800.00"
+   },
+   {
+    "amount": "$68,220.00",
+    "description": "Sealants and flashing",
+    "item": "05",
+    "page": 1,
+    "quantity": "1",
+    "unit": "LS",
+    "unit_price": "$68,220.00"
+   },
+   {
+    "amount": "$125,000.00",
+    "description": "Field installation and hoisting",
+    "item": "06",
+    "page": 1,
+    "quantity": "1",
+    "unit": "LS",
+    "unit_price": "$125,000.00"
+   }
+  ],
+  "notes": "",
+  "notice_days": {
+   "page": 1,
+   "quote": "3. Changes. Claims for added cost or time must be submitted in writing within 10 days. Only a written Change Order",
+   "value": "10 days"
+  },
+  "payment_terms": {
+   "page": 1,
+   "quote": "Net 45 days from approved pay application",
+   "value": "Net 45 days from approved pay application"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project PRJ-2404 Vendor contact Mei Lin Zhao",
+   "value": "PRJ-2404"
+  },
+  "retainage_pct": {
+   "page": 1,
+   "quote": "1. Payment. Net 45 days from approved pay application. Retainage: 5% of each invoice, released at final",
+   "value": "5%"
+  },
+  "schedule_total": {
+   "page": 1,
+   "quote": "Total order value $1,962,000.00",
+   "value": "$1,962,000.00"
+  },
+  "scope": {
+   "page": 1,
+   "quote": "Storefront, windows and sliding doors",
+   "value": "Storefront, windows and sliding doors"
+  },
+  "start_date": {
+   "page": 1,
+   "quote": "Project Dana Whitfield Work period 11/03/2025 to 05/29/2026",
+   "value": "11/03/2025"
+  },
+  "vendor_address": {
+   "page": 1,
+   "quote": "230 Pane Street, West Sacramento, CA 95691",
+   "value": "230 Pane Street, West Sacramento, CA 95691"
+  },
+  "vendor_contact": {
+   "page": 1,
+   "quote": "Mei Lin Zhao",
+   "value": "Mei Lin Zhao"
+  },
+  "vendor_email": {
+   "page": 1,
+   "quote": "mzhao@clearviewglazing.example",
+   "value": "mzhao@clearviewglazing.example"
+  },
+  "vendor_id": {
+   "page": 1,
+   "quote": "Vendor ID V-1011",
+   "value": "V-1011"
+  },
+  "vendor_license": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "Clearview Glazing Co.",
+   "value": "Clearview Glazing Co."
+  },
+  "vendor_phone": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "warranty_months": {
+   "page": 1,
+   "quote": "4. Warranty. 60 months parts and labor from acceptance.",
+   "value": "60 months"
+  }
+ },
+ "sha256": "1cd4e7508797821a1182157f89959ba9f1d1aa8e8c99777a542010fad46a02aa",
+ "source": "synthetic-from-manifest"
+}

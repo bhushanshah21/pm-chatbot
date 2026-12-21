@@ -1,0 +1,144 @@
+{
+ "doc_type": "change_order",
+ "file": "PRJ-2402_Willow-Creek-Elementary/03_change-orders/CO-2402-002_Approved.pdf",
+ "model": "synthetic",
+ "output": {
+  "amount": {
+   "page": 1,
+   "quote": "Total this Change Order $25,986.00",
+   "value": "$25,986.00"
+  },
+  "co_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2402 Change Order No. CO-2402-002",
+   "value": "CO-2402-002"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2402-03 Reason code Code requirement",
+   "value": "SC-2402-03"
+  },
+  "contract_value_prior": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $784,000.00 This Change Order 0 days",
+   "value": "$784,000.00"
+  },
+  "decided_by": {
+   "page": 1,
+   "quote": "Dr. Fiona Castellanos (Owner) / Marcus Ellery (GC)",
+   "value": "Dr. Fiona Castellanos (Owner) / Marcus Ellery (GC)"
+  },
+  "description": {
+   "page": 1,
+   "quote": "Fire marshal plan review comments require additional horn/strobe coverage in the corridors and library, and duct smoke detectors at six relocated air handlers.",
+   "value": "Fire marshal plan review comments require additional horn/strobe coverage in the corridors and library, and duct smoke detectors at six relocated air handlers."
+  },
+  "issued": {
+   "page": 1,
+   "quote": "Project Willow Creek Elementary School Date issued 01/06/2026",
+   "value": "01/06/2026"
+  },
+  "lines": [
+   {
+    "amount": "$15,656.00",
+    "description": "Horn/strobe notification devices",
+    "item": "1",
+    "page": 1,
+    "quantity": "38",
+    "unit": "EA",
+    "unit_price": "$412.00"
+   },
+   {
+    "amount": "$7,080.00",
+    "description": "Duct smoke detectors",
+    "item": "2",
+    "page": 1,
+    "quantity": "6",
+    "unit": "EA",
+    "unit_price": "$1,180.00"
+   },
+   {
+    "amount": "$3,250.00",
+    "description": "Panel reprogramming and re-test",
+    "item": "3",
+    "page": 1,
+    "quantity": "1",
+    "unit": "LS",
+    "unit_price": "$3,250.00"
+   }
+  ],
+  "notes": "",
+  "original_completion": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $784,000.00 Original completion 07/17/2026",
+   "value": "07/17/2026"
+  },
+  "original_contract_value": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $784,000.00 Original completion 07/17/2026",
+   "value": "$784,000.00"
+  },
+  "prior_approved_changes": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "$0.00"
+  },
+  "prior_approved_days": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "0 days"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2402 Change Order No. CO-2402-002",
+   "value": "PRJ-2402"
+  },
+  "reason_category": {
+   "page": 1,
+   "quote": "Code requirement",
+   "value": "Code requirement"
+  },
+  "rejection_reason": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "revised_completion": {
+   "page": 1,
+   "quote": "Subcontract Sum will be increased by this Change Order $25,986.00 Revised completion 07/17/2026",
+   "value": "07/17/2026"
+  },
+  "revised_contract_value": {
+   "page": 1,
+   "quote": "New Subcontract Sum including this Change Order $809,986.00",
+   "value": "$809,986.00"
+  },
+  "schedule_days": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $784,000.00 This Change Order 0 days",
+   "value": "0 days"
+  },
+  "status": {
+   "page": 1,
+   "quote": "Status: APPROVED on 01/15/2026 by Dr. Fiona Castellanos (Owner) / Marcus Ellery (GC).",
+   "value": "APPROVED"
+  },
+  "status_date": {
+   "page": 1,
+   "quote": "Status: APPROVED on 01/15/2026 by Dr. Fiona Castellanos (Owner) / Marcus Ellery (GC).",
+   "value": "01/15/2026"
+  },
+  "title": {
+   "page": 1,
+   "quote": "Additional fire alarm devices per fire marshal plan review",
+   "value": "Additional fire alarm devices per fire marshal plan review"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "Sentinel Fire Protection, Inc.",
+   "value": "Sentinel Fire Protection, Inc."
+  }
+ },
+ "sha256": "fbb346bcdcabbec8b4a1e27acec97397095928e594cbd54896b61d9ab4a97e0f",
+ "source": "synthetic-from-manifest"
+}

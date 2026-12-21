@@ -1,0 +1,184 @@
+{
+ "doc_type": "subcontract",
+ "file": "PRJ-2401_Harborview-Medical-Office/02_contracts/SC-2401-02_Granite-Line.pdf",
+ "model": "synthetic",
+ "output": {
+  "completion": {
+   "page": 1,
+   "quote": "Subcontractor shall commence the Work on April 7, 2025 and shall achieve completion of the Work no later than November 21, 2025, subject to adjustments by Change Order. Time is of the essence.",
+   "value": "November 21, 2025"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2401-02",
+   "value": "SC-2401-02"
+  },
+  "contract_value": {
+   "page": 1,
+   "quote": "Contractor shall pay Subcontractor for performance of the Work the sum of $2,980,000.00 (the \"Subcontract Sum\"),",
+   "value": "$2,980,000.00"
+  },
+  "executed": {
+   "page": 1,
+   "quote": "Agreement date February 24, 2025",
+   "value": "February 24, 2025"
+  },
+  "ld_per_day": {
+   "page": 1,
+   "quote": "damages of $2,500.00 per calendar day of delay attributable to Subcontractor. Subcontractor is responsible at its",
+   "value": "$2,500.00"
+  },
+  "lines": [
+   {
+    "amount": "$59,600.00",
+    "description": "Mobilization",
+    "item": "01",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$536,400.00",
+    "description": "Spread and continuous footings",
+    "item": "02",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$357,600.00",
+    "description": "Grade beams and pile caps",
+    "item": "03",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$655,600.00",
+    "description": "Slab on grade",
+    "item": "04",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$596,000.00",
+    "description": "Elevated slabs and decks",
+    "item": "05",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$476,800.00",
+    "description": "Columns and shear walls",
+    "item": "06",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$238,400.00",
+    "description": "Reinforcing steel",
+    "item": "07",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   },
+   {
+    "amount": "$59,600.00",
+    "description": "Finishing, curing and sealing",
+    "item": "08",
+    "page": 2,
+    "quantity": "",
+    "unit": "",
+    "unit_price": ""
+   }
+  ],
+  "notes": "",
+  "notice_days": {
+   "page": 1,
+   "quote": "notice of any claim for additional cost or time within 7 calendar days of the event giving rise to the claim. No",
+   "value": "7 calendar days"
+  },
+  "payment_terms": {
+   "page": 1,
+   "quote": "Net 30 days from approved pay application",
+   "value": "Net 30 days from approved pay application"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project PRJ-2401 - Harborview Medical Office Building",
+   "value": "PRJ-2401"
+  },
+  "retainage_pct": {
+   "page": 1,
+   "quote": "4.2 Retainage of 10% shall be withheld from each progress payment and released upon final completion and",
+   "value": "10%"
+  },
+  "schedule_total": {
+   "page": 2,
+   "quote": "TOTAL SUBCONTRACT SUM $2,980,000.00 100.0%",
+   "value": "$2,980,000.00"
+  },
+  "scope": {
+   "page": 1,
+   "quote": "Foundations and structural concrete",
+   "value": "Foundations and structural concrete"
+  },
+  "start_date": {
+   "page": 1,
+   "quote": "Subcontractor shall commence the Work on April 7, 2025 and shall achieve completion of the Work no later than",
+   "value": "April 7, 2025"
+  },
+  "vendor_address": {
+   "page": 1,
+   "quote": "4410 Basalt Avenue, Salem, OR 97301",
+   "value": "4410 Basalt Avenue, Salem, OR 97301"
+  },
+  "vendor_contact": {
+   "page": 1,
+   "quote": "Joanne Pryce",
+   "value": "Joanne Pryce"
+  },
+  "vendor_email": {
+   "page": 1,
+   "quote": "jpryce@granitelineconcrete.example",
+   "value": "jpryce@granitelineconcrete.example"
+  },
+  "vendor_id": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "vendor_license": {
+   "page": 1,
+   "quote": "CCB 228410",
+   "value": "CCB 228410"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "Granite Line Concrete Co.",
+   "value": "Granite Line Concrete Co."
+  },
+  "vendor_phone": {
+   "page": 1,
+   "quote": "(503) 555-0122",
+   "value": "(503) 555-0122"
+  },
+  "warranty_months": {
+   "page": 2,
+   "quote": "Subcontractor warrants the Work against defects in materials and workmanship for 12 months from substantial",
+   "value": "12 months"
+  }
+ },
+ "sha256": "6c12222a03efb2dd3e382f18cb6d900254440f6c140e7930bb3ac19cf2c9c5da",
+ "source": "synthetic-from-manifest"
+}

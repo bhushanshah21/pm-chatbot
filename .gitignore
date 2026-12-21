@@ -8,3 +8,6 @@ __pycache__/
 .pgdata/
 infra/*.parameters.json
 !infra/main.parameters.example.json
+.extraction-cache/
+extraction-report.json
+recorded-responses/

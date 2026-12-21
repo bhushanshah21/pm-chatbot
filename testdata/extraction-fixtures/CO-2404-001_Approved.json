@@ -1,0 +1,135 @@
+{
+ "doc_type": "change_order",
+ "file": "PRJ-2404_Riverbend-Mixed-Use/03_change-orders/CO-2404-001_Approved.pdf",
+ "model": "synthetic",
+ "output": {
+  "amount": {
+   "page": 1,
+   "quote": "Total this Change Order $57,912.00",
+   "value": "$57,912.00"
+  },
+  "co_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2404 Change Order No. CO-2404-001",
+   "value": "CO-2404-001"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2404-02 Reason code Design change / RFI",
+   "value": "SC-2404-02"
+  },
+  "contract_value_prior": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $3,915,000.00 This Change Order +4 days",
+   "value": "$3,915,000.00"
+  },
+  "decided_by": {
+   "page": 1,
+   "quote": "Simone Achterberg (Owner) / Dana Whitfield (GC)",
+   "value": "Simone Achterberg (Owner) / Dana Whitfield (GC)"
+  },
+  "description": {
+   "page": 1,
+   "quote": "Structural engineer's response to RFI 47 revises shear wall nailing schedule on levels 2-3 and adds hold-downs at corridor walls.",
+   "value": "Structural engineer's response to RFI 47 revises shear wall nailing schedule on levels 2-3 and adds hold-downs at corridor walls."
+  },
+  "issued": {
+   "page": 1,
+   "quote": "Project Riverbend Mixed-Use Residences Date issued 07/28/2025",
+   "value": "07/28/2025"
+  },
+  "lines": [
+   {
+    "amount": "$26,832.00",
+    "description": "Additional hold-down assemblies",
+    "item": "1",
+    "page": 1,
+    "quantity": "312",
+    "unit": "EA",
+    "unit_price": "$86.00"
+   },
+   {
+    "amount": "$31,080.00",
+    "description": "Framing labor for revised nailing",
+    "item": "2",
+    "page": 1,
+    "quantity": "420",
+    "unit": "HR",
+    "unit_price": "$74.00"
+   }
+  ],
+  "notes": "",
+  "original_completion": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $3,915,000.00 Original completion 12/12/2025",
+   "value": "12/12/2025"
+  },
+  "original_contract_value": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $3,915,000.00 Original completion 12/12/2025",
+   "value": "$3,915,000.00"
+  },
+  "prior_approved_changes": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "$0.00"
+  },
+  "prior_approved_days": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "0 days"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2404 Change Order No. CO-2404-001",
+   "value": "PRJ-2404"
+  },
+  "reason_category": {
+   "page": 1,
+   "quote": "Design change / RFI",
+   "value": "Design change / RFI"
+  },
+  "rejection_reason": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "revised_completion": {
+   "page": 1,
+   "quote": "Subcontract Sum will be increased by this Change Order $57,912.00 Revised completion 12/16/2025",
+   "value": "12/16/2025"
+  },
+  "revised_contract_value": {
+   "page": 1,
+   "quote": "New Subcontract Sum including this Change Order $3,972,912.00",
+   "value": "$3,972,912.00"
+  },
+  "schedule_days": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $3,915,000.00 This Change Order +4 days",
+   "value": "+4 days"
+  },
+  "status": {
+   "page": 1,
+   "quote": "Status: APPROVED on 08/11/2025 by Simone Achterberg (Owner) / Dana Whitfield (GC).",
+   "value": "APPROVED"
+  },
+  "status_date": {
+   "page": 1,
+   "quote": "Status: APPROVED on 08/11/2025 by Simone Achterberg (Owner) / Dana Whitfield (GC).",
+   "value": "08/11/2025"
+  },
+  "title": {
+   "page": 1,
+   "quote": "Revised shear wall nailing and hold-downs per RFI 47",
+   "value": "Revised shear wall nailing and hold-downs per RFI 47"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "Cascade Timber Framing, LLC",
+   "value": "Cascade Timber Framing, LLC"
+  }
+ },
+ "sha256": "036223a5dd394e49ee63b3762865de22de3af0322008b72ef6cfd7cb55807cdb",
+ "source": "synthetic-from-manifest"
+}
