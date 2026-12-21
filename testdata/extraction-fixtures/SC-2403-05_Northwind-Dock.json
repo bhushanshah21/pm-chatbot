@@ -1,0 +1,166 @@
+{
+ "doc_type": "work_order",
+ "file": "PRJ-2403_Northgate-Logistics-Warehouse/02_contracts/SC-2403-05_Northwind-Dock.pdf",
+ "model": "synthetic",
+ "output": {
+  "completion": {
+   "page": 1,
+   "quote": "Project Priya Raman Work period 08/03/2026 to 11/20/2026",
+   "value": "11/20/2026"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "SC-2403-05",
+   "value": "SC-2403-05"
+  },
+  "contract_value": {
+   "page": 1,
+   "quote": "Total order value $836,400.00",
+   "value": "$836,400.00"
+  },
+  "executed": {
+   "page": 1,
+   "quote": "SUBCONTRACT WORK ORDER 02/09/2026",
+   "value": "02/09/2026"
+  },
+  "ld_per_day": {
+   "page": 1,
+   "quote": "subject to liquidated damages of $800.00 per day.",
+   "value": "$800.00"
+  },
+  "lines": [
+   {
+    "amount": "$384,000.00",
+    "description": "Hydraulic dock levelers, 7 x 8 ft, 45,000 lb",
+    "item": "01",
+    "page": 1,
+    "quantity": "40",
+    "unit": "EA",
+    "unit_price": "$9,600.00"
+   },
+   {
+    "amount": "$286,000.00",
+    "description": "Insulated overhead sectional doors, 9 x 10 ft",
+    "item": "02",
+    "page": 1,
+    "quantity": "40",
+    "unit": "EA",
+    "unit_price": "$7,150.00"
+   },
+   {
+    "amount": "$49,600.00",
+    "description": "Drive-in doors, 14 x 16 ft",
+    "item": "03",
+    "page": 1,
+    "quantity": "4",
+    "unit": "EA",
+    "unit_price": "$12,400.00"
+   },
+   {
+    "amount": "$74,000.00",
+    "description": "Dock seals",
+    "item": "04",
+    "page": 1,
+    "quantity": "40",
+    "unit": "EA",
+    "unit_price": "$1,850.00"
+   },
+   {
+    "amount": "$21,800.00",
+    "description": "Dock bumpers and LED dock lights",
+    "item": "05",
+    "page": 1,
+    "quantity": "40",
+    "unit": "EA",
+    "unit_price": "$545.00"
+   },
+   {
+    "amount": "$21,000.00",
+    "description": "Installation supervision",
+    "item": "06",
+    "page": 1,
+    "quantity": "1",
+    "unit": "LS",
+    "unit_price": "$21,000.00"
+   }
+  ],
+  "notes": "",
+  "notice_days": {
+   "page": 1,
+   "quote": "3. Changes. Claims for added cost or time must be submitted in writing within 10 days. Only a written Change Order",
+   "value": "10 days"
+  },
+  "payment_terms": {
+   "page": 1,
+   "quote": "Net 30 days; 30% deposit released at material release",
+   "value": "Net 30 days; 30% deposit released at material release"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project PRJ-2403 Vendor contact Colin Ashby",
+   "value": "PRJ-2403"
+  },
+  "retainage_pct": {
+   "page": 1,
+   "quote": "1. Payment. Net 30 days; 30% deposit released at material release. Retainage: 5% of each invoice, released at final",
+   "value": "5%"
+  },
+  "schedule_total": {
+   "page": 1,
+   "quote": "Total order value $836,400.00",
+   "value": "$836,400.00"
+  },
+  "scope": {
+   "page": 1,
+   "quote": "Dock levelers, seals and overhead doors",
+   "value": "Dock levelers, seals and overhead doors"
+  },
+  "start_date": {
+   "page": 1,
+   "quote": "Project Priya Raman Work period 08/03/2026 to 11/20/2026",
+   "value": "08/03/2026"
+  },
+  "vendor_address": {
+   "page": 1,
+   "quote": "5120 Freight Parkway, Reno, NV 89502",
+   "value": "5120 Freight Parkway, Reno, NV 89502"
+  },
+  "vendor_contact": {
+   "page": 1,
+   "quote": "Colin Ashby",
+   "value": "Colin Ashby"
+  },
+  "vendor_email": {
+   "page": 1,
+   "quote": "cashby@northwinddock.example",
+   "value": "cashby@northwinddock.example"
+  },
+  "vendor_id": {
+   "page": 1,
+   "quote": "97205 Vendor ID V-1009",
+   "value": "V-1009"
+  },
+  "vendor_license": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "Northwind Dock & Door Systems",
+   "value": "Northwind Dock & Door Systems"
+  },
+  "vendor_phone": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "warranty_months": {
+   "page": 1,
+   "quote": "4. Warranty. 24 months parts and labor from acceptance.",
+   "value": "24 months"
+  }
+ },
+ "sha256": "62730ed166793d1f69bf760ff7493a72287842d47f1933c728b8c68ee776757a",
+ "source": "synthetic-from-manifest"
+}

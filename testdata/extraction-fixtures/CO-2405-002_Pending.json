@@ -1,0 +1,135 @@
+{
+ "doc_type": "change_order",
+ "file": "PRJ-2405_Cedar-Point-WTP-Upgrade/03_change-orders/CO-2405-002_Pending.pdf",
+ "model": "synthetic",
+ "output": {
+  "amount": {
+   "page": 1,
+   "quote": "Total this Change Order $28,460.00",
+   "value": "$28,460.00"
+  },
+  "co_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2405 Change Order No. CO-2405-002",
+   "value": "CO-2405-002"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2405-01 Reason code Owner request",
+   "value": "SC-2405-01"
+  },
+  "contract_value_prior": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $1,486,000.00 This Change Order 0 days",
+   "value": "$1,486,000.00"
+  },
+  "decided_by": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "description": {
+   "page": 1,
+   "quote": "District IT security standard issued after award requires an industrial firewall pair between the SCADA and business networks and a secure remote access gateway.",
+   "value": "District IT security standard issued after award requires an industrial firewall pair between the SCADA and business networks and a secure remote access gateway."
+  },
+  "issued": {
+   "page": 1,
+   "quote": "Project Cedar Point Water Treatment Plant Upgrade Date issued 11/30/2026",
+   "value": "11/30/2026"
+  },
+  "lines": [
+   {
+    "amount": "$17,900.00",
+    "description": "Industrial firewall appliances",
+    "item": "1",
+    "page": 1,
+    "quantity": "2",
+    "unit": "EA",
+    "unit_price": "$8,950.00"
+   },
+   {
+    "amount": "$10,560.00",
+    "description": "Configuration and penetration testing",
+    "item": "2",
+    "page": 1,
+    "quantity": "64",
+    "unit": "HR",
+    "unit_price": "$165.00"
+   }
+  ],
+  "notes": "",
+  "original_completion": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $1,486,000.00 Original completion 04/16/2027",
+   "value": "04/16/2027"
+  },
+  "original_contract_value": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $1,486,000.00 Original completion 04/16/2027",
+   "value": "$1,486,000.00"
+  },
+  "prior_approved_changes": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "$0.00"
+  },
+  "prior_approved_days": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "0 days"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2405 Change Order No. CO-2405-002",
+   "value": "PRJ-2405"
+  },
+  "reason_category": {
+   "page": 1,
+   "quote": "Owner request",
+   "value": "Owner request"
+  },
+  "rejection_reason": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "revised_completion": {
+   "page": 1,
+   "quote": "Subcontract Sum will be increased by this Change Order $28,460.00 Revised completion (if 04/16/2027",
+   "value": "04/16/2027"
+  },
+  "revised_contract_value": {
+   "page": 1,
+   "quote": "New Subcontract Sum including this Change Order (if $1,514,460.00",
+   "value": "$1,514,460.00"
+  },
+  "schedule_days": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $1,486,000.00 This Change Order 0 days",
+   "value": "0 days"
+  },
+  "status": {
+   "page": 1,
+   "quote": "Status: PENDING - submitted 11/30/2026, awaiting Owner review. Not valid for payment until approved.",
+   "value": "PENDING"
+  },
+  "status_date": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "title": {
+   "page": 1,
+   "quote": "Add industrial firewall and secure remote access",
+   "value": "Add industrial firewall and secure remote access"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "Delta Process Controls, Inc.",
+   "value": "Delta Process Controls, Inc."
+  }
+ },
+ "sha256": "b66d220790d205fe5147b3f79952e317289df88d4fb635648895b07f7d4d29e0",
+ "source": "synthetic-from-manifest"
+}

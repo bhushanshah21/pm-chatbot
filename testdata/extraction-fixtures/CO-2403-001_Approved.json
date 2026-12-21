@@ -1,0 +1,126 @@
+{
+ "doc_type": "change_order",
+ "file": "PRJ-2403_Northgate-Logistics-Warehouse/03_change-orders/CO-2403-001_Approved.pdf",
+ "model": "synthetic",
+ "output": {
+  "amount": {
+   "page": 1,
+   "quote": "Total this Change Order $58,032.00",
+   "value": "$58,032.00"
+  },
+  "co_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2403 Change Order No. CO-2403-001",
+   "value": "CO-2403-001"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2403-02 Reason code Escalation",
+   "value": "SC-2403-02"
+  },
+  "contract_value_prior": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $4,460,000.00 This Change Order 0 days",
+   "value": "$4,460,000.00"
+  },
+  "decided_by": {
+   "page": 1,
+   "quote": "Grant Okafor (Owner) / Priya Raman (GC)",
+   "value": "Grant Okafor (Owner) / Priya Raman (GC)"
+  },
+  "description": {
+   "page": 1,
+   "quote": "Mill price increase on wide-flange shapes between bid and mill order, payable under the material escalation clause of the subcontract (Article 4.4). Escalation applied to 312 tons at the documented index difference.",
+   "value": "Mill price increase on wide-flange shapes between bid and mill order, payable under the material escalation clause of the subcontract (Article 4.4). Escalation applied to 312 tons at the documented index difference."
+  },
+  "issued": {
+   "page": 1,
+   "quote": "Project Northgate Logistics Warehouse Date issued 01/08/2026",
+   "value": "01/08/2026"
+  },
+  "lines": [
+   {
+    "amount": "$58,032.00",
+    "description": "Wide-flange material escalation",
+    "item": "1",
+    "page": 1,
+    "quantity": "312",
+    "unit": "TON",
+    "unit_price": "$186.00"
+   }
+  ],
+  "notes": "",
+  "original_completion": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $4,460,000.00 Original completion 08/21/2026",
+   "value": "08/21/2026"
+  },
+  "original_contract_value": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $4,460,000.00 Original completion 08/21/2026",
+   "value": "$4,460,000.00"
+  },
+  "prior_approved_changes": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "$0.00"
+  },
+  "prior_approved_days": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "0 days"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2403 Change Order No. CO-2403-001",
+   "value": "PRJ-2403"
+  },
+  "reason_category": {
+   "page": 1,
+   "quote": "Escalation",
+   "value": "Escalation"
+  },
+  "rejection_reason": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "revised_completion": {
+   "page": 1,
+   "quote": "Subcontract Sum will be increased by this Change Order $58,032.00 Revised completion 08/21/2026",
+   "value": "08/21/2026"
+  },
+  "revised_contract_value": {
+   "page": 1,
+   "quote": "New Subcontract Sum including this Change Order $4,518,032.00",
+   "value": "$4,518,032.00"
+  },
+  "schedule_days": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $4,460,000.00 This Change Order 0 days",
+   "value": "0 days"
+  },
+  "status": {
+   "page": 1,
+   "quote": "Status: APPROVED on 01/20/2026 by Grant Okafor (Owner) / Priya Raman (GC).",
+   "value": "APPROVED"
+  },
+  "status_date": {
+   "page": 1,
+   "quote": "Status: APPROVED on 01/20/2026 by Grant Okafor (Owner) / Priya Raman (GC).",
+   "value": "01/20/2026"
+  },
+  "title": {
+   "page": 1,
+   "quote": "Structural steel material price escalation",
+   "value": "Structural steel material price escalation"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "Ironclad Steel Erectors, Inc.",
+   "value": "Ironclad Steel Erectors, Inc."
+  }
+ },
+ "sha256": "2f500d485bdde560001fd7e57b7129c6c5d4b04dbfdaa3c70501b3e9ec83a4e0",
+ "source": "synthetic-from-manifest"
+}

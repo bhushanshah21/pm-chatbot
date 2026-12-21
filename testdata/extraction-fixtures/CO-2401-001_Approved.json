@@ -1,0 +1,144 @@
+{
+ "doc_type": "change_order",
+ "file": "PRJ-2401_Harborview-Medical-Office/03_change-orders/CO-2401-001_Approved.pdf",
+ "model": "synthetic",
+ "output": {
+  "amount": {
+   "page": 1,
+   "quote": "Total this Change Order $155,325.00",
+   "value": "$155,325.00"
+  },
+  "co_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2401 Change Order No. CO-2401-001",
+   "value": "CO-2401-001"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2401-01 Reason code Differing site condition",
+   "value": "SC-2401-01"
+  },
+  "contract_value_prior": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $1,245,000.00 This Change Order +6 days",
+   "value": "$1,245,000.00"
+  },
+  "decided_by": {
+   "page": 1,
+   "quote": "Elaine Moreau (Owner) / Priya Raman (GC)",
+   "value": "Elaine Moreau (Owner) / Priya Raman (GC)"
+  },
+  "description": {
+   "page": 1,
+   "quote": "During mass excavation at the building pad, the geotechnical engineer identified soft organic silt 3 to 5 feet below design subgrade across grid lines C-F. Over-excavate unsuitable material, haul off site and replace with imported structural fill compacted to 95% modified Proctor.",
+   "value": "During mass excavation at the building pad, the geotechnical engineer identified soft organic silt 3 to 5 feet below design subgrade across grid lines C-F. Over-excavate unsuitable material, haul off site and replace with imported structural fill compacted to 95% modified Proctor."
+  },
+  "issued": {
+   "page": 1,
+   "quote": "Project Harborview Medical Office Building Date issued 04/02/2025",
+   "value": "04/02/2025"
+  },
+  "lines": [
+   {
+    "amount": "$70,300.00",
+    "description": "Over-excavation and off-haul of unsuitable soils",
+    "item": "1",
+    "page": 1,
+    "quantity": "1,850",
+    "unit": "CY",
+    "unit_price": "$38.00"
+   },
+   {
+    "amount": "$78,625.00",
+    "description": "Import and place structural fill",
+    "item": "2",
+    "page": 1,
+    "quantity": "1,850",
+    "unit": "CY",
+    "unit_price": "$42.50"
+   },
+   {
+    "amount": "$6,400.00",
+    "description": "Additional geotechnical testing and observation",
+    "item": "3",
+    "page": 1,
+    "quantity": "1",
+    "unit": "LS",
+    "unit_price": "$6,400.00"
+   }
+  ],
+  "notes": "",
+  "original_completion": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $1,245,000.00 Original completion 07/25/2025",
+   "value": "07/25/2025"
+  },
+  "original_contract_value": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $1,245,000.00 Original completion 07/25/2025",
+   "value": "$1,245,000.00"
+  },
+  "prior_approved_changes": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "$0.00"
+  },
+  "prior_approved_days": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "0 days"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2401 Change Order No. CO-2401-001",
+   "value": "PRJ-2401"
+  },
+  "reason_category": {
+   "page": 1,
+   "quote": "Differing site condition",
+   "value": "Differing site condition"
+  },
+  "rejection_reason": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "revised_completion": {
+   "page": 1,
+   "quote": "Subcontract Sum will be increased by this Change Order $155,325.00 Revised completion 07/31/2025",
+   "value": "07/31/2025"
+  },
+  "revised_contract_value": {
+   "page": 1,
+   "quote": "New Subcontract Sum including this Change Order $1,400,325.00",
+   "value": "$1,400,325.00"
+  },
+  "schedule_days": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $1,245,000.00 This Change Order +6 days",
+   "value": "+6 days"
+  },
+  "status": {
+   "page": 1,
+   "quote": "Status: APPROVED on 04/18/2025 by Elaine Moreau (Owner) / Priya Raman (GC).",
+   "value": "APPROVED"
+  },
+  "status_date": {
+   "page": 1,
+   "quote": "Status: APPROVED on 04/18/2025 by Elaine Moreau (Owner) / Priya Raman (GC).",
+   "value": "04/18/2025"
+  },
+  "title": {
+   "page": 1,
+   "quote": "Removal of unsuitable soils and import of structural fill",
+   "value": "Removal of unsuitable soils and import of structural fill"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "TerraFirm Excavation & Grading, Inc.",
+   "value": "TerraFirm Excavation & Grading, Inc."
+  }
+ },
+ "sha256": "ce7ae7edb63846c80e4e111a02a117f6e43a2f8ca1d9a1fcd7acb7298ac9b324",
+ "source": "synthetic-from-manifest"
+}

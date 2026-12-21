@@ -5,8 +5,8 @@ contract and change order PDFs, with every figure cited and every answer
 limited to the projects Simplifier says the PM can see.
 
 The design is in the Claude Doc *PM Advisor: document ingestion design*. This
-repository follows its build plan: **step 1, Foundation** and **step 2, read
-and sort** are here.
+repository follows its build plan: **step 1, Foundation**, **step 2, read
+and sort** and **step 3, extraction and publishing** are here.
 
 ## Step 1: Foundation
 
@@ -76,6 +76,104 @@ pm-advisor-ingest testdata/sample-pdfs \
 pm-advisor-ingest DIR --dsn postgresql://<pipeline login>@host/pm_advisor --projects projects.csv
 ```
 
+## Step 3: Extract, check and publish
+
+Done when field and table accuracy meet the gates and a contract's value
+comes out right for any past date. With a correct reading of the 39 sample
+PDFs, the pipeline publishes all 39, every amount, ID, date and table cell
+matches the manifest, and every contract's value is right on every date a
+change order moved it (SC-2401-01: $1,245,000.00 on April 1, 2025 and
+$1,400,325.00 from April 18, 2025). How well Claude itself reads the PDFs is
+measured by the live eval below.
+
+| Stage | What it does | Where |
+|---|---|---|
+| 6 Field extraction | Claude fills a strict JSON schema per document type (subcontract, work order, change order, project summary) from the page text. Every value comes back exactly as printed, with its page and a quote. | `src/pm_advisor/extract/schemas.py`, `prompts.py`, `client.py` |
+| Normalise | Printed values to typed ones: both date formats to ISO, `($47,250.00)` to -47250.00, `+6 days` to 6, vendors to one vendor ID. | `src/pm_advisor/ingest/normalize.py`, `extract/build.py`, `extract/ledger.py` |
+| 7 Validate and score | Rule checks, listed below. The score is the share that pass; a document is published only when all pass. | `src/pm_advisor/extract/checks.py` |
+| 8 Publish | One transaction per document: business rows, change order status history, one provenance row per value (page and quote), document status `published`. | `src/pm_advisor/extract/publish.py`, `db/migrations/0007_*` |
+| Score | Field and table accuracy, vendors, point-in-time values and wrong published values, against `manifest.json`. | `src/pm_advisor/evals/extraction.py` |
+
+Extraction calls the Claude API with the default model and effort set in
+`src/pm_advisor/extract/client.py`, with structured outputs so the answer
+always fits the schema, and the API's server-side fallback in case a request
+is declined for policy reasons (the model that answered is recorded). Set
+`PM_ADVISOR_EXTRACT_MODEL` or `--model` to use another.
+
+**Checks before anything goes live.** A document goes to the review queue,
+with the failed checks as reasons, when any of these fails:
+
+- a required field is missing or a value can't be read;
+- an amount, date, number, ID or status isn't word for word inside its quote
+  on the cited page, or a text field's words aren't on its page;
+- lines don't sum to the total, quantity x unit price isn't the amount, the
+  schedule total isn't the contract value, or budget lines don't sum to the
+  budget;
+- a second, model-free reading of the same table (stage 5) disagrees with
+  the model's lines;
+- on a change order: prior sum + this change isn't the new sum, original +
+  previously approved isn't the prior sum, revised completion isn't original
+  + days, the original sum or completion isn't its contract's, or the
+  "previously approved" figures aren't the change orders already approved on
+  that contract; its status isn't read from the approval block, or a decided
+  change order has no decision date;
+- the IDs on the page aren't the project, contract and change order step 2
+  matched, or the vendor doesn't resolve to one vendor;
+- the contract or change order is already published from another file (a
+  new version, or a status change that would move a contract value, is
+  confirmed by a person first).
+
+If the model gives no usable answer (a refusal, a cut-off or malformed
+answer), the document goes to review too; it is not retried. Every 50th file
+by hash is flagged for the design's 2% audit (`audit_sample` in the validate
+run).
+
+**Document text is untrusted.** A PDF can carry text written to steer the
+model. The prompt marks the document as data and asks for any such text to
+be reported in `notes`; page text can't close or open the prompt's own tags;
+the model has no tools; and a figure it was talked into still has to be on
+the page and fit the document's own arithmetic. A test plants an instruction
+to report a different contract sum and shows the arithmetic catches it, and
+the live job checks that Claude ignores it.
+
+**Reruns are safe and free.** The raw answer is kept per run with the prompt
+version (a hash of the prompt and schemas) and the model. A rerun reuses it
+instead of calling the model, a published document is never extracted again,
+and every write is keyed by business IDs and document ID.
+
+```bash
+# Offline, no database, no API key: recorded stand-in answers, scored
+pm-advisor-extract testdata/sample-pdfs \
+  --projects testdata/sample-pdfs/manifest-csv/projects.csv \
+  --fixtures testdata/extraction-fixtures \
+  --manifest testdata/sample-pdfs/manifest.json
+
+# Live: Claude reads the PDFs (ant auth login, or set ANTHROPIC_API_KEY)
+pm-advisor-extract testdata/sample-pdfs --projects ... --live --cache .extraction-cache \
+  --manifest testdata/sample-pdfs/manifest.json
+
+# Publish to the database (runs step 2 first for new files)
+pm-advisor-extract DIR --projects projects.csv --live --dsn postgresql://<pipeline login>@host/pm_advisor
+```
+
+**Recorded answers.** `testdata/extraction-fixtures/` holds one answer per
+sample PDF in the exact shape of the schema, so the pipeline, the checks and
+publishing run in CI with no key and no cost. They are stand-ins built from
+the manifest by `testdata/tools/make_extraction_fixtures.py` (each value
+found on its page next to its label), not recorded Claude output: they show
+that a correct reading becomes correct rows, not that the model reads
+correctly.
+
+**Live eval in CI.** The `extraction-live` job runs when the repository has
+an `ANTHROPIC_API_KEY` secret (Settings, Secrets and variables, Actions). It
+has Claude read all 39 PDFs, scores the result against the manifest with the
+same gates, checks the planted-instruction case, and uploads the scorecard
+and Claude's answers as an artifact (`live-extraction`), which can be
+committed as recorded responses. Answers are cached by exact request, so the
+job only calls the API when the prompt, schemas, model or PDFs change; a full
+run is roughly $5 to $10 with the default model (an estimate from token
+counts; the job prints the actual tokens and cost).
+
 ## How access works
 
 ```
@@ -139,6 +237,16 @@ pm-advisor-evals   --dsn postgresql://<chatbot login>@host/pm_advisor
   still open questions; change the patterns there once they are known.
 - **The known project list is a CSV.** It stands in for Simplifier's project
   list endpoint, which is still to be confirmed.
+- **Which models may read contract text is your security team's call.**
+  The design sends contract text only to models in your own Azure
+  subscription; step 3 uses the Claude API directly, as chosen for the
+  build. Settle this before real documents go through it. The API key
+  belongs in Key Vault for the deployed workers (step 8), never in code.
+- **The stand-in answers are cleaner than a model.** The offline scorecard
+  is 100% by construction; the live eval is the real accuracy number.
+- **Long change order descriptions and addresses that wrap** are checked
+  word by word, not as one exact span, because the text layer can interleave
+  two columns. Figures are always checked exactly.
 - **No LLM tie-breaker yet.** Classification ties go to review. The fuzzy
   match is a simple word overlap that only ranks candidates for a reviewer.
 - **Page text is kept in `ingest_runs.output`.** Fine for the sample; at

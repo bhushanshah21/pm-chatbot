@@ -17,7 +17,7 @@ from decimal import Decimal
 from typing import Iterable
 
 from pm_advisor.evals.scoring import GATES
-from pm_advisor.ingest.normalize import parse_money
+from pm_advisor.ingest.tables import line_table
 
 LAYOUT_TYPE = {"A": "subcontract", "B": "work_order"}
 
@@ -128,32 +128,6 @@ class TableScore:
     @property
     def passed(self) -> bool:
         return self.row_count >= GATES["table_row_count"] and self.cell_match >= GATES["table_cell_match"]
-
-
-# First header cell of the line table in each document type.
-LINE_TABLE_HEADERS = {"subcontract": "item", "work_order": "line", "change_order": "no."}
-AMOUNT_HEADERS = ("scheduled value", "extended", "amount")
-
-
-def line_table(parsed, doc_type: str):
-    """The schedule of values, pricing schedule or CO cost breakdown, as
-    (amounts of the numbered lines, printed total)."""
-    key = LINE_TABLE_HEADERS.get(doc_type)
-    for t in parsed.tables:
-        if not t.header or t.header[0].lower() != key:
-            continue
-        col = next((i for i, h in enumerate(t.header) if h.lower() in AMOUNT_HEADERS), None)
-        if col is None:
-            continue
-        lines, total = [], None
-        for row in t.rows:
-            cells = row.cells
-            if cells[0].strip():
-                lines.append(parse_money(cells[col]))
-            elif any("total" in c.lower() for c in cells):
-                total = parse_money(cells[col])
-        return lines, total
-    return None, None
 
 
 def score_tables(results: Iterable, expected: dict[str, Expected]) -> TableScore:

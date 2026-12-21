@@ -1,0 +1,135 @@
+{
+ "doc_type": "change_order",
+ "file": "PRJ-2402_Willow-Creek-Elementary/03_change-orders/CO-2402-003_Rejected.pdf",
+ "model": "synthetic",
+ "output": {
+  "amount": {
+   "page": 1,
+   "quote": "Total this Change Order $44,480.00",
+   "value": "$44,480.00"
+  },
+  "co_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2402 Change Order No. CO-2402-003",
+   "value": "CO-2402-003"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2402-02 Reason code Acceleration",
+   "value": "SC-2402-02"
+  },
+  "contract_value_prior": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $1,642,500.00 This Change Order 0 days",
+   "value": "$1,642,500.00"
+  },
+  "decided_by": {
+   "page": 1,
+   "quote": "Marcus Ellery (GC)",
+   "value": "Marcus Ellery (GC)"
+  },
+  "description": {
+   "page": 1,
+   "quote": "Subcontractor requests premium-time compensation to recover a three-week delay in Phase 2 ceiling installation so classrooms can be turned over on June 12, 2026.",
+   "value": "Subcontractor requests premium-time compensation to recover a three-week delay in Phase 2 ceiling installation so classrooms can be turned over on June 12, 2026."
+  },
+  "issued": {
+   "page": 1,
+   "quote": "Project Willow Creek Elementary School Date issued 04/20/2026",
+   "value": "04/20/2026"
+  },
+  "lines": [
+   {
+    "amount": "$37,120.00",
+    "description": "Premium-time labor",
+    "item": "1",
+    "page": 1,
+    "quantity": "640",
+    "unit": "HR",
+    "unit_price": "$58.00"
+   },
+   {
+    "amount": "$7,360.00",
+    "description": "Additional supervision",
+    "item": "2",
+    "page": 1,
+    "quantity": "80",
+    "unit": "HR",
+    "unit_price": "$92.00"
+   }
+  ],
+  "notes": "",
+  "original_completion": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $1,642,500.00 Original completion 06/12/2026",
+   "value": "06/12/2026"
+  },
+  "original_contract_value": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $1,642,500.00 Original completion 06/12/2026",
+   "value": "$1,642,500.00"
+  },
+  "prior_approved_changes": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "$0.00"
+  },
+  "prior_approved_days": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "0 days"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2402 Change Order No. CO-2402-003",
+   "value": "PRJ-2402"
+  },
+  "reason_category": {
+   "page": 1,
+   "quote": "Acceleration",
+   "value": "Acceleration"
+  },
+  "rejection_reason": {
+   "page": 1,
+   "quote": "Delay was caused by late subcontractor material deliveries; acceleration is at subcontractor's own cost under Article 6.",
+   "value": "Delay was caused by late subcontractor material deliveries; acceleration is at subcontractor's own cost under Article 6."
+  },
+  "revised_completion": {
+   "page": 1,
+   "quote": "Subcontract Sum will be increased by this Change Order $44,480.00 Revised completion (not 06/12/2026",
+   "value": "06/12/2026"
+  },
+  "revised_contract_value": {
+   "page": 1,
+   "quote": "New Subcontract Sum including this Change Order $1,686,980.00",
+   "value": "$1,686,980.00"
+  },
+  "schedule_days": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $1,642,500.00 This Change Order 0 days",
+   "value": "0 days"
+  },
+  "status": {
+   "page": 1,
+   "quote": "Status: REJECTED on 05/04/2026 by Marcus Ellery (GC).",
+   "value": "REJECTED"
+  },
+  "status_date": {
+   "page": 1,
+   "quote": "Status: REJECTED on 05/04/2026 by Marcus Ellery (GC).",
+   "value": "05/04/2026"
+  },
+  "title": {
+   "page": 1,
+   "quote": "Overtime to recover Phase 2 classroom schedule",
+   "value": "Overtime to recover Phase 2 classroom schedule"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "Keystone Drywall & Interiors",
+   "value": "Keystone Drywall & Interiors"
+  }
+ },
+ "sha256": "78deb2594ddaf24677f8a58f03e65ffecfcf145d6f3fb5de611e2f3fd64a02b3",
+ "source": "synthetic-from-manifest"
+}

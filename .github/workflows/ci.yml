@@ -56,6 +56,72 @@ jobs:
           pm-advisor-ingest testdata/sample-pdfs \
             --projects testdata/sample-pdfs/manifest-csv/projects.csv \
             --manifest testdata/sample-pdfs/manifest.json
+      - name: Extract, check and publish with recorded stand-in answers (no API key)
+        # Proves the pipeline turns a correct reading into correct rows and
+        # point-in-time values. How well the model reads is the live job below.
+        run: |
+          pm-advisor-extract testdata/sample-pdfs \
+            --projects testdata/sample-pdfs/manifest-csv/projects.csv \
+            --fixtures testdata/extraction-fixtures \
+            --manifest testdata/sample-pdfs/manifest.json
+
+  extraction-live:
+    # Step 3 live eval: Claude reads the 39 sample PDFs and the result is
+    # scored against the manifest. Runs only when the ANTHROPIC_API_KEY
+    # repository secret is set; otherwise it says so and passes. Answers are
+    # cached by exact request, so a rerun with the same prompt, model and
+    # PDFs makes no API calls; a change to any of them calls the model again
+    # (roughly $5 to $10 for all 39 documents with the default model).
+    runs-on: ubuntu-latest
+    concurrency:
+      group: extraction-live-${{ github.ref }}
+      cancel-in-progress: false
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      PM_ADVISOR_EXTRACT_CACHE: .extraction-cache
+    steps:
+      - id: key
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::notice title=Live extraction skipped::Add an ANTHROPIC_API_KEY repository secret to run the live extraction eval."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.key.outputs.present == 'true'
+        uses: actions/checkout@v4
+      - if: steps.key.outputs.present == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: steps.key.outputs.present == 'true'
+        run: pip install -e ".[dev]"
+      - if: steps.key.outputs.present == 'true'
+        uses: actions/cache@v4
+        with:
+          path: .extraction-cache
+          key: extraction-${{ hashFiles('src/pm_advisor/extract/**', 'testdata/sample-pdfs/**/*.pdf') }}
+          restore-keys: extraction-
+      - name: Claude reads the 39 sample PDFs, scored against the manifest
+        if: steps.key.outputs.present == 'true'
+        run: |
+          pm-advisor-extract testdata/sample-pdfs \
+            --projects testdata/sample-pdfs/manifest-csv/projects.csv \
+            --live --cache .extraction-cache \
+            --record-fixtures recorded-responses \
+            --manifest testdata/sample-pdfs/manifest.json \
+            --report extraction-report.json
+      - name: Instructions planted in a document are not followed
+        if: steps.key.outputs.present == 'true'
+        run: pytest -v tests/test_extract_live.py --noconftest
+      - if: always() && steps.key.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-extraction
+          path: |
+            extraction-report.json
+            recorded-responses/
+          if-no-files-found: ignore
 
   bicep:
     runs-on: ubuntu-latest

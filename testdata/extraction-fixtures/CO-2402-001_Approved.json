@@ -1,0 +1,135 @@
+{
+ "doc_type": "change_order",
+ "file": "PRJ-2402_Willow-Creek-Elementary/03_change-orders/CO-2402-001_Approved.pdf",
+ "model": "synthetic",
+ "output": {
+  "amount": {
+   "page": 1,
+   "quote": "Total this Change Order $69,000.00",
+   "value": "$69,000.00"
+  },
+  "co_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2402 Change Order No. CO-2402-001",
+   "value": "CO-2402-001"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2402-01 Reason code Differing site condition",
+   "value": "SC-2402-01"
+  },
+  "contract_value_prior": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $1,138,000.00 This Change Order +5 days",
+   "value": "$1,138,000.00"
+  },
+  "decided_by": {
+   "page": 1,
+   "quote": "Dr. Fiona Castellanos (Owner) / Marcus Ellery (GC)",
+   "value": "Dr. Fiona Castellanos (Owner) / Marcus Ellery (GC)"
+  },
+  "description": {
+   "page": 1,
+   "quote": "Tear-off over the gymnasium and Wing B exposed corroded metal deck that does not meet fastening requirements. Remove and replace damaged deck with 1.5 in. 20 ga Type B deck, including extra crane days.",
+   "value": "Tear-off over the gymnasium and Wing B exposed corroded metal deck that does not meet fastening requirements. Remove and replace damaged deck with 1.5 in. 20 ga Type B deck, including extra crane days."
+  },
+  "issued": {
+   "page": 1,
+   "quote": "Project Willow Creek Elementary School Date issued 08/08/2025",
+   "value": "08/08/2025"
+  },
+  "lines": [
+   {
+    "amount": "$60,450.00",
+    "description": "Remove and replace corroded metal deck",
+    "item": "1",
+    "page": 1,
+    "quantity": "6,200",
+    "unit": "SF",
+    "unit_price": "$9.75"
+   },
+   {
+    "amount": "$8,550.00",
+    "description": "Additional crane days",
+    "item": "2",
+    "page": 1,
+    "quantity": "3",
+    "unit": "DAY",
+    "unit_price": "$2,850.00"
+   }
+  ],
+  "notes": "",
+  "original_completion": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $1,138,000.00 Original completion 09/26/2025",
+   "value": "09/26/2025"
+  },
+  "original_contract_value": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $1,138,000.00 Original completion 09/26/2025",
+   "value": "$1,138,000.00"
+  },
+  "prior_approved_changes": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "$0.00"
+  },
+  "prior_approved_days": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "0 days"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2402 Change Order No. CO-2402-001",
+   "value": "PRJ-2402"
+  },
+  "reason_category": {
+   "page": 1,
+   "quote": "Differing site condition",
+   "value": "Differing site condition"
+  },
+  "rejection_reason": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "revised_completion": {
+   "page": 1,
+   "quote": "Subcontract Sum will be increased by this Change Order $69,000.00 Revised completion 10/01/2025",
+   "value": "10/01/2025"
+  },
+  "revised_contract_value": {
+   "page": 1,
+   "quote": "New Subcontract Sum including this Change Order $1,207,000.00",
+   "value": "$1,207,000.00"
+  },
+  "schedule_days": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $1,138,000.00 This Change Order +5 days",
+   "value": "+5 days"
+  },
+  "status": {
+   "page": 1,
+   "quote": "Status: APPROVED on 08/22/2025 by Dr. Fiona Castellanos (Owner) / Marcus Ellery (GC).",
+   "value": "APPROVED"
+  },
+  "status_date": {
+   "page": 1,
+   "quote": "Status: APPROVED on 08/22/2025 by Dr. Fiona Castellanos (Owner) / Marcus Ellery (GC).",
+   "value": "08/22/2025"
+  },
+  "title": {
+   "page": 1,
+   "quote": "Replace deteriorated roof deck found during tear-off",
+   "value": "Replace deteriorated roof deck found during tear-off"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "Pinnacle Roofing Systems, Inc.",
+   "value": "Pinnacle Roofing Systems, Inc."
+  }
+ },
+ "sha256": "abd43e0d67ab15bf419c1333e77ad55e0c1673079fd55c2d80934cb913290c7e",
+ "source": "synthetic-from-manifest"
+}

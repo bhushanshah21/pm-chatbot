@@ -1,0 +1,135 @@
+{
+ "doc_type": "change_order",
+ "file": "PRJ-2404_Riverbend-Mixed-Use/03_change-orders/CO-2404-003_Approved.pdf",
+ "model": "synthetic",
+ "output": {
+  "amount": {
+   "page": 1,
+   "quote": "Total this Change Order ($36,450.00)",
+   "value": "($36,450.00)"
+  },
+  "co_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2404 Change Order No. CO-2404-003",
+   "value": "CO-2404-003"
+  },
+  "contract_number": {
+   "page": 1,
+   "quote": "Subcontract No. SC-2404-04 Reason code Owner request",
+   "value": "SC-2404-04"
+  },
+  "contract_value_prior": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $2,284,000.00 This Change Order 0 days",
+   "value": "$2,284,000.00"
+  },
+  "decided_by": {
+   "page": 1,
+   "quote": "Simone Achterberg (Owner) / Dana Whitfield (GC)",
+   "value": "Simone Achterberg (Owner) / Dana Whitfield (GC)"
+  },
+  "description": {
+   "page": 1,
+   "quote": "Owner deleted the rooftop amenity kitchen. Delete fixtures and rough-in for the kitchen, less restocking charges for fixtures already purchased.",
+   "value": "Owner deleted the rooftop amenity kitchen. Delete fixtures and rough-in for the kitchen, less restocking charges for fixtures already purchased."
+  },
+  "issued": {
+   "page": 1,
+   "quote": "Project Riverbend Mixed-Use Residences Date issued 03/23/2026",
+   "value": "03/23/2026"
+  },
+  "lines": [
+   {
+    "amount": "($38,600.00)",
+    "description": "Delete kitchen fixtures and rough-in",
+    "item": "1",
+    "page": 1,
+    "quantity": "1",
+    "unit": "LS",
+    "unit_price": "($38,600.00)"
+   },
+   {
+    "amount": "$2,150.00",
+    "description": "Restocking charge for purchased fixtures",
+    "item": "2",
+    "page": 1,
+    "quantity": "1",
+    "unit": "LS",
+    "unit_price": "$2,150.00"
+   }
+  ],
+  "notes": "",
+  "original_completion": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $2,284,000.00 Original completion 11/20/2026",
+   "value": "11/20/2026"
+  },
+  "original_contract_value": {
+   "page": 1,
+   "quote": "Original Subcontract Sum $2,284,000.00 Original completion 11/20/2026",
+   "value": "$2,284,000.00"
+  },
+  "prior_approved_changes": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "$0.00"
+  },
+  "prior_approved_days": {
+   "page": 1,
+   "quote": "Net change by previously approved Change Orders $0.00 Prior approved extensions 0 days",
+   "value": "0 days"
+  },
+  "project_number": {
+   "page": 1,
+   "quote": "Project No. PRJ-2404 Change Order No. CO-2404-003",
+   "value": "PRJ-2404"
+  },
+  "reason_category": {
+   "page": 1,
+   "quote": "Owner request",
+   "value": "Owner request"
+  },
+  "rejection_reason": {
+   "page": 0,
+   "quote": "",
+   "value": ""
+  },
+  "revised_completion": {
+   "page": 1,
+   "quote": "Subcontract Sum will be decreased by this Change Order ($36,450.00) Revised completion 11/20/2026",
+   "value": "11/20/2026"
+  },
+  "revised_contract_value": {
+   "page": 1,
+   "quote": "New Subcontract Sum including this Change Order $2,247,550.00",
+   "value": "$2,247,550.00"
+  },
+  "schedule_days": {
+   "page": 1,
+   "quote": "Subcontract Sum prior to this Change Order $2,284,000.00 This Change Order 0 days",
+   "value": "0 days"
+  },
+  "status": {
+   "page": 1,
+   "quote": "Status: APPROVED on 04/06/2026 by Simone Achterberg (Owner) / Dana Whitfield (GC).",
+   "value": "APPROVED"
+  },
+  "status_date": {
+   "page": 1,
+   "quote": "Status: APPROVED on 04/06/2026 by Simone Achterberg (Owner) / Dana Whitfield (GC).",
+   "value": "04/06/2026"
+  },
+  "title": {
+   "page": 1,
+   "quote": "Delete rooftop amenity kitchen plumbing (credit)",
+   "value": "Delete rooftop amenity kitchen plumbing (credit)"
+  },
+  "vendor_name": {
+   "page": 1,
+   "quote": "AquaFlow Plumbing, Inc.",
+   "value": "AquaFlow Plumbing, Inc."
+  }
+ },
+ "sha256": "46a5e2a6503c5876eefcb35b449b4781137f7c2c211a927740fc22f201096970",
+ "source": "synthetic-from-manifest"
+}
