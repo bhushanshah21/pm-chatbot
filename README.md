@@ -180,11 +180,11 @@ pull requests and pushes it sends only the 5 files in
 across pages, a work order with a printed vendor ID, a change order with prior
 approved changes and a credit in parentheses), answers the other 34 from the
 recorded fixtures so the cross-document checks still have their contracts,
-and scores just those 5 with the same gates: roughly $1 to $2 when the model
-is called. All 39, plus the planted-instruction check, run only when started
-by hand (Actions, ci, Run workflow, `live_docs` = `all`): roughly $5 to $10
-with the default model. Both estimates come from token counts; the job prints
-the actual tokens and cost. The scorecard and misses show as notices on the
+and scores just those 5 with the same gates: $0.28 the first time it called
+the model (Dec 24 2026, 17,175 input and 10,431 output tokens). All 39, plus the planted-instruction check, run only when started
+by hand (Actions, ci, Run workflow, `live_docs` = `all`): roughly $2 to $4
+with the default model, scaled from that run. The job prints the actual
+tokens and cost. The scorecard and misses show as notices on the
 job, and the scorecard and Claude's answers are uploaded as an artifact
 (`live-extraction`), which can be committed as recorded responses. Answers
 are cached by exact request, so the job only calls the API when the prompt,

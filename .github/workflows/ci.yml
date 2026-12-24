@@ -77,8 +77,8 @@ jobs:
     # against the manifest. Runs only when the ANTHROPIC_API_KEY repository
     # secret is set; otherwise it says so and passes. Pull requests and pushes
     # send only the 5 files in testdata/live-sample.txt to Claude (the rest
-    # are answered from the recorded fixtures) and score those 5, roughly $1
-    # to $2 when the model is called. All 39 (roughly $5 to $10) run only from
+    # are answered from the recorded fixtures) and score those 5: $0.28 when
+    # the model was called on Dec 24 2026. All 39 (roughly $2 to $4) run only from
     # the Actions tab: Run workflow, live_docs = all. Answers are cached by
     # exact request, so a rerun with the same prompt, model and PDFs makes no
     # API calls; a change to any of them calls the model again.
