@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Protocol
 
 from pm_advisor.extract.prompts import PROMPT_VERSION, SYSTEM_PROMPT, user_message
-from pm_advisor.extract.schemas import output_schema
+from pm_advisor.extract.schemas import from_wire, output_schema
 
 DEFAULT_MODEL = os.environ.get("PM_ADVISOR_EXTRACT_MODEL", "claude-opus-5-5")
 DEFAULT_EFFORT = os.environ.get("PM_ADVISOR_EXTRACT_EFFORT", "high")
@@ -121,9 +121,18 @@ class ClaudeExtractor:
         started = time.monotonic()
         # Streaming keeps a long, high-effort request clear of HTTP timeouts;
         # the SDK assembles the final message.
-        with self.client.beta.messages.stream(
-                **request, betas=[FALLBACK_BETA], fallbacks="default") as stream:
-            message = stream.get_final_message()
+        try:
+            with self.client.beta.messages.stream(
+                    **request, betas=[FALLBACK_BETA], fallbacks="default") as stream:
+                message = stream.get_final_message()
+        except Exception as exc:
+            # A 400 (for example a schema the API won't compile) is the same for
+            # every retry, so the document goes to review with the API's reason
+            # instead of stopping the run. Other errors were already retried by
+            # the SDK and stop the run.
+            if getattr(exc, "status_code", None) == 400:
+                raise ExtractionError(f"the API rejected the request: {getattr(exc, 'message', exc)}") from exc
+            raise
         elapsed = time.monotonic() - started
         usage = {"input_tokens": message.usage.input_tokens, "output_tokens": message.usage.output_tokens}
         if message.stop_reason != "end_turn":
@@ -133,7 +142,7 @@ class ClaudeExtractor:
             raise ExtractionError(f"model stopped with {message.stop_reason}{detail}")
         text = next((b.text for b in message.content if b.type == "text"), None)
         try:
-            output = json.loads(text or "")
+            output = from_wire(doc_type, json.loads(text or ""))
         except json.JSONDecodeError as exc:
             raise ExtractionError(f"answer is not JSON: {exc}") from exc
         resp = ExtractionResponse(output, message.model, PROMPT_VERSION, "live", usage,

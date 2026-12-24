@@ -156,6 +156,15 @@ pm-advisor-extract testdata/sample-pdfs --projects ... --live --cache .extractio
 pm-advisor-extract DIR --projects projects.csv --live --dsn postgresql://<pipeline login>@host/pm_advisor
 ```
 
+**Answer shape.** Claude returns the fields as one array of `{field, value,
+page, quote}` entries (`field` is an enum of the document type's field
+names; each field's description is listed in the user message), and the
+client turns it back into one `{value, page, quote}` per field. The first
+live run showed that one schema object per field made a grammar the API
+would not compile (`The compiled grammar is too large`). A request the API
+rejects now sends that document to review with the API's reason, instead of
+stopping the run.
+
 **Recorded answers.** `testdata/extraction-fixtures/` holds one answer per
 sample PDF in the exact shape of the schema, so the pipeline, the checks and
 publishing run in CI with no key and no cost. They are stand-ins built from
