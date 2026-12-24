@@ -38,7 +38,7 @@ jobs:
           # use a fresh admin role with CREATEDB and CREATEROLE only.
           psql "$PM_ADVISOR_TEST_ADMIN_DSN" -c "CREATE ROLE ci_admin LOGIN PASSWORD 'ci_admin' CREATEDB CREATEROLE"
           psql "postgresql://postgres:postgres@localhost:5432/template1" -c "CREATE EXTENSION IF NOT EXISTS vector"
-          psql "$PM_ADVISOR_TEST_ADMIN_DSN" -c "DROP ROLE pm_owner, pm_pipeline, pm_chatbot, pm_access"
+          psql "$PM_ADVISOR_TEST_ADMIN_DSN" -c "DROP ROLE pm_review, pm_owner, pm_pipeline, pm_chatbot, pm_access"
           PM_ADVISOR_TEST_ADMIN_DSN=postgresql://ci_admin:ci_admin@localhost:5432/postgres pytest -q
 
   ingest-eval:

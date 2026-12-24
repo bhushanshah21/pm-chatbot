@@ -13,6 +13,8 @@ PM_TABLES = {
     "documents", "ingest_runs", "chunks", "field_provenance",
     # access service
     "access_snapshots",
+    # review screen
+    "review_actions", "review_corrections", "ground_truth",
 }
 
 

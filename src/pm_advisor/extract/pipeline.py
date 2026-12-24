@@ -98,8 +98,12 @@ def _records(res: ExtractResult, ledger: Ledger) -> Records:
     return rec_mod.contract_records(ex, ctx.project_id, vendor)
 
 
-def _validate_and_publish(res: ExtractResult, ledger: Ledger, publisher) -> None:
+def evaluate(res: ExtractResult, ledger: Ledger) -> ExtractResult:
+    """Run every check on res.extraction and build its rows. Sets status to
+    published when all pass, and to in_review with the reasons otherwise.
+    The review screen calls this on a reviewer's corrected answer too."""
     doc = res.doc
+    res.status, res.reasons = IN_REVIEW, list(res.reasons)
     if res.extraction is not None:
         res.report = validate(res.extraction, doc.parsed, doc.ctx, ledger)
         # Rows are built either way, so a reviewer (and the eval) sees what
@@ -112,6 +116,12 @@ def _validate_and_publish(res: ExtractResult, ledger: Ledger, publisher) -> None
             res.status = PUBLISHED
         else:
             res.reasons = res.report.reasons
+    return res
+
+
+def _validate_and_publish(res: ExtractResult, ledger: Ledger, publisher) -> None:
+    doc = res.doc
+    evaluate(res, ledger)
     if publisher is not None:
         publisher(res)               # writes the runs, and the rows when published
     if res.status == PUBLISHED:
