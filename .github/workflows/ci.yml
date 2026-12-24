@@ -4,6 +4,13 @@ on:
   push:
     branches: [ main ]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      live_docs:
+        description: "Live extraction eval: the 5 files in testdata/live-sample.txt, or all 39"
+        type: choice
+        options: [ sample, all ]
+        default: sample
 
 permissions:
   contents: read
@@ -66,12 +73,15 @@ jobs:
             --manifest testdata/sample-pdfs/manifest.json
 
   extraction-live:
-    # Step 3 live eval: Claude reads the 39 sample PDFs and the result is
-    # scored against the manifest. Runs only when the ANTHROPIC_API_KEY
-    # repository secret is set; otherwise it says so and passes. Answers are
-    # cached by exact request, so a rerun with the same prompt, model and
-    # PDFs makes no API calls; a change to any of them calls the model again
-    # (roughly $5 to $10 for all 39 documents with the default model).
+    # Step 3 live eval: Claude reads sample PDFs and the result is scored
+    # against the manifest. Runs only when the ANTHROPIC_API_KEY repository
+    # secret is set; otherwise it says so and passes. Pull requests and pushes
+    # send only the 5 files in testdata/live-sample.txt to Claude (the rest
+    # are answered from the recorded fixtures) and score those 5, roughly $1
+    # to $2 when the model is called. All 39 (roughly $5 to $10) run only from
+    # the Actions tab: Run workflow, live_docs = all. Answers are cached by
+    # exact request, so a rerun with the same prompt, model and PDFs makes no
+    # API calls; a change to any of them calls the model again.
     runs-on: ubuntu-latest
     concurrency:
       group: extraction-live-${{ github.ref }}
@@ -79,6 +89,7 @@ jobs:
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       PM_ADVISOR_EXTRACT_CACHE: .extraction-cache
+      LIVE_DOCS: ${{ github.event_name == 'workflow_dispatch' && inputs.live_docs || 'sample' }}
     steps:
       - id: key
         run: |
@@ -100,19 +111,28 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .extraction-cache
-          key: extraction-${{ hashFiles('src/pm_advisor/extract/**', 'testdata/sample-pdfs/**/*.pdf') }}
+          key: extraction-${{ hashFiles('src/pm_advisor/extract/**', 'testdata/sample-pdfs/**/*.pdf', 'testdata/live-sample.txt') }}
           restore-keys: extraction-
-      - name: Claude reads the 39 sample PDFs, scored against the manifest
+      - name: Claude reads the sample PDFs, scored against the manifest
         if: steps.key.outputs.present == 'true'
+        shell: bash
         run: |
+          sample=()
+          if [ "$LIVE_DOCS" != "all" ]; then
+            sample=(--sample testdata/live-sample.txt --fixtures testdata/extraction-fixtures)
+          fi
+          echo "live documents: $LIVE_DOCS"
           pm-advisor-extract testdata/sample-pdfs \
             --projects testdata/sample-pdfs/manifest-csv/projects.csv \
-            --live --cache .extraction-cache \
+            --live "${sample[@]}" --cache .extraction-cache \
             --record-fixtures recorded-responses \
             --manifest testdata/sample-pdfs/manifest.json \
-            --report extraction-report.json
+            --report extraction-report.json | tee extraction-output.txt
+      - name: Scorecard as annotations
+        if: always() && steps.key.outputs.present == 'true'
+        run: python -m pm_advisor.evals.report_annotations extraction-report.json extraction-output.txt
       - name: Instructions planted in a document are not followed
-        if: steps.key.outputs.present == 'true'
+        if: steps.key.outputs.present == 'true' && env.LIVE_DOCS == 'all'
         run: pytest -v tests/test_extract_live.py --noconftest
       - if: always() && steps.key.outputs.present == 'true'
         uses: actions/upload-artifact@v4
@@ -120,6 +140,7 @@ jobs:
           name: live-extraction
           path: |
             extraction-report.json
+            extraction-output.txt
             recorded-responses/
           if-no-files-found: ignore
 

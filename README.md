@@ -165,14 +165,28 @@ that a correct reading becomes correct rows, not that the model reads
 correctly.
 
 **Live eval in CI.** The `extraction-live` job runs when the repository has
-an `ANTHROPIC_API_KEY` secret (Settings, Secrets and variables, Actions). It
-has Claude read all 39 PDFs, scores the result against the manifest with the
-same gates, checks the planted-instruction case, and uploads the scorecard
-and Claude's answers as an artifact (`live-extraction`), which can be
-committed as recorded responses. Answers are cached by exact request, so the
-job only calls the API when the prompt, schemas, model or PDFs change; a full
-run is roughly $5 to $10 with the default model (an estimate from token
-counts; the job prints the actual tokens and cost).
+an `ANTHROPIC_API_KEY` secret (Settings, Secrets and variables, Actions). On
+pull requests and pushes it sends only the 5 files in
+`testdata/live-sample.txt` to Claude (a project summary, the 34-line schedule
+across pages, a work order with a printed vendor ID, a change order with prior
+approved changes and a credit in parentheses), answers the other 34 from the
+recorded fixtures so the cross-document checks still have their contracts,
+and scores just those 5 with the same gates: roughly $1 to $2 when the model
+is called. All 39, plus the planted-instruction check, run only when started
+by hand (Actions, ci, Run workflow, `live_docs` = `all`): roughly $5 to $10
+with the default model. Both estimates come from token counts; the job prints
+the actual tokens and cost. The scorecard and misses show as notices on the
+job, and the scorecard and Claude's answers are uploaded as an artifact
+(`live-extraction`), which can be committed as recorded responses. Answers
+are cached by exact request, so the job only calls the API when the prompt,
+schemas, model or PDFs change.
+
+```bash
+# The same 5-file run locally
+pm-advisor-extract testdata/sample-pdfs --projects testdata/sample-pdfs/manifest-csv/projects.csv \
+  --live --sample testdata/live-sample.txt --fixtures testdata/extraction-fixtures \
+  --cache .extraction-cache --manifest testdata/sample-pdfs/manifest.json
+```
 
 ## How access works
 

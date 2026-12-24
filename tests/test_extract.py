@@ -19,7 +19,8 @@ from pm_advisor.evals.extraction import score_extraction
 from pm_advisor.extract.build import build
 from pm_advisor.extract.checks import MatchContext, validate
 from pm_advisor.extract.client import (
-    FALLBACK_BETA, ClaudeExtractor, ExtractionError, build_request, request_hash,
+    FALLBACK_BETA, ClaudeExtractor, ExtractionError, FixtureExtractor, SampleExtractor, build_request,
+    read_sample_list, request_hash,
 )
 from pm_advisor.extract.ledger import Ledger, mint_vendor_id
 from pm_advisor.extract.pipeline import ExtractInput, inputs_from_step2, run_extraction
@@ -396,3 +397,56 @@ def test_fixtures_are_current_with_the_sample_pdfs(tmp_path):
 def test_user_message_numbers_every_page():
     msg = user_message("subcontract", [(1, "one"), (2, "two")])
     assert '<page number="1">\none\n</page>' in msg and '<page number="2">\ntwo\n</page>' in msg
+
+
+# --- a live run on a few documents ---------------------------------------------
+
+SAMPLE_LIST = Path(__file__).resolve().parents[1] / "testdata" / "live-sample.txt"
+
+
+def test_the_live_sample_list_names_five_matched_files(clean):
+    results, _ = clean
+    sample = read_sample_list(SAMPLE_LIST)
+    assert len(sample) == 5 and set(sample) <= set(results)
+    assert {results[f].doc.doc_type for f in sample} == {"project_summary", "subcontract", "work_order",
+                                                           "change_order"}
+
+
+def test_a_sample_run_calls_the_model_only_for_the_listed_files(step2):
+    sample = set(read_sample_list(SAMPLE_LIST))
+    shas = {i.sha256 for i in inputs_from_step2(step2) if i.rel_path in sample}
+    live = EditedExtractor()
+    results, ledger = run_sample(step2, SampleExtractor(live, FixtureExtractor(FIXTURES), shas))
+    assert live.calls == 5 and len(results) == 39
+    score = score_extraction(results.values(), manifest(), ledger, only_files=sample)
+    assert score.errors() == [] and score.passed, score.summary()
+    assert sum(score.status.values()) == 5
+    # Only the sample's own tables: 1 summary (2 tables), 2 schedules, 2 sets of CO lines.
+    assert sum(t[0] for t in score.tables.values()) == 6
+    assert score.as_of_checks > 0
+
+
+def test_a_sample_run_scores_a_miss_on_a_listed_file_and_ignores_the_rest(step2):
+    sample = set(read_sample_list(SAMPLE_LIST))
+    shas = {i.sha256 for i in inputs_from_step2(step2) if i.rel_path in sample}
+
+    def wrong_completion(out):
+        _cited(out, "completion", "September 3, 2026")
+    edits = {"SC-2403-02_Ironclad-Steel": wrong_completion,          # in the sample
+             "SC-2401-01_TerraFirm-Excavation": wrong_completion}    # not in it
+    live = EditedExtractor(edits)
+    results, ledger = run_sample(step2, SampleExtractor(live, EditedExtractor(edits), shas))
+    score = score_extraction(results.values(), manifest(), ledger, only_files=sample)
+    errs = score.errors()
+    assert any(e.startswith("SC-2403-02 completion") for e in errs)
+    assert not any("SC-2401-01" in e for e in errs)
+    # Two contracts in the sample, one read wrong.
+    assert score.field_table()["other"]["completion"] == [1, 2]
+
+
+def test_sample_needs_live_and_fixtures():
+    from pm_advisor.extract.__main__ import main
+    with pytest.raises(SystemExit):
+        main([str(SAMPLE_DIR), "--projects", "p.csv", "--live", "--sample", str(SAMPLE_LIST)])
+    with pytest.raises(SystemExit):
+        main([str(SAMPLE_DIR), "--projects", "p.csv", "--fixtures", str(FIXTURES), "--sample", str(SAMPLE_LIST)])

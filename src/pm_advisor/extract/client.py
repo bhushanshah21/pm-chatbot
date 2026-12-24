@@ -175,3 +175,28 @@ class FixtureExtractor:
             raise ExtractionError(f"recorded response is for a {rec['doc_type']}, not a {doc_type}")
         return ExtractionResponse(json.loads(json.dumps(rec["output"])), rec.get("model", "fixture"),
                                   rec.get("prompt_version", PROMPT_VERSION), "fixture")
+
+
+class SampleExtractor:
+    """A live run on a few documents: the files whose SHA-256 is in live_shas
+    go to `live`, every other file is answered from `fallback` (recorded
+    responses). The recorded answers fill the ledger, so a live change order
+    is still checked against its contract and the change orders before it."""
+
+    def __init__(self, live: Extractor, fallback: Extractor, live_shas: set[str]):
+        self.live, self.fallback, self.live_shas = live, fallback, set(live_shas)
+        self.model = live.model
+
+    def extract(self, doc_type: str, pages: list[tuple[int, str]], sha256: str) -> ExtractionResponse:
+        inner = self.live if sha256 in self.live_shas else self.fallback
+        return inner.extract(doc_type, pages, sha256)
+
+
+def read_sample_list(path: Path) -> list[str]:
+    """Relative paths, one a line; blank lines and # comments are skipped."""
+    out = []
+    for line in Path(path).read_text().splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line:
+            out.append(line)
+    return out

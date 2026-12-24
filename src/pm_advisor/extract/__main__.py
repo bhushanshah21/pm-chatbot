@@ -7,6 +7,11 @@
     # Live: call the Claude API (needs ANTHROPIC_API_KEY), keep responses in a cache folder
     pm-advisor-extract DIR --projects projects.csv --live --cache .extraction-cache --manifest manifest.json
 
+    # Live on a few documents only; the rest answered from recorded responses,
+    # and only the listed documents scored
+    pm-advisor-extract DIR --projects projects.csv --live --sample testdata/live-sample.txt \\
+        --fixtures testdata/extraction-fixtures --cache .extraction-cache --manifest manifest.json
+
     # Publish to the database (pipeline login); runs step 2 first for new files
     pm-advisor-extract DIR --projects projects.csv --live --dsn postgresql://pipeline@host/pm_advisor
 
@@ -22,7 +27,8 @@ import sys
 from pathlib import Path
 
 from pm_advisor.evals.extraction import score_extraction
-from pm_advisor.extract.client import DEFAULT_EFFORT, DEFAULT_MODEL, ClaudeExtractor, FixtureExtractor
+from pm_advisor.extract.client import (DEFAULT_EFFORT, DEFAULT_MODEL, ClaudeExtractor, FixtureExtractor,
+                                       SampleExtractor, read_sample_list)
 from pm_advisor.extract.ledger import Ledger
 from pm_advisor.extract.pipeline import inputs_from_step2, run_extraction
 from pm_advisor.ingest.catalog import Catalog
@@ -59,9 +65,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Extract, check and publish the figures in a folder of PDFs")
     parser.add_argument("folder", type=Path)
     parser.add_argument("--projects", type=Path, help="known projects CSV")
-    src = parser.add_mutually_exclusive_group(required=True)
-    src.add_argument("--fixtures", type=Path, help="answer from recorded responses in this folder")
-    src.add_argument("--live", action="store_true", help="call the Claude API")
+    parser.add_argument("--fixtures", type=Path, help="answer from recorded responses in this folder")
+    parser.add_argument("--live", action="store_true", help="call the Claude API")
+    parser.add_argument("--sample", type=Path,
+                        help="with --live and --fixtures: call the API only for the files listed here "
+                             "(paths relative to the folder), answer the rest from the fixtures, and "
+                             "score only the listed files")
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--effort", default=DEFAULT_EFFORT)
     parser.add_argument("--cache", type=Path, help="with --live: reuse and save responses in this folder")
@@ -71,9 +80,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--manifest", type=Path, help="ground truth to score against")
     parser.add_argument("--report", type=Path, help="write the scorecard and every document's outcome as JSON")
     args = parser.parse_args(argv)
+    if args.sample:
+        if not (args.live and args.fixtures):
+            parser.error("--sample needs both --live and --fixtures")
+        if args.dsn:
+            parser.error("--sample is for dry runs; it can't publish to a database")
+    elif args.live == bool(args.fixtures):
+        parser.error("give one of --live or --fixtures")
 
-    extractor = (FixtureExtractor(args.fixtures) if args.fixtures
-                 else ClaudeExtractor(args.model, args.effort, args.cache))
+    sample = read_sample_list(args.sample) if args.sample else None
+    if args.live and not args.sample:
+        extractor = ClaudeExtractor(args.model, args.effort, args.cache)
+    elif not args.live:
+        extractor = FixtureExtractor(args.fixtures)
 
     if args.dsn:
         import psycopg
@@ -87,7 +106,15 @@ def main(argv: list[str] | None = None) -> int:
         catalog = Catalog.from_projects_csv(args.projects)
         step2 = ingest_folder(args.folder, catalog)
         ledger = Ledger(projects=set(catalog.projects))
-        results = run_extraction(inputs_from_step2(step2), extractor, ledger)
+        inputs = inputs_from_step2(step2)
+        if sample is not None:
+            by_path = {d.rel_path: d.sha256 for d in inputs}
+            missing = [f for f in sample if f not in by_path]
+            if missing:
+                parser.error("not matched in the folder: " + ", ".join(missing))
+            extractor = SampleExtractor(ClaudeExtractor(args.model, args.effort, args.cache),
+                                        FixtureExtractor(args.fixtures), {by_path[f] for f in sample})
+        results = run_extraction(inputs, extractor, ledger)
     _print_results(results)
 
     live = [r.response for r in results if r.response and r.response.source == "live"]
@@ -103,8 +130,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.manifest:
         return 0
-    score = score_extraction(results, json.loads(args.manifest.read_text()), ledger)
+    score = score_extraction(results, json.loads(args.manifest.read_text()), ledger,
+                             only_files=set(sample) if sample is not None else None)
     print()
+    if sample is not None:
+        print(f"scored: the {len(sample)} files in {args.sample} only")
     for line in score.summary():
         print(line)
     for err in score.errors()[:60]:
@@ -114,7 +144,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.report:
         args.report.write_text(json.dumps({
             "summary": score.summary(), "gates": score.gates, "passed": score.passed,
-            "errors": score.errors(),
+            "errors": score.errors(), "scored_files": sorted(sample) if sample is not None else "all",
+            "field_scores": score.field_table(),
             "documents": [{"file": r.doc.rel_path, "status": r.status, "reasons": r.reasons,
                            "validate": r.validate_json(),
                            "model": r.response.model if r.response else None,
