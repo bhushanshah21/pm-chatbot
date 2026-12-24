@@ -24,7 +24,7 @@ from pm_advisor.db.session import project_scope
 PROJECT_SCOPED_VIEWS = (
     "projects", "project_milestones", "budget_lines", "contracts", "sov_lines",
     "change_orders", "co_line_items", "co_status_events", "documents", "chunks",
-    "field_provenance", "contract_summary",
+    "field_provenance", "contract_summary", "project_freshness",
 )
 
 

@@ -132,3 +132,49 @@ jobs:
           az bicep install
           az bicep build --file infra/main.bicep --stdout > /dev/null
           az bicep lint --file infra/main.bicep
+
+  retrieval-live:
+    # Step 5 with the real embedding model: the sample documents are
+    # published from the recorded extraction answers (no Claude calls),
+    # embedded with text-embedding-3-small, and recall@5 is scored on the 60
+    # written questions. Runs only when an embedding service is set up as
+    # repository secrets: AZURE_OPENAI_ENDPOINT, AZURE_OPENAI_EMBEDDING_DEPLOYMENT
+    # and AZURE_OPENAI_API_KEY, or OPENAI_API_KEY. Otherwise it says so and
+    # passes. Each run embeds about 31,000 tokens, well under one cent.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: postgres   # throwaway CI database
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PM_ADVISOR_TEST_ADMIN_DSN: postgresql://postgres:postgres@localhost:5432/postgres
+      AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+      AZURE_OPENAI_EMBEDDING_DEPLOYMENT: ${{ secrets.AZURE_OPENAI_EMBEDDING_DEPLOYMENT }}
+      AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - id: key
+        run: |
+          if [ -n "$AZURE_OPENAI_API_KEY" ] || [ -n "$OPENAI_API_KEY" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Live retrieval skipped::Add the Azure OpenAI embedding secrets (or OPENAI_API_KEY) to score search with the real model."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.key.outputs.present == 'true'
+        uses: actions/checkout@v4
+      - if: steps.key.outputs.present == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: steps.key.outputs.present == 'true'
+        run: pip install -e ".[dev]"
+      - name: Recall@5 with text-embedding-3-small
+        if: steps.key.outputs.present == 'true'
+        run: pytest -v -s tests/test_search_live.py

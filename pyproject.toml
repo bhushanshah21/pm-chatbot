@@ -19,6 +19,7 @@ pm-advisor-evals = "pm_advisor.evals.__main__:main"
 pm-advisor-ingest = "pm_advisor.ingest.__main__:main"
 pm-advisor-extract = "pm_advisor.extract.__main__:main"
 pm-advisor-review = "pm_advisor.review.__main__:main"
+pm-advisor-search = "pm_advisor.search.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
