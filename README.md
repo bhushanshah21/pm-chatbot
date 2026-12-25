@@ -9,6 +9,65 @@ repository follows its build plan: **step 1, Foundation**, **step 2, read
 and sort**, **step 3, extraction and publishing**, **step 4, the review
 screen**, **step 5, search** and **step 6, the chatbot API** are here.
 
+## Try it on your machine: one-command demo
+
+`pm-advisor-demo` sets up everything on a local Postgres and opens the chat
+page: it makes a database of its own (`pm_advisor_demo`), creates its
+logins, runs the migrations, reads, checks and publishes the 39 sample PDFs
+from the recorded extraction answers (no Claude call), builds the search
+index, and starts the chat page with the stand-in Simplifier and a sign-in
+page listing the sample people. Pick one and ask away; every figure links to
+its PDF page.
+
+- **Free mode** (the default) makes no paid call at all. A stand-in model
+  answers the 63 sample questions from `testdata/chat/questions.json`, each
+  person's shown as buttons under the question box, with every figure read
+  from the database and checked against its cited page. Anything else gets a
+  note that free mode can't answer it. Search uses the free test embedder.
+- **Live mode** (`--mode live`) has Claude answer any question, on
+  `ANTHROPIC_API_KEY`, roughly 5 to 10 cents a question (from the live eval's
+  estimate). Search uses OpenAI embeddings if `OPENAI_API_KEY` is set (Azure
+  OpenAI if its variables are), otherwise the free test embedder.
+
+Every run resets the demo database, so it always starts clean; `--reuse`
+keeps the last one and starts in seconds. The demo only ever drops a
+database it made itself. Logins get new random passwords on each run.
+
+In PowerShell, from the repository folder, with Docker Desktop running:
+
+```powershell
+pip install -e ".[dev]"
+
+# The database: Postgres 16 with pgvector. Skip this if yours is already running.
+$env:PM_ADVISOR_DB_PORT = "5443"      # the host port; docker-compose.yml defaults to 5433
+docker compose up -d db
+
+# Free mode: opens http://127.0.0.1:8080/ in your browser
+pm-advisor-demo --admin-dsn postgresql://postgres:postgres@127.0.0.1:5443/postgres
+
+# Live mode: Claude answers
+$env:ANTHROPIC_API_KEY = "sk-ant-..."
+$env:OPENAI_API_KEY = "sk-..."        # optional: real embeddings for search
+pm-advisor-demo --admin-dsn postgresql://postgres:postgres@127.0.0.1:5443/postgres --mode live
+
+# Next time, start faster on the same data
+pm-advisor-demo --admin-dsn postgresql://postgres:postgres@127.0.0.1:5443/postgres --reuse
+
+# Remove the demo database and its logins
+pm-advisor-demo down --admin-dsn postgresql://postgres:postgres@127.0.0.1:5443/postgres
+```
+
+`--db-port 5443` is a shorter way to say the same admin connection (user and
+password `postgres`, as in `docker-compose.yml`), and
+`$env:PM_ADVISOR_DEMO_ADMIN_DSN` saves typing it each time. The admin login
+needs to be allowed to create databases and roles. Other settings: `--port`
+for the chat page (default 8080), `--database` for another demo database
+name, `--no-browser`, and `--claude-model`. Press Ctrl+C to stop.
+
+The review screen with its three planted errors is still its own demo,
+`pm-advisor-review demo` (step 4): in this one every sample PDF passes its
+checks, so its review queue would be empty.
+
 ## Step 1: Foundation
 
 Done when the database itself blocks every PM from projects outside their

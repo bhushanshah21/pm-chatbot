@@ -42,6 +42,34 @@ jobs:
       - run: pip install -e ".[dev]"
       - name: Tests as a superuser
         run: pytest -v
+      - name: The one-command demo starts and answers in free mode
+        # The command a person runs (README, "Try it on your machine"), end to
+        # end over HTTP: no Claude call, no paid service. tests/test_demo_db.py
+        # covers the same in detail.
+        run: |
+          pm-advisor-demo --admin-dsn "$PM_ADVISOR_TEST_ADMIN_DSN" --no-browser --port 8080 > demo.log 2>&1 &
+          python - <<'PY'
+          import html, http.cookiejar, re, time, urllib.parse, urllib.request
+          base = "http://127.0.0.1:8080"
+          web = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+          for _ in range(120):
+              try:
+                  web.open(base + "/health", timeout=5).read()
+                  break
+              except OSError:
+                  time.sleep(1)
+          page = web.open(base + "/dev/sign-in", urllib.parse.urlencode(
+              {"login": "priya.raman@summitpeak.example"}).encode(), timeout=30).read().decode()
+          field = lambda n: html.unescape(re.search(rf"name='{n}' value='([^']*)'", page).group(1))
+          question = html.unescape(re.findall(r"<button name='question' value='([^']*)'", page)[0])
+          page = web.open(base + "/", urllib.parse.urlencode({"csrf": field("csrf"), "history": field("history"),
+                                                              "question": question}).encode(), timeout=60).read().decode()
+          assert "$1,400,325.00" in page, page
+          print("answered:", question)
+          PY
+          kill %1
+          cat demo.log
+          pm-advisor-demo down --admin-dsn "$PM_ADVISOR_TEST_ADMIN_DSN"
       - name: Tests as a non-superuser admin, like the Azure Flexible Server admin
         run: |
           # Azure's admin is not a superuser but may create allow-listed

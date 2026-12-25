@@ -124,17 +124,21 @@ class FolderPdfStore:
 class ChatWebApp:
     def __init__(self, *, ask: Callable, access, identify: Callable, documents: Callable, pdfs,
                  secret: bytes, sign_in_url: str, sign_out_url: str, project_names: Callable | None = None,
-                 refresh_token: str | None = None, dev=None, clock=None, tz: str = "America/Los_Angeles"):
+                 refresh_token: str | None = None, dev=None, clock=None, tz: str = "America/Los_Angeles",
+                 notice: str | None = None, suggestions: Callable | None = None, suggestions_title: str = ""):
         """ask(login, question, history) -> Answer (pm_advisor.chat.agent);
         access: AccessService (allowed, can_open, forget);
         documents(allowed_projects, document_id) -> DocRef | None, run as the chatbot login;
-        project_names(allowed_projects) -> {project_id: name}."""
+        project_names(allowed_projects) -> {project_id: name};
+        notice: a line shown at the top of every page (the local demo says which model answers);
+        suggestions(identity) -> questions to offer as one-click buttons, under suggestions_title."""
         self.ask, self.access, self.identify, self.documents, self.pdfs = ask, access, identify, documents, pdfs
         self.secret, self.sign_in_url, self.sign_out_url = secret, sign_in_url, sign_out_url
         self.project_names = project_names or (lambda projects: {})
         self.refresh_token, self.dev = refresh_token, dev
         self.clock = clock or (lambda: dt.datetime.now(dt.timezone.utc))
         self.tz = ZoneInfo(tz)
+        self.notice, self.suggestions, self.suggestions_title = notice, suggestions, suggestions_title
 
     # -- WSGI ------------------------------------------------------------------------------
 
@@ -261,7 +265,29 @@ class ChatWebApp:
             f"<div class='row'><button type='submit'{disabled}>Ask</button>"
             f"<span class='working' id='working' hidden>Looking that up. This can take up to a minute.</span>"
             f"{'' if not turns else '<a class=new href=/>Start over</a>'}</div></form>")
+        if self._can_ask(acc):
+            parts.append(self._suggestions_html(user, turns))
         return self._page("200 OK", user, "\n".join(parts))
+
+    def _suggestions_html(self, user: Identity, turns: list[dict]) -> str:
+        """Questions to ask with one click: each is a submit button of one form
+        that carries the same token and history as the question box."""
+        if self.suggestions is None:
+            return ""
+        try:
+            questions = [q for q in self.suggestions(user) if isinstance(q, str) and q.strip()]
+        except Exception:
+            log.exception("suggestions failed")
+            return ""
+        if not questions:
+            return ""
+        buttons = "".join(f"<li><button name='question' value='{esc(q)}'>{esc(q)}</button></li>" for q in questions)
+        title = esc(self.suggestions_title or "Questions to try")
+        return (f"<details class='suggest'{'' if turns else ' open'}><summary>{title} ({len(questions)})</summary>"
+                f"<form method='post' action='/' id='suggest'>"
+                f"<input type='hidden' name='csrf' value='{esc(self._csrf(user))}'>"
+                f"<input type='hidden' name='history' value='{esc(self._seal(user, turns))}'>"
+                f"<ul>{buttons}</ul></form></details>")
 
     @staticmethod
     def _max_age():
@@ -497,5 +523,7 @@ class ChatWebApp:
                "<meta name='viewport' content='width=device-width, initial-scale=1'>"
                "<title>PM advisor</title><link rel='stylesheet' href='/static/chat.css'>"
                "<script src='/static/chat.js' defer></script></head><body>"
-               f"<header><h1>PM advisor</h1>{who}</header><main>{body}</main></body></html>")
+               f"<header><h1>PM advisor</h1>{who}</header>"
+               + (f"<p class='notice'>{esc(self.notice)}</p>" if self.notice else "")
+               + f"<main>{body}</main></body></html>")
         return status, list(HTML_HEADERS), doc.encode()

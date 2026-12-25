@@ -37,3 +37,9 @@ button:disabled { opacity: .5; cursor: default; }
 .signin .people small { color: var(--muted); margin-left: 8px; }
 .signin .other { margin-top: 16px; display: flex; gap: 8px; align-items: center; }
 .signin input { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; }
+.notice { margin: 0; padding: 8px 24px; background: #fff7e0; border-bottom: 1px solid #ecd9a0; font-size: 14px; }
+.suggest { margin-top: 20px; font-size: 14px; }
+.suggest summary { cursor: pointer; color: var(--muted); }
+.suggest ul { list-style: none; padding: 0; margin: 8px 0 0; }
+.suggest li { margin: 4px 0; }
+.suggest button { background: #fff; color: var(--accent); text-align: left; padding: 4px 10px; font-size: 14px; }
