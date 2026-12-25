@@ -105,11 +105,23 @@ def make_lib(dsns, tmp_path, folders=(H,), extractor=True, settle=dt.timedelta(m
 
 
 @pytest.fixture
-def lib(empty_database, tmp_path):
-    lib = make_lib(empty_database, tmp_path)
-    yield lib
-    lib.conn.close()
-    lib.chatbot.close()
+def new_lib(empty_database, tmp_path):
+    """make_lib for this test's database. Connections are closed at the end,
+    so the database can be dropped by an admin that isn't a superuser."""
+    made = []
+
+    def make(**kw):
+        made.append(make_lib(empty_database, tmp_path, **kw))
+        return made[-1]
+    yield make
+    for lib in made:
+        lib.conn.close()
+        lib.chatbot.close()
+
+
+@pytest.fixture
+def lib(new_lib):
+    return new_lib()
 
 
 # -- the done line -------------------------------------------------------------------
@@ -193,9 +205,9 @@ def test_deleted_file_leaves_the_chatbot_at_once(lib):
                             "WHERE d.source_uri = %s", (CO_001,)).fetchone()[0] > 0
 
 
-def test_search_index_follows_the_library(empty_database, tmp_path):
+def test_search_index_follows_the_library(new_lib):
     from pm_advisor.search.embed import FakeEmbedder
-    lib = make_lib(empty_database, tmp_path, folders=())
+    lib = new_lib(folders=())
     lib.engine.processor.embedder = FakeEmbedder()
     lib.drive.upload(GRANITE, (SAMPLE_DIR / GRANITE).read_bytes())
     lib.run_until(lambda: lib.status(GRANITE) == "published")
@@ -321,8 +333,8 @@ def test_broken_pdf_is_quarantined_and_retried_on_its_next_change(lib):
     lib.run_until(lambda: lib.status(path) == "published")
 
 
-def test_change_order_landing_before_its_contract_waits_then_matches(empty_database, tmp_path):
-    lib = make_lib(empty_database, tmp_path, folders=())
+def test_change_order_landing_before_its_contract_waits_then_matches(new_lib):
+    lib = new_lib(folders=())
     co = f"{W}/03_change-orders/CO-2402-001_Approved.pdf"
     sc = f"{W}/02_contracts/SC-2402-01_Pinnacle-Roofing.pdf"
     lib.drive.upload(co, (SAMPLE_DIR / co).read_bytes())
@@ -387,8 +399,8 @@ def test_sync_through_the_graph_client(empty_database, tmp_path):
 
 # -- backfill ------------------------------------------------------------------------------
 
-def test_backfill_runs_in_batches_and_resumes(empty_database, tmp_path):
-    lib = make_lib(empty_database, tmp_path, folders=(), extractor=False)
+def test_backfill_runs_in_batches_and_resumes(new_lib, tmp_path):
+    lib = new_lib(folders=(), extractor=False)
     for folder in ("PRJ-2401_Harborview-Medical-Office", W, "PRJ-2403_Northgate-Logistics-Warehouse"):
         shutil.copytree(SAMPLE_DIR / folder, tmp_path / "more" / folder)
     load_folder(lib.drive, tmp_path / "more")
@@ -406,8 +418,8 @@ def test_backfill_runs_in_batches_and_resumes(empty_database, tmp_path):
     assert again.batches == [] and again.remaining == 0
 
 
-def test_backfill_stops_when_too_many_need_review(empty_database, tmp_path):
-    lib = make_lib(empty_database, tmp_path, folders=(), extractor=False)
+def test_backfill_stops_when_too_many_need_review(new_lib):
+    lib = new_lib(folders=(), extractor=False)
     for n in range(4):   # contracts filed under a folder with no project number: all go to review
         lib.drive.upload(f"Unsorted/scan-{n}.pdf", (SAMPLE_DIR / GRANITE).read_bytes() + bytes([n]))
     lib.drive.upload("Unsorted/zz-later.pdf", (SAMPLE_DIR / TERRAFIRM).read_bytes())
@@ -417,8 +429,8 @@ def test_backfill_stops_when_too_many_need_review(empty_database, tmp_path):
     assert "above 30%" in report.stopped_reason and report.remaining == 1
 
 
-def test_backfill_respects_the_rate_limit(empty_database, tmp_path):
-    lib = make_lib(empty_database, tmp_path, folders=(), extractor=False)
+def test_backfill_respects_the_rate_limit(new_lib, tmp_path):
+    lib = new_lib(folders=(), extractor=False)
     shutil.copytree(SAMPLE_DIR / W, tmp_path / "w" / W)
     load_folder(lib.drive, tmp_path / "w")
     lib.advance(dt.timedelta(hours=1))
