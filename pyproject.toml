@@ -29,6 +29,7 @@ pm-advisor-ops = "pm_advisor.ops.__main__:main"
 pm-advisor-chat = "pm_advisor.chat.__main__:main"
 pm-advisor-access = "pm_advisor.access.__main__:main"
 pm-advisor-web = "pm_advisor.web.__main__:main"
+pm-advisor-demo = "pm_advisor.demo.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

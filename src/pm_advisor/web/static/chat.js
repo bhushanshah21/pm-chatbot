@@ -4,12 +4,21 @@ document.addEventListener("DOMContentLoaded", function () {
   var form = document.getElementById("ask");
   if (!form) return;
   var box = document.getElementById("q");
-  form.addEventListener("submit", function () {
+  var busy = false;
+  function working(e) {
+    if (busy) { e.preventDefault(); return; }
+    busy = true;
+    var shown = document.getElementById("working");
+    if (shown) shown.hidden = false;
+  }
+  form.addEventListener("submit", function (e) {
+    working(e);
     var button = form.querySelector("button[type=submit]");
     if (button) button.disabled = true;
-    var working = document.getElementById("working");
-    if (working) working.hidden = false;
   });
+  // The sample questions: a button's own value is the question, so it isn't disabled before the form sends it.
+  var suggest = document.getElementById("suggest");
+  if (suggest) suggest.addEventListener("submit", working);
   if (box) {
     box.addEventListener("keydown", function (e) {
       if (e.key === "Enter" && !e.shiftKey && box.value.trim()) {

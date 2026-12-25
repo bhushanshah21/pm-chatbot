@@ -177,16 +177,20 @@ class ReplayModel:
     """
 
     model = "replay"
+    NOT_PLANNED = "I couldn't find that among your projects."
 
-    def __init__(self, plans: dict[str, dict]):
+    def __init__(self, plans: dict[str, dict], unknown: str | None = None):
+        """unknown: what to say to a question with no plan (the local demo says only the
+        sample questions can be answered)."""
         self.plans = plans
+        self.unknown = unknown or self.NOT_PLANNED
 
     def create(self, system: str, messages: list[dict], tools: list[dict]):
         question = next(m["content"] for m in reversed(messages) if m["role"] == "user"
                         and isinstance(m["content"], str) and not m["content"].startswith("Your answer did not"))
         plan = self.plans.get(question)
         if plan is None:
-            return _message([_block(type="text", text="I couldn't find that among your projects.")], "end_turn")
+            return _message([_block(type="text", text=self.unknown)], "end_turn")
         results = _replay_results(messages[[m.get("content") for m in messages].index(question):])
         step = len(results)
         if step < len(plan.get("steps", [])):

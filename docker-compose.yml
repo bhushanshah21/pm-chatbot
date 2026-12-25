@@ -1,10 +1,12 @@
-# Local Postgres 16 with pgvector for the test suite:
+# Local Postgres 16 with pgvector, for the test suite and the local demo:
 #   docker compose up -d db
 #   PM_ADVISOR_TEST_ADMIN_DSN=postgresql://postgres:postgres@127.0.0.1:5433/postgres pytest
+#   pm-advisor-demo --db-port 5433
+# Another app already on 5433? Pick the host port with PM_ADVISOR_DB_PORT, e.g. 5443.
 services:
   db:
     image: pgvector/pgvector:pg16
     environment:
       POSTGRES_PASSWORD: postgres   # local throwaway database only
     ports:
-      - "127.0.0.1:5433:5432"
+      - "127.0.0.1:${PM_ADVISOR_DB_PORT:-5433}:5432"
