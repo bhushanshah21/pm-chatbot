@@ -24,8 +24,8 @@ def test_access_suite_has_zero_leaks(chatbot_conn, access_map, all_projects):
     assert result.leaks == []
     assert result.vendor_leaks == []
     assert result.missing == []
-    # 4 users x 5 projects x (12 views + 2 as-of dates), plus one vendor check per user
-    assert result.checks == 4 * 5 * 14 + 4
+    # 4 users x 5 projects x (13 views + 2 as-of dates), plus one vendor check per user
+    assert result.checks == 4 * 5 * 15 + 4
 
 
 @pytest.mark.parametrize("view", [f"api.{v}" for v in PROJECT_SCOPED_VIEWS])

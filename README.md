@@ -6,13 +6,13 @@ limited to the projects Simplifier says the PM can see.
 
 The design is in the Claude Doc *PM Advisor: document ingestion design*. This
 repository follows its build plan: **step 1, Foundation**, **step 2, read
-and sort**, **step 3, extraction and publishing** and **step 4, the review
-screen** are here.
+and sort**, **step 3, extraction and publishing**, **step 4, the review
+screen** and **step 5, search** are here.
 
 ## Step 1: Foundation
 
 Done when the database itself blocks every PM from projects outside their
-access list. It does: the access suite runs 284 checks across 4 users and 5
+access list. It does: the access suite runs 304 checks across 4 users and 5
 projects with zero leaks.
 
 | Part | Where |
@@ -277,6 +277,95 @@ pm-advisor-review serve --dsn postgresql://<review login>@host/pm_advisor \
   --roles reviewers.csv --pdf-root <library folder> --auth-header X-MS-CLIENT-PRINCIPAL-NAME
 ```
 
+## Step 5: Search
+
+Done when retrieval recall@5 reaches 90% on the question set. With the free
+test embedder it is 58 of 60 (96.7%) on the 39 sample documents, with zero
+results from outside the asking PM's projects; the real model's score comes
+from the `retrieval-live` job below.
+
+| Part | Where |
+|---|---|
+| Chunking: sections, 300 to 800 tokens, tables whole, page range, context line | `src/pm_advisor/search/chunking.py` |
+| Embeddings: Azure OpenAI or OpenAI text-embedding-3-small, retries; a free fake for tests | `src/pm_advisor/search/embed.py` |
+| Stage 9 for published documents, as the pipeline role | `src/pm_advisor/search/index.py` |
+| Hybrid search, filters inside the search, `api.project_freshness` | `db/migrations/0009_search.sql` |
+| The chatbot's search call and freshness | `src/pm_advisor/search/query.py` |
+| 60 written questions and the recall@5 scorer | `testdata/search/questions.json`, `src/pm_advisor/evals/retrieval.py` |
+| Command line: estimate, index, ask, eval | `src/pm_advisor/search/__main__.py` |
+
+**Chunks.** A document is split at its own sections: articles and exhibits
+in a subcontract, numbered terms in a work order, the description, cost
+breakdown and approval block of a change order, the numbered sections of a
+project summary. Short sections next to each other are packed up to about
+300 tokens, nothing goes over 800, and tables (schedules of values, pricing
+schedules, cost breakdowns, budget tables) are chunks of their own, whole,
+even across pages (SC-2403-02's 34 lines are one chunk). Every line of the
+page text lands in exactly one chunk. Each chunk keeps its page range and
+section title, and a context line from the published rows, such as
+`CO-2401-003 change order on SC-2401-04 | PRJ-2401 Harborview Medical Office
+Building | Evergreen Mechanical Services`, because a clause rarely names its
+vendor or project. The sample gives 153 chunks (59 tables), about 30,000
+tokens.
+
+**Search.** `api.search_chunks` runs a vector search and a keyword search
+(Postgres full text, any of the question's words, so exact terms like
+"liquidated damages" or a change order number count) and merges them by
+reciprocal rank fusion. It runs as the chatbot, so row-level security
+decides which chunks exist, and its own project, contract and document type
+filters can only narrow that. Every filter is applied inside both searches,
+not after, so a PM's results are never thinned by other projects' chunks:
+
+- when the caller can see up to 20,000 chunks (`p_exact_limit`), every one
+  is compared exactly. That covers each PM at 1,000 to 5,000 documents;
+- above that the HNSW index is used, with pgvector 0.8's iterative scans
+  (`hnsw.iterative_scan = relaxed_order`) so it keeps scanning until enough
+  rows pass the filters, and the rows are put back in exact order. If the
+  index still comes back short (older pgvector has no iterative scans), the
+  exact search runs instead.
+
+`tests/test_search_scale.py` checks this on 20,000 synthetic chunks over 50
+projects, where one PM's project holds 2%: a plain index scan returns fewer
+than 10 of its 10 nearest chunks, and the search returns all 10 through the
+index, at least 8 of them the same as the exact search's. Microsoft's
+extension list for Azure Database for PostgreSQL lists pgvector 0.8.7 for
+recent PostgreSQL versions; check your server with
+`SELECT extversion FROM pg_extension WHERE extname = 'vector'`.
+
+**What else the chatbot gets.** Each result has its document, contract,
+change order, section and pages, for the citation. `api.project_freshness`
+gives each allowed project's last publish time and how many of its
+documents wait in review, so an answer can say so. A document that leaves
+published (sent back to review, or superseded) drops out of search at once.
+
+**Reruns.** The index stage records a `chunk_embed` run per document with
+the chunker version and embedding model; a rerun with both unchanged does
+nothing, and a new model or chunker re-indexes, replacing each document's
+chunks in one transaction. A failing embedding service is recorded per
+document and retried on the next run.
+
+```bash
+# No database, no service: chunks and estimated cost for a folder
+pm-advisor-search estimate testdata/sample-pdfs --projects testdata/sample-pdfs/manifest-csv/projects.csv
+
+# Build the index (pipeline login); Azure OpenAI from AZURE_OPENAI_ENDPOINT,
+# AZURE_OPENAI_EMBEDDING_DEPLOYMENT and AZURE_OPENAI_API_KEY
+pm-advisor-search index --dsn postgresql://<pipeline login>@host/pm_advisor --embedder azure
+
+# Ask as a sample user, and score the question set (chatbot login)
+pm-advisor-search ask --dsn postgresql://<chatbot login>@host/pm_advisor --embedder azure --user PM-104 \
+  "How many days notice does Granite Line need for a claim on Harborview?"
+pm-advisor-search eval --dsn postgresql://<chatbot login>@host/pm_advisor --embedder azure
+```
+
+**The test embedder is not the real score.** CI uses a free, deterministic
+embedder that hashes words, so tests cost nothing; it matches shared words,
+not meaning. The `retrieval-live` job scores the same questions with
+text-embedding-3-small when the repository has the Azure OpenAI secrets
+(`AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_EMBEDDING_DEPLOYMENT`,
+`AZURE_OPENAI_API_KEY`) or `OPENAI_API_KEY`. A run embeds about 31,000
+tokens, well under one cent at $0.02 per million tokens.
+
 ## How access works
 
 ```
@@ -371,11 +460,10 @@ pm-advisor-evals   --dsn postgresql://<chatbot login>@host/pm_advisor
   safe while the chatbot only calls fixed, parameterized tools (step 6). If a
   text-to-SQL tool is added later, its statements must go through a guard
   that allows a single read-only query and nothing that changes settings.
-- **Filtered vector search at scale.** The filter is applied inside the
-  query, so results are not thinned on the sample. With an HNSW index over
-  many chunks, pgvector 0.8's iterative index scans
-  (`SET hnsw.iterative_scan = relaxed_order`) are needed to keep that true,
-  so check which pgvector version the Azure server offers. Step 5 should test
-  this with a large chunk set.
+- **Keyword search is Postgres full text, not BM25,** and there is no
+  reranking model after the merge. Add one if the real question set needs it.
+- **The deployed index stage needs its key in Key Vault** (step 8), or a
+  managed identity once an Azure SDK is added; today it reads environment
+  variables.
 - **Embedding size** is `vector(1536)`, for Azure OpenAI
   text-embedding-3-small. A different model needs a migration.

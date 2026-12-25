@@ -87,7 +87,7 @@ def test_chatbot_has_select_only_on_api(admin_conn):
         FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
         WHERE n.nspname = 'api' AND c.relkind = 'v'
         """).fetchall()
-    assert len(rows) == 13
+    assert len(rows) == 14
     for name, can_select, can_write in rows:
         assert can_select, name
         assert not can_write, name
