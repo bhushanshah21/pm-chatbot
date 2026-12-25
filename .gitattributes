@@ -1,0 +1,9 @@
+# Keep Git from rewriting line endings in files whose exact bytes matter,
+# whatever core.autocrlf says (it is true by default on Windows).
+# The sample PDFs have no NUL bytes, so Git would otherwise take them for text:
+# their SHA-256 keys the recorded extraction answers and the published documents.
+*.pdf binary
+*.png binary
+# Migration checksums are stored in schema_migrations, so a migration must
+# hash the same on every machine that applies it.
+*.sql text eol=lf

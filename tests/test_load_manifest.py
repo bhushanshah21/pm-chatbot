@@ -57,7 +57,7 @@ def test_every_pdf_is_a_published_document_with_its_hash(pipeline_conn):
     rows = dict(pipeline_conn.execute(
         "SELECT source_uri, sha256 FROM pm.documents WHERE status = 'published'").fetchall())
     for pdf in SAMPLE_DIR.rglob("*.pdf"):
-        rel = str(pdf.relative_to(SAMPLE_DIR))
+        rel = pdf.relative_to(SAMPLE_DIR).as_posix()
         assert rows[rel] == hashlib.sha256(pdf.read_bytes()).hexdigest(), rel
 
 

@@ -371,18 +371,18 @@ def main():
         base = OUT / f"{p['project_number']}_{p['slug']}"
         fp = base / "01_project" / f"{p['project_number']}_Project-Summary.pdf"
         project_pdf(p, fp)
-        p["file"] = str(fp.relative_to(OUT))
+        p["file"] = fp.relative_to(OUT).as_posix()
         files.append(("project", p["project_number"], fp))
         for c in p["contracts"]:
             fc = base / "02_contracts" / f"{c['contract_number']}_{'-'.join(short(c['vendor']['name']))}.pdf"
             (contract_a_pdf if c["layout"] == "A" else contract_b_pdf)(c, p, fc)
-            c["file"] = str(fc.relative_to(OUT))
+            c["file"] = fc.relative_to(OUT).as_posix()
             files.append(("contract", c["contract_number"], fc))
         for co in p["change_orders"]:
             c = contracts[co["contract_number"]]
             fco = base / "03_change-orders" / f"{co['co_number']}_{co['status']}.pdf"
             co_pdf(co, c, p, fco)
-            co["file"] = str(fco.relative_to(OUT))
+            co["file"] = fco.relative_to(OUT).as_posix()
             files.append(("change_order", co["co_number"], fco))
 
     # Nested JSON manifest
