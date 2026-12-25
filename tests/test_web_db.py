@@ -137,8 +137,8 @@ def test_the_8_hour_cap_with_simplifier_switched_off(world):
     world.clock.t += dt.timedelta(hours=7, minutes=30)
     _, _, page = ask(world, PRIYA, A01["question"])
     assert b"$1,400,325.00" in page                                   # still answered...
-    assert b"Your project access as of" in page                        # ...and says how old the list is
-    assert b"Simplifier isn&#x27;t answering" in page
+    assert b"Simplifier isn't answering, so this is your project list as of 9:30 AM today" in page
+    assert page.count(b"SC-2401-01_TerraFirm-Excavation.pdf") == 1    # sources listed once, as links
 
     world.clock.t += dt.timedelta(minutes=31)                          # 8 hours 1 minute
     _, _, page = ask(world, PRIYA, A01["question"])

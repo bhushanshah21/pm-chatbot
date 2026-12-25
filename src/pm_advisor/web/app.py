@@ -182,11 +182,21 @@ class ChatWebApp:
             log.exception("chat failed user=%s", user.login)
             return self._chat(user, turns, error="I couldn't answer that just now. Try again in a minute.",
                               keep=question)
-        turns = (turns + [{"q": question, "a": answer.text, "status": answer.status,
+        notes = list(answer.notes)
+        turns = (turns + [{"q": question, "a": self._body(answer.text, notes), "status": answer.status,
                            "sources": [self._slim(s) for s in answer.sources],
-                           "notes": list(answer.notes)}])[-MAX_TURNS:]
+                           # The page's banner already says how old the access list is, in local time.
+                           "notes": [n for n in notes if not n.startswith("Your project access as of")]}])[-MAX_TURNS:]
         log.info("web asked user=%s status=%s sources=%d", user.login, answer.status, len(answer.sources))
         return self._chat(user, turns)
+
+    @staticmethod
+    def _body(text: str, notes: list[str]) -> str:
+        """The chatbot's text without the plain-text source list and notes it
+        appends (for the API and the command line); the page shows both as lists."""
+        if notes and text.endswith("\n\n" + "\n".join(notes)):
+            text = text[: -len("\n\n" + "\n".join(notes))]
+        return text.split("\n\nSources:\n", 1)[0].rstrip()
 
     @staticmethod
     def _slim(src: dict) -> dict:

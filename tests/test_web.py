@@ -32,6 +32,8 @@ DOCS = {
                                                    "SC-2402-01_Pinnacle-Roofing.pdf"),
 }
 HARBORVIEW_DOC, WILLOW_DOC = DOCS
+NOTES = ["PRJ-2401: as of the last document published on April 18, 2025.",
+         "Your project access as of 5:30 PM UTC on December 25."]
 ANSWER = "The current value is $2,479,280.00 [1].\n\n- one <b>point</b> [1]\n- two [7]"
 
 
@@ -54,8 +56,8 @@ class FakeChat:
         acc = self.access.allowed(login)
         doc = next(d for d in DOCS.values() if d.project_id in acc.projects)
         return SimpleNamespace(
-            text=ANSWER,
-            status="answered", notes=["PRJ-2401: as of the last document published on April 18, 2025."],
+            text=ANSWER + f"\n\nSources:\n[1] {doc.file_name}, page 2\n\n" + "\n".join(NOTES),
+            status="answered", notes=NOTES,
             sources=[{"id": "S1", "document_id": doc.document_id, "document": "SC-2401-03",
                       "file": doc.file_name, "project_id": doc.project_id, "page_start": 2, "page_end": 2,
                       "quotes": ["secret quote not shown"]}])
@@ -173,6 +175,8 @@ def test_asking_shows_the_answer_with_linked_sources(world):
     assert f"/doc/{HARBORVIEW_DOC}?page=2".encode() in page and b"SC-2401-03_BrightWire-Electrical.pdf" in page
     assert b"secret quote" not in page
     assert b"as of the last document published" in page
+    assert page.count(b"SC-2401-03_BrightWire-Electrical.pdf") == 1 and b"Sources:" not in page
+    assert b"5:30 PM UTC" not in page                                # the banner gives the local time instead
 
 
 def test_the_conversation_carries_over_and_cannot_be_forged(world):
