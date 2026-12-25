@@ -16,6 +16,11 @@
 
 Scores use the rows built from every extraction, published or not, so a
 document held in review still counts against accuracy.
+
+With only_files, just those documents are scored (a live run on a sample,
+the rest answered from recorded responses): their fields and tables, the
+vendors of the contracts among them, and the point-in-time values of every
+contract that is in the sample or has a change order in it.
 """
 
 from __future__ import annotations
@@ -104,6 +109,11 @@ class ExtractionScore:
     def passed(self) -> bool:
         return all(self.gates.values())
 
+    def field_table(self) -> dict[str, dict[str, list[int]]]:
+        """{class: {field: [correct, total]}}, for the report."""
+        return {cls: {f: [s.correct, s.total] for f, s in sorted(scores.items())}
+                for cls, scores in self.fields.items()}
+
     def errors(self) -> list[str]:
         out = []
         for cls, scores in self.fields.items():
@@ -166,11 +176,18 @@ def _sov(expected_rows) -> list[dict]:
             for r in expected_rows]
 
 
-def score_extraction(results: Iterable, manifest: dict, ledger: Ledger) -> ExtractionScore:
-    """results: pipeline.ExtractResult objects."""
+def score_extraction(results: Iterable, manifest: dict, ledger: Ledger,
+                     only_files: set[str] | None = None) -> ExtractionScore:
+    """results: pipeline.ExtractResult objects. only_files: score just these."""
     score = ExtractionScore()
+
+    def scored(path: str) -> bool:
+        return only_files is None or path in only_files
+
     by_path = {r.doc.rel_path: r for r in results}
     for r in by_path.values():
+        if not scored(r.doc.rel_path):
+            continue
         score.status[r.status] += 1
         if r.status != "published":
             score.review.append((r.doc.rel_path, r.reasons))
@@ -182,6 +199,10 @@ def score_extraction(results: Iterable, manifest: dict, ledger: Ledger) -> Extra
     vendor_of: dict[str, str | None] = {}          # contract -> extracted vendor_id
     for p in manifest["projects"]:
         pid = p["project_number"]
+        for c in p["contracts"]:
+            _score_contract(score, c, pid, rows, scored, vendor_of)
+        if not scored(p["file"]):
+            continue
         rec = rows(p["file"])
         act = [] if rec is None else [rec.project]
         exp = [{"project_number": pid, **{k: _norm(p.get(k)) for k in
@@ -198,43 +219,13 @@ def score_extraction(results: Iterable, manifest: dict, ledger: Ledger) -> Extra
                [{"name": m["name"], "milestone_date": m["date"]} for m in p.get("milestones", [])],
                rec.milestones if rec else None, ["name", "milestone_date"])
 
-        for c in p["contracts"]:
-            cid = c["contract_number"]
-            rec = rows(c["file"])
-            exp = {"contract_number": cid, "project_number": pid, "vendor_name": _norm(c["vendor"]["name"]),
-                   **{k: _norm(c.get(k)) for k in list(CONTRACT_FIELDS_AMOUNT_ID) + list(CONTRACT_FIELDS_OTHER)
-                      if k not in ("project_number", "vendor_name")}}
-            act = []
-            if rec is not None and rec.contract:
-                a = {**rec.contract, "vendor_name": rec.vendor["canonical_name"] if rec.vendor else None}
-                act = [_project(a, {**CONTRACT_FIELDS_AMOUNT_ID, **CONTRACT_FIELDS_OTHER},
-                                "contract_number", "contract_id")]
-                vendor_of[cid] = rec.contract.get("vendor_id")
-            _add_fields(score, "amounts_ids", [exp], act, "contract_number", CONTRACT_FIELDS_AMOUNT_ID)
-            _add_fields(score, "other", [exp], act, "contract_number", CONTRACT_FIELDS_OTHER)
-            # Article-style subcontracts print only item, description and value.
-            cols = (["item", "description", "amount"] if c["layout"] == "A"
-                    else ["item", "description", "quantity", "unit", "unit_price", "amount"])
-            _table(score, "schedule of values", cid, _sov(c["schedule_of_values"]),
-                   rec.sov_lines if rec else None, cols)
-
-            for co in c["change_orders"]:
-                rec = rows(co["file"])
-                exp = {"co_number": co["co_number"], **{k: _norm(co.get(k)) for k in
-                                                         list(CO_FIELDS_AMOUNT_ID) + list(CO_FIELDS_OTHER)}}
-                act = [] if rec is None or not rec.change_order else [
-                    _project(rec.change_order, {**CO_FIELDS_AMOUNT_ID, **CO_FIELDS_OTHER}, "co_number", "co_id")]
-                _add_fields(score, "amounts_ids", [exp], act, "co_number", CO_FIELDS_AMOUNT_ID)
-                _add_fields(score, "other", [exp], act, "co_number", CO_FIELDS_OTHER)
-                _table(score, "change order lines", co["co_number"], _sov(co["line_items"]),
-                       [dict(x, item=str(x["item"])) for x in rec.co_line_items] if rec else None,
-                       ["item", "description", "quantity", "unit", "unit_price", "amount"])
-
     # Vendors: same manifest vendor <-> same extracted vendor ID; printed IDs kept.
     groups: dict[str, set] = defaultdict(set)
     printed = {}
     for p in manifest["projects"]:
         for c in p["contracts"]:
+            if not scored(c["file"]):
+                continue
             groups[c["vendor"]["vendor_id"]].add(vendor_of.get(c["contract_number"]))
             if c["layout"] == "B":
                 printed[c["contract_number"]] = c["vendor"]["vendor_id"]
@@ -251,7 +242,7 @@ def score_extraction(results: Iterable, manifest: dict, ledger: Ledger) -> Extra
         if vendor_of.get(cid) != vid:
             score.vendor_errors.append(f"{cid}: printed vendor ID {vid}, got {vendor_of.get(cid)}")
 
-    _score_as_of(score, manifest, ledger)
+    _score_as_of(score, manifest, ledger, scored)
 
     # A wrong amount or ID on a published document is the failure a PM can't see.
     published = {r.doc.rel_path for r in by_path.values() if r.status == "published"}
@@ -269,9 +260,50 @@ def score_extraction(results: Iterable, manifest: dict, ledger: Ledger) -> Extra
     return score
 
 
-def _score_as_of(score: ExtractionScore, manifest: dict, ledger: Ledger) -> None:
+def _score_contract(score: ExtractionScore, c: dict, pid: str, rows, scored, vendor_of: dict) -> None:
+    cid = c["contract_number"]
+    rec = rows(c["file"])
+    if rec is not None and rec.contract:
+        vendor_of[cid] = rec.contract.get("vendor_id")
+    for co in c["change_orders"]:
+        if scored(co["file"]):
+            _score_change_order(score, co, rows(co["file"]))
+    if not scored(c["file"]):
+        return
+    exp = {"contract_number": cid, "project_number": pid, "vendor_name": _norm(c["vendor"]["name"]),
+           **{k: _norm(c.get(k)) for k in list(CONTRACT_FIELDS_AMOUNT_ID) + list(CONTRACT_FIELDS_OTHER)
+              if k not in ("project_number", "vendor_name")}}
+    act = []
+    if rec is not None and rec.contract:
+        a = {**rec.contract, "vendor_name": rec.vendor["canonical_name"] if rec.vendor else None}
+        act = [_project(a, {**CONTRACT_FIELDS_AMOUNT_ID, **CONTRACT_FIELDS_OTHER},
+                        "contract_number", "contract_id")]
+    _add_fields(score, "amounts_ids", [exp], act, "contract_number", CONTRACT_FIELDS_AMOUNT_ID)
+    _add_fields(score, "other", [exp], act, "contract_number", CONTRACT_FIELDS_OTHER)
+    # Article-style subcontracts print only item, description and value.
+    cols = (["item", "description", "amount"] if c["layout"] == "A"
+            else ["item", "description", "quantity", "unit", "unit_price", "amount"])
+    _table(score, "schedule of values", cid, _sov(c["schedule_of_values"]),
+           rec.sov_lines if rec else None, cols)
+
+
+def _score_change_order(score: ExtractionScore, co: dict, rec) -> None:
+    exp = {"co_number": co["co_number"], **{k: _norm(co.get(k)) for k in
+                                             list(CO_FIELDS_AMOUNT_ID) + list(CO_FIELDS_OTHER)}}
+    act = [] if rec is None or not rec.change_order else [
+        _project(rec.change_order, {**CO_FIELDS_AMOUNT_ID, **CO_FIELDS_OTHER}, "co_number", "co_id")]
+    _add_fields(score, "amounts_ids", [exp], act, "co_number", CO_FIELDS_AMOUNT_ID)
+    _add_fields(score, "other", [exp], act, "co_number", CO_FIELDS_OTHER)
+    _table(score, "change order lines", co["co_number"], _sov(co["line_items"]),
+           [dict(x, item=str(x["item"])) for x in rec.co_line_items] if rec else None,
+           ["item", "description", "quantity", "unit", "unit_price", "amount"])
+
+
+def _score_as_of(score: ExtractionScore, manifest: dict, ledger: Ledger, scored=lambda path: True) -> None:
     for p in manifest["projects"]:
         for c in p["contracts"]:
+            if not (scored(c["file"]) or any(scored(co["file"]) for co in c["change_orders"])):
+                continue
             cid = c["contract_number"]
             original = Decimal(str(c["contract_value"]))
             approved = [co for co in c["change_orders"] if co["status"] == "Approved"]

@@ -26,12 +26,15 @@ import re
 
 from pm_advisor.extract.schemas import FIELDS, output_schema
 
-PROMPT_REVISION = 1
+PROMPT_REVISION = 2
 
 SYSTEM_PROMPT = """\
 You read construction project documents for a general contractor and copy figures and facts out of them \
 into a fixed JSON form. A project manager will rely on these figures, and each one is checked against \
 the page it came from, so copy rather than interpret.
+
+The field list is inside <fields> in the user turn. Give one entry in `fields` for each listed field, in \
+order, with `field` set to its name, even when the document doesn't state it.
 
 How to fill each field:
 - value: copy the text exactly as printed on the page, including $ signs, commas, parentheses around \
@@ -59,7 +62,7 @@ DOC_TYPE_LABEL = {
     "project_summary": "a project summary",
 }
 
-_TAG = re.compile(r"<(/?)(document|page)\b", re.I)
+_TAG = re.compile(r"<(/?)(document|page|fields)\b", re.I)
 
 
 def _neutralize(text: str) -> str:
@@ -67,16 +70,23 @@ def _neutralize(text: str) -> str:
     return _TAG.sub(lambda m: "&lt;" + m.group(1) + m.group(2), text)
 
 
+def field_guide(doc_type: str) -> str:
+    """The field list: each field's name and what goes in it."""
+    return "\n".join(f"- {f.name}: {f.description}" for f in FIELDS[doc_type])
+
+
 def user_message(doc_type: str, pages: list[tuple[int, str]]) -> str:
     """pages: (page number, text) in order."""
     body = "\n".join(f'<page number="{n}">\n{_neutralize(text)}\n</page>' for n, text in pages)
     return (f"This document is {DOC_TYPE_LABEL[doc_type]}. Fill in the form from it.\n\n"
+            f"<fields>\n{field_guide(doc_type)}\n</fields>\n\n"
             f"<document>\n{body}\n</document>")
 
 
 def _version() -> str:
     blob = json.dumps({"rev": PROMPT_REVISION, "system": SYSTEM_PROMPT, "labels": DOC_TYPE_LABEL,
-                       "schemas": {t: output_schema(t) for t in FIELDS}}, sort_keys=True)
+                       "schemas": {t: output_schema(t) for t in FIELDS},
+                       "fields": {t: field_guide(t) for t in FIELDS}}, sort_keys=True)
     return f"p{PROMPT_REVISION}-{hashlib.sha256(blob.encode()).hexdigest()[:10]}"
 
 

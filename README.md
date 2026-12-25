@@ -157,6 +157,15 @@ pm-advisor-extract testdata/sample-pdfs --projects ... --live --cache .extractio
 pm-advisor-extract DIR --projects projects.csv --live --dsn postgresql://<pipeline login>@host/pm_advisor
 ```
 
+**Answer shape.** Claude returns the fields as one array of `{field, value,
+page, quote}` entries (`field` is an enum of the document type's field
+names; each field's description is listed in the user message), and the
+client turns it back into one `{value, page, quote}` per field. The first
+live run showed that one schema object per field made a grammar the API
+would not compile (`The compiled grammar is too large`). A request the API
+rejects now sends that document to review with the API's reason, instead of
+stopping the run.
+
 **Recorded answers.** `testdata/extraction-fixtures/` holds one answer per
 sample PDF in the exact shape of the schema, so the pipeline, the checks and
 publishing run in CI with no key and no cost. They are stand-ins built from
@@ -166,14 +175,28 @@ that a correct reading becomes correct rows, not that the model reads
 correctly.
 
 **Live eval in CI.** The `extraction-live` job runs when the repository has
-an `ANTHROPIC_API_KEY` secret (Settings, Secrets and variables, Actions). It
-has Claude read all 39 PDFs, scores the result against the manifest with the
-same gates, checks the planted-instruction case, and uploads the scorecard
-and Claude's answers as an artifact (`live-extraction`), which can be
-committed as recorded responses. Answers are cached by exact request, so the
-job only calls the API when the prompt, schemas, model or PDFs change; a full
-run is roughly $5 to $10 with the default model (an estimate from token
-counts; the job prints the actual tokens and cost).
+an `ANTHROPIC_API_KEY` secret (Settings, Secrets and variables, Actions). On
+pull requests and pushes it sends only the 5 files in
+`testdata/live-sample.txt` to Claude (a project summary, the 34-line schedule
+across pages, a work order with a printed vendor ID, a change order with prior
+approved changes and a credit in parentheses), answers the other 34 from the
+recorded fixtures so the cross-document checks still have their contracts,
+and scores just those 5 with the same gates: $0.28 the first time it called
+the model (Dec 24 2026, 17,175 input and 10,431 output tokens). All 39, plus the planted-instruction check, run only when started
+by hand (Actions, ci, Run workflow, `live_docs` = `all`): roughly $2 to $4
+with the default model, scaled from that run. The job prints the actual
+tokens and cost. The scorecard and misses show as notices on the
+job, and the scorecard and Claude's answers are uploaded as an artifact
+(`live-extraction`), which can be committed as recorded responses. Answers
+are cached by exact request, so the job only calls the API when the prompt,
+schemas, model or PDFs change.
+
+```bash
+# The same 5-file run locally
+pm-advisor-extract testdata/sample-pdfs --projects testdata/sample-pdfs/manifest-csv/projects.csv \
+  --live --sample testdata/live-sample.txt --fixtures testdata/extraction-fixtures \
+  --cache .extraction-cache --manifest testdata/sample-pdfs/manifest.json
+```
 
 ## Step 4: Review screen
 

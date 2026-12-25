@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Protocol
 
 from pm_advisor.extract.prompts import PROMPT_VERSION, SYSTEM_PROMPT, user_message
-from pm_advisor.extract.schemas import output_schema
+from pm_advisor.extract.schemas import from_wire, output_schema
 
 DEFAULT_MODEL = os.environ.get("PM_ADVISOR_EXTRACT_MODEL", "claude-opus-5-5")
 DEFAULT_EFFORT = os.environ.get("PM_ADVISOR_EXTRACT_EFFORT", "high")
@@ -121,9 +121,18 @@ class ClaudeExtractor:
         started = time.monotonic()
         # Streaming keeps a long, high-effort request clear of HTTP timeouts;
         # the SDK assembles the final message.
-        with self.client.beta.messages.stream(
-                **request, betas=[FALLBACK_BETA], fallbacks="default") as stream:
-            message = stream.get_final_message()
+        try:
+            with self.client.beta.messages.stream(
+                    **request, betas=[FALLBACK_BETA], fallbacks="default") as stream:
+                message = stream.get_final_message()
+        except Exception as exc:
+            # A 400 (for example a schema the API won't compile) is the same for
+            # every retry, so the document goes to review with the API's reason
+            # instead of stopping the run. Other errors were already retried by
+            # the SDK and stop the run.
+            if getattr(exc, "status_code", None) == 400:
+                raise ExtractionError(f"the API rejected the request: {getattr(exc, 'message', exc)}") from exc
+            raise
         elapsed = time.monotonic() - started
         usage = {"input_tokens": message.usage.input_tokens, "output_tokens": message.usage.output_tokens}
         if message.stop_reason != "end_turn":
@@ -133,7 +142,7 @@ class ClaudeExtractor:
             raise ExtractionError(f"model stopped with {message.stop_reason}{detail}")
         text = next((b.text for b in message.content if b.type == "text"), None)
         try:
-            output = json.loads(text or "")
+            output = from_wire(doc_type, json.loads(text or ""))
         except json.JSONDecodeError as exc:
             raise ExtractionError(f"answer is not JSON: {exc}") from exc
         resp = ExtractionResponse(output, message.model, PROMPT_VERSION, "live", usage,
@@ -175,3 +184,28 @@ class FixtureExtractor:
             raise ExtractionError(f"recorded response is for a {rec['doc_type']}, not a {doc_type}")
         return ExtractionResponse(json.loads(json.dumps(rec["output"])), rec.get("model", "fixture"),
                                   rec.get("prompt_version", PROMPT_VERSION), "fixture")
+
+
+class SampleExtractor:
+    """A live run on a few documents: the files whose SHA-256 is in live_shas
+    go to `live`, every other file is answered from `fallback` (recorded
+    responses). The recorded answers fill the ledger, so a live change order
+    is still checked against its contract and the change orders before it."""
+
+    def __init__(self, live: Extractor, fallback: Extractor, live_shas: set[str]):
+        self.live, self.fallback, self.live_shas = live, fallback, set(live_shas)
+        self.model = live.model
+
+    def extract(self, doc_type: str, pages: list[tuple[int, str]], sha256: str) -> ExtractionResponse:
+        inner = self.live if sha256 in self.live_shas else self.fallback
+        return inner.extract(doc_type, pages, sha256)
+
+
+def read_sample_list(path: Path) -> list[str]:
+    """Relative paths, one a line; blank lines and # comments are skipped."""
+    out = []
+    for line in Path(path).read_text().splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line:
+            out.append(line)
+    return out
