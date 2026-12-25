@@ -10,6 +10,7 @@
 //   postgres     PostgreSQL 16 Flexible Server with pgvector, private network, Entra-only sign-in
 //   registry     container images for the workers and chatbot
 //   containerapps  the Container Apps environment the workers and chatbot run in
+//   alerts       dead letters, ops-check alerts, a stale-check alert, optional budget
 //
 // Workers, the chatbot app and their container images come in later build steps.
 //
@@ -54,6 +55,15 @@ param serviceBusSku string = 'Standard'
 
 @description('Address space for the VNet.')
 param vnetAddressPrefix string = '10.40.0.0/16'
+
+@description('E-mail addresses for pipeline alerts (dead letters, review backlog, Graph access, sweeps).')
+param alertEmails array = []
+
+@description('Monthly budget for the resource group, in the subscription currency. 0 means no budget.')
+param monthlyBudget int = 0
+
+@description('First day of the budget period, yyyy-MM-01. Needed when monthlyBudget is set.')
+param budgetStartDate string = ''
 
 param tags object = {
   app: 'pm-advisor'
@@ -176,6 +186,21 @@ module containerapps 'modules/containerapps.bicep' = {
     logAnalyticsWorkspaceName: monitoring.outputs.workspaceName
     tags: tags
   }
+}
+
+module alerts 'modules/alerts.bicep' = {
+  name: 'alerts'
+  params: {
+    location: location
+    namePrefix: base
+    serviceBusNamespaceName: 'sb-${base}-${suffix}'
+    logAnalyticsWorkspaceId: monitoring.outputs.workspaceId
+    alertEmails: alertEmails
+    monthlyBudget: monthlyBudget
+    budgetStartDate: budgetStartDate
+    tags: tags
+  }
+  dependsOn: [ servicebus ]
 }
 
 output postgresHost string = postgres.outputs.fqdn
