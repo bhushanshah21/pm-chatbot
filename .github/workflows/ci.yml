@@ -11,6 +11,10 @@ on:
         type: choice
         options: [ sample, all ]
         default: sample
+      chat_live:
+        description: "Step 6 live chat eval: Claude answers the 63 written questions (roughly $3 to $6)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -199,3 +203,60 @@ jobs:
       - name: Recall@5 with text-embedding-3-small
         if: steps.key.outputs.present == 'true'
         run: pytest -v -s tests/test_search_live.py
+
+  chat-live:
+    # Step 6 with Claude: the 63 written questions in testdata/chat/questions.json
+    # go through the real chatbot and are scored against the design's gates
+    # (95% right, every figure cited, zero access leaks). Runs ONLY when started
+    # by hand (Actions, ci, Run workflow, chat_live = true) and the
+    # ANTHROPIC_API_KEY secret is set, never on a push or pull request: about
+    # 200 API calls, roughly $3 to $6 with the default model. The documents are
+    # published from the recorded extraction answers (no Claude calls) and
+    # searched with the free fake embedder. Every answer, with its tool calls,
+    # tokens and cost, is uploaded as the chat-live artifact.
+    if: github.event_name == 'workflow_dispatch' && inputs.chat_live
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: postgres   # throwaway CI database
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PM_ADVISOR_TEST_ADMIN_DSN: postgresql://postgres:postgres@localhost:5432/postgres
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      PM_ADVISOR_CHAT_LIVE: "1"
+      PM_ADVISOR_CHAT_REPORT: chat-report.json
+    steps:
+      - id: key
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::notice title=Live chat eval skipped::Add an ANTHROPIC_API_KEY repository secret to run it."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.key.outputs.present == 'true'
+        uses: actions/checkout@v4
+      - if: steps.key.outputs.present == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: steps.key.outputs.present == 'true'
+        run: pip install -e ".[dev]"
+      - name: Claude answers the written questions, scored against the gates
+        if: steps.key.outputs.present == 'true'
+        run: pytest -v -s tests/test_chat_live.py
+      - name: Scorecard as annotations
+        if: always() && steps.key.outputs.present == 'true'
+        run: python -m pm_advisor.evals.chat_annotations chat-report.json
+      - if: always() && steps.key.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: chat-live
+          path: chat-report.json
+          if-no-files-found: ignore
