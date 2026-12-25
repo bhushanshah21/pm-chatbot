@@ -1,0 +1,39 @@
+:root { --ink: #1d2530; --muted: #5b6573; --line: #d9dee5; --panel: #f5f7fa; --accent: #1f5fae; --bad: #a3261b; --warn: #8a5a00; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fff; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; border-bottom: 1px solid var(--line); }
+header h1 { font-size: 18px; margin: 0; }
+.who { font-size: 14px; }
+.who small { color: var(--muted); margin: 0 8px; }
+main { max-width: 860px; margin: 0 auto; padding: 16px 24px 48px; }
+a { color: var(--accent); }
+.access { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; }
+.access h2 { font-size: 15px; margin: 0 0 6px; }
+.access ul { margin: 0; padding-left: 18px; columns: 2; font-size: 14px; }
+.access p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.access .stale { color: var(--warn); font-weight: 600; }
+.access.bad { border-color: var(--bad); }
+.access.bad p { color: var(--bad); font-size: 15px; margin: 0; }
+.hint { color: var(--muted); }
+.turns { list-style: none; padding: 0; margin: 0; }
+.turn { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.q { font-weight: 600; margin: 0 0 6px; }
+.a p { margin: 0 0 8px; }
+.a sup a { text-decoration: none; font-size: 12px; }
+.a.unchecked, .a.no_access, .a.declined, .a.incomplete { color: var(--warn); }
+.sources { font-size: 14px; margin: 6px 0; padding-left: 22px; color: var(--ink); }
+.notes { font-size: 13px; color: var(--muted); margin: 4px 0 0; padding-left: 18px; }
+.ask { margin-top: 16px; }
+.ask label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+.ask textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
+.ask .row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+button { font: inherit; padding: 6px 16px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.working { color: var(--muted); font-size: 14px; }
+.new { font-size: 14px; }
+.error { color: var(--bad); }
+.signin .people { list-style: none; padding: 0; }
+.signin .people li { margin: 6px 0; }
+.signin .people small { color: var(--muted); margin-left: 8px; }
+.signin .other { margin-top: 16px; display: flex; gap: 8px; align-items: center; }
+.signin input { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; }

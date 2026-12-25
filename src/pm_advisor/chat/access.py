@@ -1,9 +1,10 @@
 """Which projects the asking user may see.
 
-Simplifier owns access (component 11, build step 7). Until that service
-exists, CsvAccessSource reads the sample access list (pm_access.csv), the
-stand-in the design names for step 6. Both give an AccessList: the projects
-and when the list was fetched.
+Simplifier owns access: pm_advisor.access.AccessService (component 11, build
+step 7) asks it. CsvAccessSource reads the sample access list
+(pm_access.csv), the stand-in the design names for step 6. Each gives an
+AccessList: the projects, when the list was fetched and, when there is no
+usable list, why (problem).
 
 The chatbot answers from a list up to MAX_AGE old (the design's 8-hour cap
 for when Simplifier is down) and says how old it is when it's not fresh;
@@ -28,6 +29,10 @@ class AccessList:
     projects: list[str]
     fetched_at: dt.datetime
     source: str
+    # None, or why there is no list to answer from: "unmapped" (the sign-in
+    # maps to no Simplifier user) or "unavailable" (Simplifier is down and no
+    # list was ever saved for this user).
+    problem: str | None = None
 
     def age(self, now: dt.datetime) -> dt.timedelta:
         return now - self.fetched_at

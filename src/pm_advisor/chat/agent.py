@@ -71,6 +71,10 @@ UNCHECKED = ("I found an answer, but I couldn't tie every figure in it to a page
 NO_PROJECTS = "You don't have any projects assigned in Simplifier yet, so there's nothing I can look up for you."
 STALE = ("I can't check which projects you have access to right now, and the last list I have is more than "
          "8 hours old, so I can't answer until Simplifier is back.")
+UNMAPPED = ("Your sign-in isn't linked to a user in Simplifier yet, so I can't tell which projects you can see. "
+            "Ask the Simplifier admin to link your account.")
+UNAVAILABLE = ("I can't reach Simplifier to check which projects you have access to, and I have no saved list "
+               "for you yet, so I can't answer until Simplifier is back.")
 DECLINED = "I can't help with that question."
 TOO_LONG = "I couldn't finish looking that up. Try asking about one contract or change order at a time."
 
@@ -283,6 +287,10 @@ class ChatService:
         today = self.today or now.date()
         acc = self.access.allowed(user_id)
         base = dict(user_id=user_id, question=question, allowed_projects=acc.projects)
+        if acc.problem == "unmapped":
+            return Answer(text=UNMAPPED, status="no_access", **base)
+        if acc.problem:
+            return Answer(text=UNAVAILABLE, status="no_access", **base)
         if acc.age(now) > MAX_AGE:
             return Answer(text=STALE, status="no_access", **base)
         if not acc.projects:

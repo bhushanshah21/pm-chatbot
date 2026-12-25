@@ -21,12 +21,14 @@ pm-advisor-extract = "pm_advisor.extract.__main__:main"
 pm-advisor-review = "pm_advisor.review.__main__:main"
 pm-advisor-search = "pm_advisor.search.__main__:main"
 pm-advisor-chat = "pm_advisor.chat.__main__:main"
+pm-advisor-access = "pm_advisor.access.__main__:main"
+pm-advisor-web = "pm_advisor.web.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-pm_advisor = ["review/*.css"]
+pm_advisor = ["review/*.css", "web/static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

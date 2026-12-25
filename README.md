@@ -499,10 +499,65 @@ every miss as notices, and uploads every answer as the `chat-live`
 artifact. Locally: `PM_ADVISOR_CHAT_LIVE=1 pytest -s tests/test_chat_live.py`,
 with `PM_ADVISOR_CHAT_ONLY=a01,a12` for a few questions.
 
+## Step 7: Sign-in, Simplifier access and the chat page
+
+Components 11 and 13. A PM signs in with Microsoft Entra ID, the access
+service asks Simplifier which projects they have, and the chat page answers
+only about those, with every source linked to its PDF page.
+
+```
+Entra sign-in (Container Apps Easy Auth) ──► login, e.g. priya.raman@company.com
+  ──► pmId (Simplifier; mapping method still to confirm)
+  ──► GET assigned-projects-by-PM/{pmId}   reused 15 minutes, saved to pm.access_snapshots
+  ──► chatbot (step 6) inside that project list
+  ──► citation link ──► GET user-have-access-to-project/{projectId} ──► 5-minute link to the PDF
+```
+
+- `src/pm_advisor/access/`: the Simplifier client (service user token in the
+  `SimplifierToken` header, API key in `SimplifierApiKey`, 3 second timeout),
+  the login to pmId mapping (`endpoint`, `table`, `same`, or the sample's
+  emails), and `AccessService`. Every good fetch is saved through the
+  `pm_access` login. When Simplifier is down, slow or answers with something
+  unusable, the newest saved list is used and the page and the answer say how
+  old it is; past 8 hours the chatbot stops answering until Simplifier is
+  back. A login with no pmId gets no projects and a clear message, and is
+  listed for the daily unmapped report.
+- `src/pm_advisor/web/`: the chat page. Server-rendered HTML with one small
+  script, a strict Content-Security-Policy, a form token per user, and the
+  conversation carried in a field signed for that user. A citation is looked
+  up inside the PM's projects as the chatbot login, confirmed with
+  Simplifier's `user-have-access-to-project`, then opened through a link that
+  works for 5 minutes and only for that user. `POST /access/refresh` (bearer
+  token) lets Simplifier clear cached lists when its mapping changes.
+- `pm_advisor.access.fake`: a stand-in Simplifier on localhost, built from
+  the sample access list, with a switch to turn it off. The tests and local
+  runs use it until the real instance's details arrive.
+
+```bash
+# Locally, with the stand-in Simplifier and a sign-in page that lists the sample people
+pm-advisor-web serve --sign-in dev --fake-simplifier \
+    --chatbot-dsn postgresql://<chatbot login>@localhost/pm_advisor \
+    --access-dsn postgresql://<access login>@localhost/pm_advisor
+# then open http://127.0.0.1:8080/
+
+# What a login would get from the real Simplifier, once its details arrive
+PM_ADVISOR_SIMPLIFIER_URL=... PM_ADVISOR_SIMPLIFIER_TOKEN=... PM_ADVISOR_SIMPLIFIER_API_KEY=... \
+    pm-advisor-access check --pm-id endpoint --login someone@company.com
+```
+
+Hooking up the real systems is configuration: see
+[docs/access-and-sign-in.md](docs/access-and-sign-in.md) for the Entra app
+registration, the Easy Auth settings and the Simplifier settings, and the
+questions still open with both teams.
+
+Tests: `tests/test_access_service.py` and `tests/test_web.py` (no database)
+and `tests/test_web_db.py` (the real chatbot with the replay model, saved
+lists in Postgres, the real sample PDFs).
+
 ## How access works
 
 ```
-PM question ──► backend gets allowed projects from Simplifier (component 11)
+PM question ──► access service gets allowed projects from Simplifier (step 7)
            ──► BEGIN; set_config('app.allowed_projects', 'PRJ-2401,PRJ-2403', true)
            ──► queries on api.* views and functions
            ──► COMMIT  (setting is gone; the pooled connection is clean)
