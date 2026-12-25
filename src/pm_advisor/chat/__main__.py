@@ -11,6 +11,9 @@
     # The JSON API on localhost
     pm-advisor-chat serve --dsn ... --dev-user PM-104
 
+    # One question with its trace printed as JSON lines (pip install -e ".[tracing]")
+    pm-advisor-chat ask --trace log --dsn ... --user PM-104 "..."
+
 --embedder must be the one the search index was built with (see
 pm-advisor-search). Users and their projects come from the sample access
 list until the Simplifier access service exists.
@@ -27,6 +30,7 @@ from pathlib import Path
 
 from pm_advisor.chat.access import CsvAccessSource
 from pm_advisor.chat.agent import DEFAULT_EFFORT, DEFAULT_MODEL, ChatService, ClaudeModel, ReplayModel
+from pm_advisor.ops.tracing import MODES, setup_tracing
 from pm_advisor.search.embed import embedder_from_env
 from pm_advisor.seed.load_manifest import DEFAULT_SAMPLE_DIR, load_manifest
 
@@ -56,7 +60,8 @@ def _ask(args) -> int:
     print(answer.text)
     if args.verbose:
         print(f"\n[{answer.status}; tools {[c['tool'] for c in answer.tool_calls]}; usage {answer.usage}; "
-              f"cost ${answer.cost_usd}]", file=sys.stderr)
+              f"cost ${answer.cost_usd}" + (f"; trace {answer.trace_id}" if answer.trace_id else "") + "]",
+              file=sys.stderr)
     return 0 if answer.status == "answered" else 1
 
 
@@ -121,6 +126,9 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--claude-model", default=DEFAULT_MODEL)
         p.add_argument("--effort", default=DEFAULT_EFFORT)
         p.add_argument("--sample-dir", type=Path)
+        p.add_argument("--trace", choices=MODES, default=os.environ.get("PM_ADVISOR_TRACE", "auto"),
+                       help="where traces go: auto (Application Insights if configured), azure, "
+                            "log (JSON lines on stdout), off")
 
     p = sub.add_parser("ask", help="ask one question as a sample user")
     common(p)
@@ -145,6 +153,7 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=_serve)
 
     args = parser.parse_args(argv)
+    setup_tracing("pm-advisor-chat", mode=args.trace)
     return args.func(args)
 
 

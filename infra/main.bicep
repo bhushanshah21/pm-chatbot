@@ -91,6 +91,9 @@ module monitoring 'modules/monitoring.bicep' = {
     location: location
     workspaceName: 'log-${base}'
     appInsightsName: 'appi-${base}'
+    publisherPrincipalIds: [
+      identities.outputs.chatbotPrincipalId
+    ]
     tags: tags
   }
 }

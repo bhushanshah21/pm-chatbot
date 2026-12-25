@@ -14,6 +14,11 @@
 Simplifier team still has to confirm: "endpoint" (their lookup endpoint,
 PM_ADVISOR_SIMPLIFIER_PM_ID_LOOKUP_PATH), "table" (a login,pm_id CSV),
 "same" (the pmId is the login), or "sample" (the sample people's emails).
+
+--trace (or PM_ADVISOR_TRACE) says where each question's trace goes:
+Application Insights when APPLICATIONINSIGHTS_CONNECTION_STRING is set
+("auto"), JSON lines on stdout ("log"), or nowhere ("off"); see
+pm_advisor.ops.tracing. Log lines carry trace=<id> either way.
 """
 
 from __future__ import annotations
@@ -31,6 +36,7 @@ from pm_advisor.access.service import AccessService
 from pm_advisor.access.simplifier import (EndpointResolver, SameAsLoginResolver, SimplifierClient, SimplifierConfig,
                                           TableResolver)
 from pm_advisor.access.store import MemorySnapshotStore, PgSnapshotStore
+from pm_advisor.ops.tracing import LOG_FORMAT, MODES, add_trace_ids_to_logs, setup_tracing
 from pm_advisor.web.app import ChatWebApp, DocRef, FolderPdfStore
 from pm_advisor.web.auth import DevSignIn, EasyAuth
 
@@ -150,8 +156,8 @@ def add_access_args(p) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    logging.basicConfig(level=os.environ.get("PM_ADVISOR_LOG_LEVEL", "INFO"),
-                        format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    add_trace_ids_to_logs()
+    logging.basicConfig(level=os.environ.get("PM_ADVISOR_LOG_LEVEL", "INFO"), format=LOG_FORMAT)
     parser = argparse.ArgumentParser(description="PM advisor chat web page (step 7)")
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("serve", help="the chat page")
@@ -166,8 +172,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--claude-model")
     p.add_argument("--embedder", choices=["auto", "azure", "openai", "fake"], default="auto")
     p.add_argument("--tz", default=os.environ.get("PM_ADVISOR_TZ", "America/Los_Angeles"))
+    p.add_argument("--trace", choices=MODES, default=os.environ.get("PM_ADVISOR_TRACE", "auto"),
+                   help="where traces go: auto (Application Insights if configured), azure, log (stdout), off")
     p.set_defaults(func=_serve)
     args = parser.parse_args(argv)
+    setup_tracing("pm-advisor-web", mode=args.trace)
     return args.func(args)
 
 

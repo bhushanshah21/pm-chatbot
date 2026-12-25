@@ -33,6 +33,7 @@ from .conftest import fresh_database
 from .extract_helpers import EditedExtractor
 from .ingest_helpers import PROJECTS_CSV, SAMPLE_DIR
 from .test_web import Clock, call, hidden
+from .tracing_helpers import all_text, by_name, memory, one, parent_of, tid
 
 PRIYA, MARCUS, HELENA = ("priya.raman@summitpeak.example", "marcus.ellery@summitpeak.example",
                          "helena.brooks@summitpeak.example")
@@ -119,6 +120,35 @@ def test_each_pm_sees_only_their_projects_and_gets_cited_answers(world):
     assert b"$1,207,000.00" in page
     _, _, page = ask(world, HELENA, A03["question"])                 # the executive sees every project
     assert b"$1,207,000.00" in page and b"You can ask about 5 projects" in page
+
+
+def test_one_question_is_one_trace_through_the_real_tools(world):
+    """The trace with the database tools: every tool call is a span under the
+    question, touching only the asker's projects, and nothing of the question
+    or the answer is on any span."""
+    page = call(world.app, "GET", "/", PRIYA)[2]
+    spans = memory()
+    status, _, page = call(world.app, "POST", "/", PRIYA, {"csrf": hidden(page, "csrf"),
+                                                          "history": hidden(page, "history"),
+                                                          "question": A01["question"]})
+    assert status == "200 OK" and b"$1,400,325.00" in page
+    done = spans.get_finished_spans()
+    root = one(done, "POST /")
+    trace = [s for s in done if tid(s) == tid(root)]
+    ask_span = one(trace, "chat.ask")
+    tools = [s for s in trace if s.name.startswith("tool ")]
+    claude = by_name(trace, "claude.create")
+    assert tools and all(parent_of(trace, s) is ask_span for s in tools + claude)
+    assert all(s.attributes["pm.tool.error"] is False for s in tools)
+    assert sum(s.attributes["pm.tool.new_sources"] for s in tools) > 0
+    touched = {p for s in tools for p in s.attributes.get("pm.tool.projects", ())}
+    assert touched and touched <= {"PRJ-2401", "PRJ-2403"}
+    assert len(claude) == ask_span.attributes["pm.claude_requests"] == ask_span.attributes["pm.rounds"] + 1
+    assert ask_span.attributes["pm.tool_calls"] == len(tools) and ask_span.attributes["pm.status"] == "answered"
+    assert one(trace, "chat.check_answer").attributes["pm.check.ok"] is True
+    assert root.attributes["pm.sources"] >= 1
+    text = all_text(trace)
+    assert A01["question"] not in text and "1,400,325" not in text
 
 
 def test_saved_lists_are_written_through_the_access_login(world):

@@ -35,6 +35,8 @@ import urllib.request
 from dataclasses import dataclass, field
 from typing import Protocol
 
+from pm_advisor.ops.tracing import SpanKind, set_attributes, span
+
 DEFAULT_TIMEOUT_S = 3.0
 LIST_KEYS = ("result", "results", "data", "value", "items", "projects", "users")
 PROJECT_FIELDS = ("projectId", "project_id", "projectNumber", "project_number", "ProjectID", "id")
@@ -118,6 +120,13 @@ class SimplifierClient:
         self.base = config.base_url if config.base_url.endswith("/") else config.base_url + "/"
 
     def _get(self, path_template: str, **params):
+        # The template, not the URL: the URL holds a login or pmId.
+        with span(f"simplifier GET {path_template}", kind=SpanKind.CLIENT,
+                  **{"http.request.method": "GET", "url.template": path_template,
+                     "server.address": urllib.parse.urlsplit(self.base).hostname}) as s:
+            return self._get_in_span(s, path_template, **params)
+
+    def _get_in_span(self, s, path_template: str, **params):
         path = path_template.format(**{k: urllib.parse.quote(str(v), safe="") for k, v in params.items()})
         url = urllib.parse.urljoin(self.base, path)
         headers = {"Accept": "application/json", **self.config.extra_headers}
@@ -129,7 +138,9 @@ class SimplifierClient:
         try:
             with self.opener.open(req, timeout=self.config.timeout_s) as resp:
                 body = resp.read(2_000_000)
+                set_attributes(s, **{"http.response.status_code": getattr(resp, "status", None)})
         except urllib.error.HTTPError as e:
+            set_attributes(s, **{"http.response.status_code": e.code})
             if e.code == 404:
                 return None
             if e.code >= 500 or e.code in (408, 429):
