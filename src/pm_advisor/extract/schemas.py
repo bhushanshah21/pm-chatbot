@@ -12,6 +12,15 @@ not converting, is what makes that check possible.
 Line tables (schedule of values, pricing schedule, change order cost
 breakdown, budget and milestones) come back as arrays of printed cells.
 
+On the wire the fields are one array, `fields`, of {field, value, page,
+quote} with `field` an enum of the type's field names; the field
+descriptions are in the user message (prompts.field_guide). One object per
+field, each with its own description, made a grammar the API refused to
+compile ("The compiled grammar is too large", first live run, Dec 24 2026).
+from_wire() turns the array back into {name: {value, page, quote}}, the
+shape the rest of the pipeline and the recorded fixtures use; a field the
+model leaves out comes back as absent ("").
+
 The schemas avoid optional and nullable properties ("" means absent), to stay
 inside the structured-output limits on union types and optional parameters.
 """
@@ -182,8 +191,15 @@ TABLES = {
 
 def output_schema(doc_type: str) -> dict:
     """The JSON schema sent as output_config.format for one document type."""
-    fields = FIELDS[doc_type]
-    props: dict = {f.name: {**CITED, "description": f.description} for f in fields}
+    names = [f.name for f in FIELDS[doc_type]]
+    cell = {
+        "type": "object",
+        "properties": {"field": {"type": "string", "enum": names}, **CITED["properties"]},
+        "required": ["field", *CITED["required"]],
+        "additionalProperties": False,
+    }
+    props: dict = {"fields": {"type": "array", "items": cell,
+                              "description": "One entry for each field in the field list, in that order."}}
     for name, (description, item) in TABLES[doc_type].items():
         props[name] = {"type": "array", "description": description, "items": item}
     props["notes"] = {"type": "string", "description": "Anything that looked wrong or unclear in the document, "
@@ -195,3 +211,35 @@ def output_schema(doc_type: str) -> dict:
         "required": list(props),
         "additionalProperties": False,
     }
+
+
+EMPTY = {"value": "", "page": 0, "quote": ""}
+
+
+def from_wire(doc_type: str, output: dict) -> dict:
+    """The model's answer ({fields: [...], tables, notes}) as {name: {value,
+    page, quote}, tables, notes}. A field given twice keeps its first entry,
+    and notes say so."""
+    out: dict = {}
+    repeated = []
+    for cell in output.get("fields") or []:
+        name = cell.get("field")
+        if name in out:
+            repeated.append(name)
+            continue
+        out[name] = {"value": cell.get("value", ""), "page": cell.get("page", 0), "quote": cell.get("quote", "")}
+    fields = {f.name: out.get(f.name, dict(EMPTY)) for f in FIELDS[doc_type]}
+    notes = output.get("notes", "")
+    if repeated:
+        extra = "The answer gave " + ", ".join(sorted(set(repeated))) + " more than once; the first was used."
+        notes = f"{notes} {extra}".strip()
+    tables = {name: output.get(name, []) for name in TABLES[doc_type]}
+    return {**fields, **tables, "notes": notes}
+
+
+def to_wire(doc_type: str, output: dict) -> dict:
+    """The inverse of from_wire, for tests and fixtures."""
+    cells = [{"field": f.name, **{k: output[f.name][k] for k in ("value", "page", "quote")}}
+             for f in FIELDS[doc_type] if f.name in output]
+    return {"fields": cells, **{name: output.get(name, []) for name in TABLES[doc_type]},
+            "notes": output.get("notes", "")}

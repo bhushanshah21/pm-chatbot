@@ -1,0 +1,14 @@
+# The documents the live eval sends to Claude on pull requests and pushes.
+# The other sample PDFs are answered from testdata/extraction-fixtures, so
+# the checks that need a contract or earlier change orders still have them.
+# Picked to cover the hard cases with few calls:
+#   project summary: budget lines and milestones
+PRJ-2403_Northgate-Logistics-Warehouse/01_project/PRJ-2403_Project-Summary.pdf
+#   article-style subcontract, 34-line schedule of values across pages
+PRJ-2403_Northgate-Logistics-Warehouse/02_contracts/SC-2403-02_Ironclad-Steel.pdf
+#   compact work order with a printed vendor ID and a unit-price schedule
+PRJ-2403_Northgate-Logistics-Warehouse/02_contracts/SC-2403-05_Northwind-Dock.pdf
+#   second approved change order in sequence: shows prior approved changes
+PRJ-2403_Northgate-Logistics-Warehouse/03_change-orders/CO-2403-002_Approved.pdf
+#   pending credit, amount printed in parentheses
+PRJ-2401_Harborview-Medical-Office/03_change-orders/CO-2401-003_Pending.pdf
