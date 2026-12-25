@@ -66,7 +66,7 @@ def server_dsn():
     initdb, pg_ctl = _pg_tool("initdb"), _pg_tool("pg_ctl")
     if not (initdb and pg_ctl):
         pytest.skip("no PM_ADVISOR_TEST_ADMIN_DSN and no initdb/pg_ctl to start a temporary server")
-    if os.geteuid() == 0:
+    if hasattr(os, "geteuid") and os.geteuid() == 0:
         pytest.skip("Postgres won't run as root; set PM_ADVISOR_TEST_ADMIN_DSN to a running server")
     data = Path(tempfile.mkdtemp(prefix="pm-advisor-pg-"))
     port = _free_port()

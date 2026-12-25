@@ -259,15 +259,18 @@ class FakeGraphServer:
                 pass
 
             def _send(self, code, body=b"", ctype="application/json", headers=()):
-                self.send_response(code)
-                for k, v in headers:
-                    self.send_header(k, v)
-                if body or code not in (204, 302):
-                    self.send_header("Content-Type", ctype)
-                    self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                if body:
-                    self.wfile.write(body)
+                try:
+                    self.send_response(code)
+                    for k, v in headers:
+                        self.send_header(k, v)
+                    if body or code not in (204, 302):
+                        self.send_header("Content-Type", ctype)
+                        self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    if body:
+                        self.wfile.write(body)
+                except ConnectionError:   # the client gave up (WinError 10053 on Windows)
+                    pass
 
             def _json(self, code, obj, headers=()):
                 self._send(code, json.dumps(obj).encode(), headers=headers)

@@ -97,7 +97,7 @@ class FakeSimplifier:
                     self.send_header("Content-Length", str(len(data)))
                     self.end_headers()
                     self.wfile.write(data)
-                except (BrokenPipeError, ConnectionResetError):
+                except ConnectionError:   # the client gave up; on Windows a timeout is WinError 10053
                     pass
 
         self._httpd = ThreadingHTTPServer(("127.0.0.1", port or self.port or 0), Handler)

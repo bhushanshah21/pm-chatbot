@@ -754,6 +754,19 @@ PG_BIN=/usr/lib/postgresql/16/bin pytest
 
 Each run creates its own database and login roles and drops them afterwards.
 
+On Windows, the `.gitattributes` file keeps Git from changing line endings in
+the sample PDFs and the migrations. A clone made on Windows before that file
+was added has rewritten them, so the sample PDFs no longer match their recorded
+hashes and every document goes to review. Check it out again once, after
+committing or stashing your work, because `reset --hard` drops uncommitted
+changes (or make a fresh clone):
+
+```bash
+git pull
+git rm -r --cached -q .
+git reset --hard
+```
+
 To load the sample into a database you keep and print the access scorecard:
 
 ```bash
