@@ -8,13 +8,17 @@ The web app (component 13, step 7) calls this. Who is asking comes from
 identify(environ): behind Azure Container Apps authentication that is a
 header the platform sets; locally a fixed dev user. Until the Simplifier
 access service maps a sign-in to a pmId, the identity is the sample user ID
-itself (PM-104). The question text is never logged.
+itself (PM-104). The question text is never logged. POST /ask is the root
+span of the question's trace (pm_advisor.ops.tracing), and the answer carries
+its "trace_id" when tracing is on.
 """
 
 from __future__ import annotations
 
 import json
 import logging
+
+from pm_advisor.ops.tracing import Status, StatusCode, current_span, fail, server_span, set_attributes
 
 log = logging.getLogger("pm_advisor.chat.web")
 
@@ -32,7 +36,17 @@ class ChatApp:
         self.service_for_request, self.identify = service_for_request, identify
 
     def __call__(self, environ, start_response):
-        status, body = self._handle(environ)
+        method, path = environ.get("REQUEST_METHOD", "GET"), environ.get("PATH_INFO", "/")
+        if path == "/health":
+            status, body = self._handle(environ)
+        else:
+            route = "/ask" if path == "/ask" else "/{other}"
+            with server_span(environ, f"{method} {route}", route=route) as s:
+                status, body = self._handle(environ)
+                code = int(status.split()[0])
+                set_attributes(s, **{"http.response.status_code": code})
+                if code >= 500:
+                    s.set_status(Status(StatusCode.ERROR, status))
         start_response(status, HEADERS)
         return [json.dumps(body).encode()]
 
@@ -47,6 +61,7 @@ class ChatApp:
         user = self.identify(environ)
         if not user:
             return "401 Unauthorized", {"error": "not signed in"}
+        set_attributes(current_span(), **{"enduser.id": user})
         if not (environ.get("CONTENT_TYPE") or "").startswith("application/json"):
             return "415 Unsupported Media Type", {"error": "send JSON"}
         try:
@@ -68,7 +83,8 @@ class ChatApp:
         try:
             with self.service_for_request() as service:
                 answer = service.ask(user, question.strip(), history)
-        except Exception:
+        except Exception as exc:
+            fail(current_span(), exc)
             log.exception("chat request failed for user=%s", user)
             return "500 Internal Server Error", {"error": "something went wrong; try again"}
         return "200 OK", answer.to_json()

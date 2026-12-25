@@ -7,7 +7,7 @@ and CI compiles and lints them on every pull request (`az bicep build`,
 | Module | What it creates |
 |---|---|
 | `network.bicep` | VNet with subnets for Container Apps, PostgreSQL and private endpoints; private DNS zones |
-| `monitoring.bicep` | Log Analytics workspace, Application Insights |
+| `monitoring.bicep` | Log Analytics workspace, Application Insights (local auth off; the chatbot identity can send traces) |
 | `identities.bicep` | Managed identities `id-<prefix>-<env>-pipeline` and `-chatbot` |
 | `storage.bicep` | Storage account and `raw-documents` container: versioned, write-once versions, no shared keys, private endpoint |
 | `servicebus.bicep` | One queue per pipeline stage (9), 5 deliveries then dead-letter, Entra-only access |

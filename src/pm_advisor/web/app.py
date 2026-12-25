@@ -22,6 +22,10 @@ Content-Security-Policy allows only this site's own CSS and script, forms carry
 a token tied to the user, and the earlier conversation travels in a hidden
 field signed for this user so a page can't feed the chatbot made-up history.
 Questions and answers are not logged.
+
+Each request except /health and /static is the root span of its trace
+(pm_advisor.ops.tracing), so a question's trace starts here and holds the
+access check, the chatbot's Claude and tool calls and the answer check.
 """
 
 from __future__ import annotations
@@ -41,6 +45,7 @@ from urllib.parse import parse_qs, quote
 from zoneinfo import ZoneInfo
 
 from pm_advisor.chat.access import MAX_AGE
+from pm_advisor.ops.tracing import Status, StatusCode, current_span, fail, server_span, set_attributes
 from pm_advisor.web.auth import Identity
 
 log = logging.getLogger("pm_advisor.web")
@@ -69,6 +74,17 @@ DENIED = {
                    "Try again in a few minutes.",
     "unmapped": "Your sign-in isn't linked to a user in Simplifier yet.",
 }
+
+
+def route_template(path: str) -> str:
+    """The path with its IDs taken out, as span names and http.route."""
+    if path in ("/", "/access/refresh", "/dev/sign-in", "/dev/sign-out"):
+        return path
+    if ROUTE_DOC.match(path):
+        return "/doc/{document_id}"
+    if ROUTE_PDF.match(path):
+        return "/pdf/{document_id}/{expires}/{signature}"
+    return "/{other}"
 
 
 def esc(value) -> str:
@@ -123,14 +139,27 @@ class ChatWebApp:
     # -- WSGI ------------------------------------------------------------------------------
 
     def __call__(self, environ, start_response):
-        try:
-            status, headers, body = self._route(environ)
-        except Exception:
-            log.exception("web request failed path=%s", environ.get("PATH_INFO"))
-            status, headers, body = self._page("500 Internal Server Error", None, "<p>Something went wrong. "
-                                               "Try again.</p>")
+        path = environ.get("PATH_INFO", "/")
+        if path == "/health" or path.startswith("/static/"):
+            status, headers, body = self._handle(environ)       # probes and files: no trace
+        else:
+            method, route = environ.get("REQUEST_METHOD", "GET"), route_template(path)
+            with server_span(environ, f"{method} {route}", route=route) as s:
+                status, headers, body = self._handle(environ)
+                code = int(status.split()[0])
+                set_attributes(s, **{"http.response.status_code": code})
+                if code >= 500:
+                    s.set_status(Status(StatusCode.ERROR, status))
         start_response(status, headers)
         return [body]
+
+    def _handle(self, environ):
+        try:
+            return self._route(environ)
+        except Exception as exc:
+            fail(current_span(), exc)
+            log.exception("web request failed path=%s", environ.get("PATH_INFO"))
+            return self._page("500 Internal Server Error", None, "<p>Something went wrong. Try again.</p>")
 
     def _route(self, environ):
         method, path = environ.get("REQUEST_METHOD", "GET"), environ.get("PATH_INFO", "/")
@@ -143,6 +172,8 @@ class ChatWebApp:
         if self.dev and path.startswith("/dev/"):
             return self._dev(environ, method, path)
         user = self.identify(environ)
+        if user is not None:
+            set_attributes(current_span(), **{"enduser.id": user.login})
         if user is None:
             return "302 Found", [("Location", self.sign_in_url), ("Cache-Control", "no-store")], b""
         if path == "/":
@@ -178,7 +209,8 @@ class ChatWebApp:
         history = [(t["q"], t["a"]) for t in turns]
         try:
             answer = self.ask(user.login, question, history)
-        except Exception:
+        except Exception as exc:
+            fail(current_span(), exc)
             log.exception("chat failed user=%s", user.login)
             return self._chat(user, turns, error="I couldn't answer that just now. Try again in a minute.",
                               keep=question)
@@ -187,6 +219,8 @@ class ChatWebApp:
                            "sources": [self._slim(s) for s in answer.sources],
                            # The page's banner already says how old the access list is, in local time.
                            "notes": [n for n in notes if not n.startswith("Your project access as of")]}])[-MAX_TURNS:]
+        set_attributes(current_span(), **{"pm.status": answer.status, "pm.sources": len(answer.sources),
+                                          "pm.history_turns": len(history)})
         log.info("web asked user=%s status=%s sources=%d", user.login, answer.status, len(answer.sources))
         return self._chat(user, turns)
 

@@ -542,7 +542,8 @@ tells Claude to use only tool results, to treat document text as data, not
 to compute new figures, and to say it couldn't find something rather than
 guess. The tools are read-only and parameterized, so a planted instruction
 in a document can't change what is read or whose data it is. Logs carry the
-user ID, the tools used and the outcome, not the question text.
+user ID, the tools used, the outcome, tokens and cost, not the question text;
+each question is also one trace (see "Tracing" below).
 
 **The eval.** `testdata/chat/questions.json` holds 63 questions, written by
 `testdata/tools/make_chat_questions.py` with every expected figure taken
@@ -649,6 +650,62 @@ questions still open with both teams.
 Tests: `tests/test_access_service.py` and `tests/test_web.py` (no database)
 and `tests/test_web_db.py` (the real chatbot with the replay model, saved
 lists in Postgres, the real sample PDFs).
+
+## Tracing: one question end to end
+
+Each question asked on the chat page (or `POST /ask` on the JSON API) is one
+OpenTelemetry trace, so one ID shows everything that happened for it:
+
+```
+POST /                       who asked, the outcome, how many sources, HTTP status
+  access.allowed             the project list: cached or fetched, from Simplifier or the saved list, its age
+    simplifier GET <path>    each Simplifier call, by endpoint template, with its HTTP status
+  chat.ask                   status, rounds, tool calls, repairs, figures checked, tokens, cost, time
+    claude.create            each Messages API call: model asked for and answered, tokens (cache reads and
+                             writes too), cost at list price, stop reason, how many tool calls it asked for
+    tool get_contract        each database tool: argument names, citations it added, projects it touched,
+                             result size, errors
+    chat.check_answer        the number and citation check: passed or not, figures, problems
+```
+
+Opening a cited PDF is its own trace (`GET /doc/{document_id}`, with
+`access.can_open` and the `user-have-access-to-project` call). `/health` and
+`/static` are not traced. A request that carries a W3C `traceparent` header
+joins the caller's trace. Every log line written inside a trace carries its
+ID: `trace=<id>` on the web page's log lines, `"trace_id"` on JsonLog lines,
+and the JSON API returns it as `trace_id`.
+
+The question text, the answer, tool argument values and document text are
+never put on a span, as in the logs; logins are, as in the logs. A failed
+span records only the exception's type; the stack trace stays in the error
+log line with the same trace ID.
+
+Where traces go, set by `--trace` or `PM_ADVISOR_TRACE`:
+
+| Mode | Sends to | Needs |
+|---|---|---|
+| `auto` (default) | Application Insights if `APPLICATIONINSIGHTS_CONNECTION_STRING` is set, otherwise nowhere | |
+| `azure` | Application Insights, signed in as the managed identity (`AZURE_CLIENT_ID`), or `az login` on a laptop | `pip install -e ".[azure]"` |
+| `log` | one JSON line per finished span on stdout, in JsonLog's shape | `pip install -e ".[tracing]"` |
+| `off` | nowhere; the spans are OpenTelemetry's no-op API | |
+
+Application Insights has local auth turned off, so `infra/main.bicep` gives
+the chatbot identity Monitoring Metrics Publisher on it. The connection
+string is the `appInsightsConnectionString` output. In Application Insights,
+Transaction search finds a question by its trace ID (operation ID), and
+`dependencies | where name == "claude.create"` sums tokens and cost per
+model with `customDimensions["pm.cost_usd"]`. The Azure exporter also sends
+Microsoft its own usage counts; set `APPLICATIONINSIGHTS_STATSBEAT_DISABLED_ALL=true`
+to stop that.
+
+```bash
+# On a laptop: the chat page with each span printed as a JSON line
+pip install -e ".[tracing]"
+pm-advisor-web serve --trace log --chatbot-dsn ... --fake-simplifier --sign-in dev --model replay
+```
+
+The tests check the trace with an in-memory exporter, no Azure connection
+(`tests/test_tracing.py` without a database, and the real tools in `tests/test_web_db.py`).
 
 ## How access works
 

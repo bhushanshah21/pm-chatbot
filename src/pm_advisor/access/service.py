@@ -25,6 +25,8 @@ How a list is decided, per the design's "Enforcing access at question time":
     user-have-access-to-project confirms the user".
 
 Logins are compared lower-cased. Nothing here logs question text.
+allowed and can_open are spans (access.allowed, access.can_open) in the
+question's trace, with each Simplifier call under them (pm_advisor.ops.tracing).
 """
 
 from __future__ import annotations
@@ -38,6 +40,7 @@ from dataclasses import dataclass
 from pm_advisor.access.simplifier import PmIdResolver, SimplifierClient, SimplifierError, SimplifierUnavailable
 from pm_advisor.access.store import Snapshot, SnapshotStore
 from pm_advisor.chat.access import MAX_AGE, AccessList
+from pm_advisor.ops.tracing import set_attributes, span
 
 log = logging.getLogger("pm_advisor.access")
 
@@ -77,14 +80,20 @@ class AccessService:
 
     def allowed(self, user_id: str) -> AccessList:
         login, now = _key(user_id), self.clock()
-        with self._lock:
-            hit = self._lists.get(login)
-        if hit and now < hit[1]:
-            return hit[0]
-        acc, reuse_for = self._fetch(login, now)
-        with self._lock:
-            self._lists[login] = (acc, now + reuse_for)
-        return acc
+        with span("access.allowed", **{"enduser.id": login}) as s:
+            with self._lock:
+                hit = self._lists.get(login)
+            cached = bool(hit and now < hit[1])
+            if cached:
+                acc = hit[0]
+            else:
+                acc, reuse_for = self._fetch(login, now)
+                with self._lock:
+                    self._lists[login] = (acc, now + reuse_for)
+            set_attributes(s, **{"pm.access.cached": cached, "pm.access.source": acc.source,
+                                 "pm.access.projects": len(acc.projects), "pm.access.problem": acc.problem,
+                                 "pm.access.age_s": int(acc.age(now).total_seconds())})
+            return acc
 
     def _fetch(self, login: str, now: dt.datetime) -> tuple[AccessList, dt.timedelta]:
         if not login:
@@ -150,6 +159,12 @@ class AccessService:
     # -- opening a cited PDF ------------------------------------------------------------
 
     def can_open(self, user_id: str, project_id: str) -> Decision:
+        with span("access.can_open", **{"enduser.id": _key(user_id), "pm.project": project_id}) as s:
+            decision = self._can_open(user_id, project_id)
+            set_attributes(s, **{"pm.access.ok": decision.ok, "pm.access.reason": decision.reason})
+            return decision
+
+    def _can_open(self, user_id: str, project_id: str) -> Decision:
         login, now = _key(user_id), self.clock()
         acc = self.allowed(login)
         if acc.problem == "unmapped":
