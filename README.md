@@ -366,6 +366,103 @@ text-embedding-3-small when the repository has the Azure OpenAI secrets
 `AZURE_OPENAI_API_KEY`) or `OPENAI_API_KEY`. A run embeds about 31,000
 tokens, well under one cent at $0.02 per million tokens.
 
+## Step 8: SharePoint sync and ops
+
+Done when a file added, renamed or deleted in a test library shows up
+correctly within minutes. On a simulated library holding the sample PDFs it
+does, end to end into what the chatbot can read:
+
+| Change in the library | What the chatbot sees | When |
+|---|---|---|
+| File added | its figures, once extracted and checked | 10 minutes after its last change (the settle time), plus one sync interval |
+| File renamed, or its folder renamed | the same document and figures, under the new path | next sync, about 30 seconds |
+| File moved to another project's folder | nothing from it, until a reviewer confirms the project | next sync |
+| File deleted | nothing from it: rows, totals and chunks gone at once | next sync |
+| New content in the same file | the old version, until the new one publishes | settle time |
+| File restored from the recycle bin | back as it was | settle time |
+
+The real library waits on the Microsoft 365 admin (an app registration, or
+the pipeline's managed identity, with `Sites.Selected` read on the one site).
+So do the other half of the done line, labeling 50 to 100 real documents
+through the review screen.
+
+| Part | Where |
+|---|---|
+| Graph client: delta query, downloads, subscriptions, retries and Retry-After | `src/pm_advisor/sync/graph.py` |
+| Sync engine: what each change means, the land stage, the nightly sweep | `src/pm_advisor/sync/engine.py` |
+| Stages after landing (2 to 4, and 6 to 9 when given an extractor and embedder) | `src/pm_advisor/sync/process.py` |
+| Notification endpoint and subscription upkeep | `src/pm_advisor/sync/webhook.py` |
+| Raw copies by SHA-256 (folder, or Blob Storage by managed identity) | `src/pm_advisor/sync/blobs.py` |
+| Simulated library and a fake Graph server for tests | `src/pm_advisor/sync/simulated.py` |
+| Dashboard, alert rules, batch runner, JSON logs | `src/pm_advisor/ops/` |
+| Schema: `ops` tables and views, `deleted` status, api views follow document status | `db/migrations/0010_sharepoint_sync.sql` |
+| Azure alerts and budget | `infra/modules/alerts.bicep` |
+
+**Files are keyed on their SharePoint item ID, not the path.** Graph's delta
+query returns no paths and, when a folder is renamed, only the folder, so
+the sync keeps every file and folder in `ops.source_items` and rebuilds
+paths from the tree. A file lands once it has been unchanged for 10 minutes
+(by SharePoint's own modified time), so a half-uploaded file is never read;
+a file that can't be read is quarantined and tried again on its next
+change. Same bytes as a live file elsewhere is a duplicate and doesn't land.
+
+**Change notifications, with a nightly sweep as the safety net.** A Graph
+notification only marks the library pending (the webhook answers at once);
+the next sync tick runs the delta query. The nightly sweep lists the whole
+library and compares it with what is known, so a missed notification, a
+lapsed subscription or an expired delta link never loses a file or keeps a
+deleted one. With no webhook yet, `--poll-minutes` runs the delta query on
+a timer instead.
+
+**What the chatbot sees now follows the document's status.** Until this step
+only `api.documents` and `api.chunks` checked that a document was published.
+Now every api business view does, so a deleted or moved file takes its
+contract, SOV lines, change orders and totals with it. The raw copy and its
+history stay for audit. A new version supersedes the old one only when it
+publishes, so figures never go missing in between.
+
+**Ops.** `pm-advisor-ops status` (or `serve`, a web page) shows documents by
+status, what waits for each stage and since when, the review backlog in
+business days, failures with their errors, sync health and backfill batches.
+`pm-advisor-ops check` runs the design's alert rules and logs each firing
+alert as a JSON line, which the Log Analytics rule in
+`infra/modules/alerts.bicep` turns into an e-mail; dead letters alert from
+Service Bus metrics directly, and a second rule fires if the check stops
+running. `pm-advisor-sync backfill` lands the first load in batches of 100
+and stops after a batch if more than 30% of it needs review, so thresholds
+can be tuned before the queue floods; running it again carries on.
+
+```bash
+# The 39 sample PDFs in a simulated library, on an empty test database:
+# backfill in batches, then a file added, renamed, moved and deleted
+pm-advisor-sync simulate --dsn postgresql://<pipeline login>@localhost/<empty test db>
+
+# Against SharePoint, once access is granted (see infra/README.md)
+pm-advisor-sync backfill --site-id <site> --library "<library>" --blob-dir /data/raw --name initial
+pm-advisor-sync run      --site-id <site> --library "<library>" --blob-dir /data/raw
+pm-advisor-sync sweep    --site-id <site> --library "<library>" --blob-dir /data/raw     # nightly
+pm-advisor-ops check     --dead-letters land=0,field-extract=0                         # every 15 minutes
+
+# The review screen, showing the landed copies
+pm-advisor-review serve --dsn ... --blob-dir /data/raw --auth-header X-MS-CLIENT-PRINCIPAL-NAME
+```
+
+Limits of this step:
+
+- **The workers run in one process.** `IngestProcessor` runs the stages
+  after landing in the sync itself. Splitting them onto the Service Bus
+  queues is for the deployment, along with the container images and the
+  Container Apps jobs (sync every 30 seconds, sweep nightly, subscription
+  renewal daily, ops check every 15 minutes).
+- **A published file moved to another project goes to review with its old
+  project kept,** because its rows still point there; the reviewer reassigns
+  or rejects it. Its figures are hidden meanwhile.
+- **Business days ignore holidays.**
+- **Not tested against real SharePoint.** The Graph client is tested against
+  a fake Graph server built from Microsoft's documented behavior; the real
+  library may differ in details (page sizes, hash fields, notification
+  timing).
+
 ## How access works
 
 ```

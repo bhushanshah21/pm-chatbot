@@ -15,6 +15,7 @@ and CI compiles and lints them on every pull request (`az bicep build`,
 | `postgres.bicep` | PostgreSQL 16 Flexible Server, private network, Entra-only sign-in, pgvector allow-listed, database `pm_advisor` |
 | `registry.bicep` | Container registry, pulls by managed identity |
 | `containerapps.bicep` | Container Apps environment on the VNet (apps come in later steps) |
+| `alerts.bicep` | Action group (`alertEmails`), dead-letter metric alert, Log Analytics rules for `pm-advisor-ops check` and for the check going quiet, optional monthly budget |
 
 ## Deploy
 
@@ -55,6 +56,31 @@ VNet (a jump box, Cloud Shell with VNet integration, or a Container Apps job).
 3. Add secrets to Key Vault when they exist (component 11 and 4): the
    Simplifier service user's token and API key, and the Microsoft Graph app
    certificate. They never go in this repository.
+
+## Connecting the SharePoint library (step 8)
+
+The sync reads one document library, read only. What the Microsoft 365
+admin does, with either kind of identity:
+
+1. **Identity.** Either grant the Graph application permission
+   `Sites.Selected` to the pipeline's managed identity
+   (`id-<prefix>-<env>-pipeline`), which needs no secret or certificate, or
+   create an app registration with `Sites.Selected` and admin consent, and
+   put its certificate (or a client secret) in Key Vault. The sync reads a
+   managed identity from `IDENTITY_ENDPOINT`, `IDENTITY_HEADER` and
+   `AZURE_CLIENT_ID`, or an app registration from `GRAPH_TENANT_ID`,
+   `GRAPH_CLIENT_ID` and `GRAPH_CLIENT_SECRET`. A certificate credential is
+   not written yet; it needs a signing library.
+2. **Site grant.** Give that identity `read` on the one site:
+   `POST https://graph.microsoft.com/v1.0/sites/{site-id}/permissions` with
+   `{"roles": ["read"], "grantedToIdentities": [{"application": {"id": "<client id>"}}]}`.
+3. **Settings for the sync:** the site ID and the library's name (or its
+   drive ID), and a public HTTPS URL for the notification endpoint
+   (`pm-advisor-sync webhook`) with a random `PM_ADVISOR_GRAPH_CLIENT_STATE`
+   secret. Without the endpoint the sync polls instead (`--poll-minutes`).
+
+Then: `pm-advisor-sync subscribe`, a backfill of the first 100 files, a look
+at the review rate and the review queue, and the rest of the backfill.
 
 ## Choices worth knowing
 

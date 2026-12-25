@@ -74,6 +74,7 @@ def main(argv=None) -> int:
             p.add_argument("--dsn", default=os.environ.get("PM_ADVISOR_REVIEW_DSN"),
                            help="the review screen's login (member of pm_review)")
             p.add_argument("--pdf-root", type=Path, help="folder with the PDFs, laid out like the library")
+            p.add_argument("--blob-dir", type=Path, help="or: the SharePoint sync's landed copies (step 8)")
     exp = sub.add_parser("export-ground-truth")
     exp.add_argument("--dsn", default=os.environ.get("PM_ADVISOR_REVIEW_DSN"))
     exp.add_argument("--out", type=Path, required=True)
@@ -102,6 +103,9 @@ def main(argv=None) -> int:
         from pm_advisor.review.store import PgReviewStore
         store = PgReviewStore(lambda: psycopg.connect(args.dsn, autocommit=True))
         pdfs = LocalPdfStore(args.pdf_root) if args.pdf_root else None
+        if args.blob_dir:
+            from pm_advisor.sync.blobs import BlobPdfStore
+            pdfs = BlobPdfStore(args.blob_dir)
     if args.dev_user and PM_CONTROLS_MANAGER not in roles.roles(args.dev_user):
         print(f"note: {args.dev_user} doesn't have the {PM_CONTROLS_MANAGER} role in {args.roles}", file=sys.stderr)
     service = ReviewService(store, roles, args.second_review_over)
