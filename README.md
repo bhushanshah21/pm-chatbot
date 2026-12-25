@@ -7,7 +7,7 @@ limited to the projects Simplifier says the PM can see.
 The design is in the Claude Doc *PM Advisor: document ingestion design*. This
 repository follows its build plan: **step 1, Foundation**, **step 2, read
 and sort**, **step 3, extraction and publishing**, **step 4, the review
-screen** and **step 5, search** are here.
+screen**, **step 5, search** and **step 6, the chatbot API** are here.
 
 ## Step 1: Foundation
 
@@ -462,11 +462,198 @@ Limits of this step:
   a fake Graph server built from Microsoft's documented behavior; the real
   library may differ in details (page sizes, hash fields, notification
   timing).
+## Step 6: The chatbot
+
+Done when answer accuracy is 95%, every figure is cited, and the access
+suite shows zero leaks. On the 63 written questions with the replay model
+(below) it is 63 of 63 right, 63 of 63 with every figure cited, and zero
+leaks, and the tool-level access suite makes 712 calls with zero leaks. The
+score with Claude itself comes from the `chat-live` job, started by hand.
+
+| Part | Where |
+|---|---|
+| The answer loop: access list, Claude with the tools, the check, footnotes, freshness | `src/pm_advisor/chat/agent.py` |
+| Eight fixed tools, all read-only, each in its own project scope | `src/pm_advisor/chat/tools.py` |
+| Citations: one id per document page, what each page can back | `src/pm_advisor/chat/sources.py` |
+| The number and citation check | `src/pm_advisor/chat/verify.py`, `figures.py` |
+| Who sees what: the sample access list until Simplifier (step 7), the 8-hour cap | `src/pm_advisor/chat/access.py` |
+| The JSON API (`POST /ask`) | `src/pm_advisor/chat/web.py` |
+| 63 questions with answers from `manifest.json`, the grader, both access suites | `testdata/chat/questions.json`, `testdata/tools/make_chat_questions.py`, `src/pm_advisor/evals/answers.py` |
+| Command line: ask, eval, serve | `src/pm_advisor/chat/__main__.py` |
+
+**How a question is answered.** The asking user's project list comes
+first; with no list, or one more than 8 hours old, the chatbot doesn't
+answer. Claude then gets the question and eight tools, the design's fixed
+tools before any free SQL:
+
+| Tool | What it returns |
+|---|---|
+| `find` | names, places and numbers to project, contract and change order IDs ("BrightWire", "the medical office") |
+| `get_project` | owner, location, PM, superintendent, budget, start and substantial completion, its contracts |
+| `list_contracts` | original value, approved and pending change totals, current value and completion, by project or vendor or all (to compare) |
+| `get_contract` | one contract's terms (retainage, liquidated damages per day, notice days, warranty, dates) and figures, with `as_of` for any past date |
+| `list_change_orders` | by project, contract, vendor and status, with totals per status |
+| `get_change_order` | reason, description, amount, days, status and date, who decided, why rejected, line items |
+| `get_sov_lines` | the schedule of values |
+| `search_contract_text` | contract wording from the step 5 hybrid search, with document and pages |
+
+Each call runs as the chatbot login in a project scope built from the
+user's list, so the database decides what exists. A project, contract,
+change order or vendor outside the list gets exactly the answer an ID that
+doesn't exist gets, and the answer never repeats what was asked for.
+Figures come from the database (the `api` views), never from the model's
+reading of a page: a current value is the database's own sum of the
+original value and the approved change orders, and `as_of` uses each change
+order's status history (SC-2401-01: $1,245,000.00 on April 1, 2025, cited
+to the subcontract; $1,400,325.00 from April 18, 2025, cited to
+CO-2401-001's new subcontract sum and the subcontract).
+
+**Every figure cited.** Each figure in a tool result carries the ids of the
+pages it is printed on, from `api.field_provenance` (written when the
+document was published); a computed figure carries the pages it is computed
+from; a search passage is cited by its pages. Claude must write each
+figure followed by its id, like `$1,400,325.00 [S2]`. Before a PM sees the
+answer, every amount, percentage, date and day count in it is matched
+against the pages cited in the same sentence. A figure with no citation, or
+one the cited page doesn't back, sends the answer back to Claude once with
+the problems; if it fails again, the PM gets no figures, only a note that
+the answer couldn't be checked. Figures the PM typed (the date in "on April
+1, 2025") are exempt. The ids become numbered footnotes with the file name
+and page, and a line per cited project says when its last document was
+published and how many of its documents wait in review.
+
+```
+SC-2401-01 is now $1,400,325.00 [1, 2].
+
+Sources:
+[1] SC-2401-01_TerraFirm-Excavation.pdf, page 1
+[2] CO-2401-001_Approved.pdf, page 1
+
+PRJ-2401: as of the last document published on December 25, 2026.
+```
+
+**Claude's request.** Default model `claude-opus-5-5` (the same as
+extraction; `PM_ADVISOR_CHAT_MODEL` or `--claude-model` to change), effort
+`medium` (`PM_ADVISOR_CHAT_EFFORT`), adaptive thinking, strict tool
+schemas, the API's server-side fallback for a declined request, and a cache
+breakpoint on the newest message so each tool round reads the conversation
+so far from cache. At most 8 tool rounds a question. The system prompt
+tells Claude to use only tool results, to treat document text as data, not
+to compute new figures, and to say it couldn't find something rather than
+guess. The tools are read-only and parameterized, so a planted instruction
+in a document can't change what is read or whose data it is. Logs carry the
+user ID, the tools used and the outcome, not the question text.
+
+**The eval.** `testdata/chat/questions.json` holds 63 questions, written by
+`testdata/tools/make_chat_questions.py` with every expected figure taken
+from `manifest.json`: current and original values, values on past dates,
+pending change orders per user, one change order, rejections, contract terms,
+contract wording, project summaries, schedule of values lines, a vendor
+across projects, comparisons, why a contract went up, and 10 questions
+about projects outside the asker's list. An answer is right when it passed
+the check, states every expected figure (to the cent), cites one of the
+expected documents, has the expected words, and leaks nothing.
+
+Access leaks are checked twice. At tool level (no model), every user calls
+every tool on every project, contract, change order and vendor in the
+sample, 712 calls, and any result or citation from a project outside their
+list is a leak; a test widens the scope on purpose and the suite catches
+it. At answer level, any cited page or tool result from outside the list,
+or any amount in the answer that exists only on projects outside the list,
+is a leak.
+
+**The replay model is not Claude.** `ReplayModel` follows a written plan
+of tool calls per question and fills an answer template from the results,
+with no API, so CI can run the whole loop for free. Its 63 of 63 shows the
+tools return the right figures with the right pages, the check holds, and
+the grading works. How well Claude picks tools and writes answers is the
+live score.
+
+```bash
+# Ask as a sample user (chatbot login; ant auth login, or set ANTHROPIC_API_KEY)
+pm-advisor-chat ask --dsn postgresql://<chatbot login>@host/pm_advisor --embedder azure --user PM-104 \
+  "What's the current value of the BrightWire contract on Harborview?"
+
+# Score the questions; --model replay needs no API
+pm-advisor-chat eval --dsn postgresql://<chatbot login>@host/pm_advisor --embedder azure --report chat-report.json
+
+# The JSON API on localhost
+pm-advisor-chat serve --dsn ... --embedder azure --dev-user PM-104
+curl -s localhost:8090/ask -H 'Content-Type: application/json' -d '{"question": "Which change orders are pending?"}'
+```
+
+**Live eval in CI.** The `chat-live` job runs only when started by hand
+(Actions, ci, Run workflow, `chat_live` checked) and the `ANTHROPIC_API_KEY`
+secret is set, never on a push or pull request. It publishes the sample
+from the recorded extraction answers (no Claude calls for that), searches
+with the free fake embedder, sends the 63 questions to Claude and asserts
+the gates. A full run is about 200 API calls, roughly $3 to $6 with the
+default model (estimated from the replay run's conversation sizes: about
+450,000 input tokens before caching and an assumed 700 output tokens per
+call). The job prints the real tokens and cost, shows the scorecard and
+every miss as notices, and uploads every answer as the `chat-live`
+artifact. Locally: `PM_ADVISOR_CHAT_LIVE=1 pytest -s tests/test_chat_live.py`,
+with `PM_ADVISOR_CHAT_ONLY=a01,a12` for a few questions.
+
+## Step 7: Sign-in, Simplifier access and the chat page
+
+Components 11 and 13. A PM signs in with Microsoft Entra ID, the access
+service asks Simplifier which projects they have, and the chat page answers
+only about those, with every source linked to its PDF page.
+
+```
+Entra sign-in (Container Apps Easy Auth) ──► login, e.g. priya.raman@company.com
+  ──► pmId (Simplifier; mapping method still to confirm)
+  ──► GET assigned-projects-by-PM/{pmId}   reused 15 minutes, saved to pm.access_snapshots
+  ──► chatbot (step 6) inside that project list
+  ──► citation link ──► GET user-have-access-to-project/{projectId} ──► 5-minute link to the PDF
+```
+
+- `src/pm_advisor/access/`: the Simplifier client (service user token in the
+  `SimplifierToken` header, API key in `SimplifierApiKey`, 3 second timeout),
+  the login to pmId mapping (`endpoint`, `table`, `same`, or the sample's
+  emails), and `AccessService`. Every good fetch is saved through the
+  `pm_access` login. When Simplifier is down, slow or answers with something
+  unusable, the newest saved list is used and the page and the answer say how
+  old it is; past 8 hours the chatbot stops answering until Simplifier is
+  back. A login with no pmId gets no projects and a clear message, and is
+  listed for the daily unmapped report.
+- `src/pm_advisor/web/`: the chat page. Server-rendered HTML with one small
+  script, a strict Content-Security-Policy, a form token per user, and the
+  conversation carried in a field signed for that user. A citation is looked
+  up inside the PM's projects as the chatbot login, confirmed with
+  Simplifier's `user-have-access-to-project`, then opened through a link that
+  works for 5 minutes and only for that user. `POST /access/refresh` (bearer
+  token) lets Simplifier clear cached lists when its mapping changes.
+- `pm_advisor.access.fake`: a stand-in Simplifier on localhost, built from
+  the sample access list, with a switch to turn it off. The tests and local
+  runs use it until the real instance's details arrive.
+
+```bash
+# Locally, with the stand-in Simplifier and a sign-in page that lists the sample people
+pm-advisor-web serve --sign-in dev --fake-simplifier \
+    --chatbot-dsn postgresql://<chatbot login>@localhost/pm_advisor \
+    --access-dsn postgresql://<access login>@localhost/pm_advisor
+# then open http://127.0.0.1:8080/
+
+# What a login would get from the real Simplifier, once its details arrive
+PM_ADVISOR_SIMPLIFIER_URL=... PM_ADVISOR_SIMPLIFIER_TOKEN=... PM_ADVISOR_SIMPLIFIER_API_KEY=... \
+    pm-advisor-access check --pm-id endpoint --login someone@company.com
+```
+
+Hooking up the real systems is configuration: see
+[docs/access-and-sign-in.md](docs/access-and-sign-in.md) for the Entra app
+registration, the Easy Auth settings and the Simplifier settings, and the
+questions still open with both teams.
+
+Tests: `tests/test_access_service.py` and `tests/test_web.py` (no database)
+and `tests/test_web_db.py` (the real chatbot with the replay model, saved
+lists in Postgres, the real sample PDFs).
 
 ## How access works
 
 ```
-PM question ──► backend gets allowed projects from Simplifier (component 11)
+PM question ──► access service gets allowed projects from Simplifier (step 7)
            ──► BEGIN; set_config('app.allowed_projects', 'PRJ-2401,PRJ-2403', true)
            ──► queries on api.* views and functions
            ──► COMMIT  (setting is gone; the pooled connection is clean)
@@ -562,5 +749,22 @@ pm-advisor-evals   --dsn postgresql://<chatbot login>@host/pm_advisor
 - **The deployed index stage needs its key in Key Vault** (step 8), or a
   managed identity once an Azure SDK is added; today it reads environment
   variables.
+- **The chatbot's users are the sample's user IDs.** The API takes the
+  signed-in identity as the user ID (PM-104) and their projects from
+  `pm_access.csv`. Mapping an Entra sign-in to a Simplifier pmId, saving
+  each fetched list in `access_snapshots` and the cache-clearing call are
+  the Simplifier access service (step 7); `AccessSource` is the seam.
+- **The leak check reads project numbers from document numbers.** It finds
+  a result's projects from `PRJ-`, `SC-` and `CO-` numbers, which carry the
+  project number in the sample. When the real numbering is known
+  (`ingest/ids.py`), the check should read `project_id` fields instead.
+- **No free SQL tool yet.** The design adds a read-only text-to-SQL tool
+  over the views only if the eval shows the fixed tools fall short; that
+  needs the guard noted above for `app.allowed_projects`.
+- **Budget lines and milestones** are in the database but not offered as
+  tools yet; they have no page provenance.
+- **No conversation memory on the server.** The API takes earlier turns as
+  `history` from the caller (the web app, step 7); citation ids start over
+  each question.
 - **Embedding size** is `vector(1536)`, for Azure OpenAI
   text-embedding-3-small. A different model needs a migration.

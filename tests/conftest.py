@@ -18,6 +18,7 @@ import shutil
 import socket
 import subprocess
 import tempfile
+import time
 from contextlib import contextmanager
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
@@ -110,9 +111,23 @@ def fresh_database(server_dsn):
         yield dsns
     finally:
         with psycopg.connect(server_dsn, autocommit=True) as admin:
-            admin.execute(sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(sql.Identifier(dbname)))
+            _drop_database(admin, dbname)
             for user, _ in logins.values():
                 admin.execute(sql.SQL("DROP ROLE IF EXISTS {}").format(sql.Identifier(user)))
+
+
+def _drop_database(admin, dbname: str) -> None:
+    """DROP ... WITH (FORCE) ends other sessions, but a non-superuser admin (like
+    Azure's, and CI's second run) may only end its own. A test login's session
+    can still be closing when a module's fixture tears down, so wait for those
+    to finish (up to 10 seconds) before dropping."""
+    for _ in range(50):
+        left = admin.execute("SELECT count(*) FROM pg_stat_activity WHERE datname = %s AND pid <> pg_backend_pid()",
+                             (dbname,)).fetchone()[0]
+        if not left:
+            break
+        time.sleep(0.2)
+    admin.execute(sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(sql.Identifier(dbname)))
 
 
 @pytest.fixture(scope="session")
