@@ -10,9 +10,11 @@ requires-python = ">=3.11"
 dependencies = ["psycopg[binary]>=3.1", "pdfplumber>=0.11", "anthropic>=2.23,<3", "opentelemetry-api>=1.27"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "opentelemetry-sdk>=1.27"]
+dev = ["pytest>=8", "opentelemetry-sdk>=1.27", "opentelemetry-exporter-otlp-proto-http>=1.27"]
 # Traces as JSON lines on stdout (PM_ADVISOR_TRACE=log).
 tracing = ["opentelemetry-sdk>=1.27"]
+# Traces to Langfuse over OpenTelemetry (PM_ADVISOR_TRACE=langfuse).
+langfuse = ["opentelemetry-sdk>=1.27", "opentelemetry-exporter-otlp-proto-http>=1.27"]
 # Traces to Application Insights, signed in as the managed identity (PM_ADVISOR_TRACE=azure or auto).
 azure = ["opentelemetry-sdk>=1.27", "azure-monitor-opentelemetry-exporter>=1.0.0b30", "azure-identity>=1.17"]
 

@@ -56,6 +56,9 @@ pm-advisor-demo --admin-dsn postgresql://postgres:postgres@127.0.0.1:5443/postgr
 # See each question's trace in this window, as JSON lines
 pm-advisor-demo --admin-dsn postgresql://postgres:postgres@127.0.0.1:5443/postgres --trace log
 
+# Or in Langfuse (see "Traces in Langfuse" below)
+pm-advisor-demo --admin-dsn postgresql://postgres:postgres@127.0.0.1:5443/postgres --trace langfuse
+
 # Remove the demo database and its logins
 pm-advisor-demo down --admin-dsn postgresql://postgres:postgres@127.0.0.1:5443/postgres
 ```
@@ -73,6 +76,54 @@ to Application Insights instead (`APPLICATIONINSIGHTS_CONNECTION_STRING`, and
 `pip install -e ".[azure]"`). The default, `auto`, does that only when the
 connection string is set, and otherwise traces nothing. `$env:PM_ADVISOR_TRACE`
 sets the same thing.
+
+**Traces in Langfuse.** `--trace langfuse` sends the same traces to
+[Langfuse](https://langfuse.com) over OpenTelemetry, signed in with a Langfuse
+project's API keys. To run Langfuse on your own machine with Docker Desktop
+(it needs ports 3000 and a few others that Langfuse's compose file lists):
+
+```powershell
+# Once, in a folder outside this repository: Langfuse's own Docker Compose setup.
+# Its guide first writes a .env file of random secrets ("Create the secrets",
+# run in Git Bash or WSL): https://langfuse.com/self-hosting/deployment/docker-compose
+git clone https://github.com/langfuse/langfuse.git
+cd langfuse
+docker compose up -d
+# Langfuse is up at http://localhost:3000 after 2 to 3 minutes
+```
+
+Open http://localhost:3000, sign up (the account lives in your local
+Langfuse), make an organization and a project, then create a key pair under
+the project's Settings, API Keys. Then, back in this repository:
+
+```powershell
+$env:LANGFUSE_PUBLIC_KEY = "pk-lf-..."
+$env:LANGFUSE_SECRET_KEY = "sk-lf-..."
+pm-advisor-demo --admin-dsn postgresql://postgres:postgres@127.0.0.1:5443/postgres --trace langfuse
+```
+
+At start the demo checks that Langfuse answers and takes the keys, and
+prints the link to the project's traces, or a warning saying what's wrong.
+For Langfuse Cloud instead, also set `$env:LANGFUSE_BASE_URL` to
+`https://cloud.langfuse.com` (or `https://us.cloud.langfuse.com`); the
+traces then leave your machine. `pm-advisor-web serve` and `pm-advisor-chat`
+take `--trace langfuse` with the same variables. `pip install -e ".[dev]"`
+includes the exporter it needs (or `.[langfuse]` on its own).
+
+What Langfuse shows: each question as one trace, listed as `POST /`, with
+the PM's login as its user, and as a timeline under it the access check and
+Simplifier calls, every tool call (with the projects it touched), every
+Claude call as a generation with its model, tokens and cost, and the number
+and citation check, each with its timing. Page loads and PDF opens are traces
+of their own (`GET /`, `GET /doc/{document_id}`).
+
+What it doesn't show, because no trace carries it: the question, the answer,
+the tool arguments or any document text, so Langfuse's Input and Output
+columns stay empty and its evaluations that read them have nothing to work
+on. Conversations aren't grouped as sessions either, since the server keeps
+no conversation. In free mode the Claude calls are the stand-in model's
+(model `replay`, no tokens or cost); in live mode the cost is the list price
+the chatbot works out for each call.
 
 `--db-port 5443` is a shorter way to say the same admin connection (user and
 password `postgres`, as in `docker-compose.yml`), and
@@ -762,6 +813,7 @@ Where traces go, set by `--trace` or `PM_ADVISOR_TRACE`:
 |---|---|---|
 | `auto` (default) | Application Insights if `APPLICATIONINSIGHTS_CONNECTION_STRING` is set, otherwise nowhere | |
 | `azure` | Application Insights, signed in as the managed identity (`AZURE_CLIENT_ID`), or `az login` on a laptop | `pip install -e ".[azure]"` |
+| `langfuse` | Langfuse's OpenTelemetry endpoint, `<LANGFUSE_BASE_URL>/api/public/otel/v1/traces` (default `http://localhost:3000`) | `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`; `pip install -e ".[langfuse]"` |
 | `log` | one JSON line per finished span on stdout, in JsonLog's shape | `pip install -e ".[tracing]"` |
 | `off` | nowhere; the spans are OpenTelemetry's no-op API | |
 

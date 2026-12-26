@@ -9,6 +9,10 @@
     # Each question's trace (access check, tool calls, Claude calls, the answer check) as JSON lines here
     pm-advisor-demo --admin-dsn ... --trace log
 
+    # The same traces in a Langfuse running locally (README: "Traces in Langfuse")
+    $env:LANGFUSE_PUBLIC_KEY = "pk-lf-..."; $env:LANGFUSE_SECRET_KEY = "sk-lf-..."
+    pm-advisor-demo --admin-dsn ... --trace langfuse
+
     # Remove the demo database and its logins
     pm-advisor-demo down --admin-dsn ...
 
@@ -22,7 +26,9 @@ postgres, as in docker-compose.yml).
 
 --trace (or PM_ADVISOR_TRACE) works as for pm-advisor-web serve: "log" prints
 every span of a question as one JSON line on this terminal, all with that
-question's trace ID; "azure" sends them to Application Insights
+question's trace ID; "langfuse" sends them to Langfuse (LANGFUSE_PUBLIC_KEY,
+LANGFUSE_SECRET_KEY and LANGFUSE_BASE_URL, which defaults to the local
+http://localhost:3000); "azure" sends them to Application Insights
 (APPLICATIONINSIGHTS_CONNECTION_STRING, pip install -e ".[azure]"); "auto"
 (the default) does that only when the connection string is set; "off" sends
 nothing. The question and answer text are never on a span.
@@ -84,6 +90,7 @@ def _up(args) -> int:
     embedder = choose_embedder(args.mode, args.embedder)
     tracing = setup_tracing("pm-advisor-demo", mode=args.trace)
     args.trace_to = _trace_destination(args.trace) if tracing else None
+    args.langfuse = check_langfuse() if args.trace_to == "langfuse" else None
     if args.mode == "live" and not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
         print("Note: live mode calls Claude, and ANTHROPIC_API_KEY isn't set. Set it first "
               "($env:ANTHROPIC_API_KEY = \"...\" in PowerShell), or answers will fail.", file=sys.stderr)
@@ -112,9 +119,35 @@ def _up(args) -> int:
 
 
 def _trace_destination(mode: str) -> str:
-    if mode == "log":
-        return "log"
+    if mode in ("log", "langfuse"):
+        return mode
     return "azure"          # auto with a connection string, or azure
+
+
+def check_langfuse(env=None, timeout: float = 5.0) -> tuple[str, str | None]:
+    """Ask Langfuse whether it is up and takes the keys, before any question is
+    asked: (the page that lists the traces, or the base URL; a problem or None)."""
+    import json
+    import urllib.error
+    import urllib.request
+
+    from pm_advisor.ops.tracing import langfuse_auth, langfuse_base_url
+
+    base = langfuse_base_url(env)
+    try:
+        req = urllib.request.Request(base + "/api/public/projects", headers={"Authorization": langfuse_auth(env)})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = json.loads(r.read() or b"{}").get("data") or []
+    except urllib.error.HTTPError as exc:
+        if exc.code in (401, 403):
+            return base, (f"Langfuse at {base} doesn't accept LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY; "
+                          "copy a key pair from the project's Settings, API Keys")
+        return base, f"Langfuse at {base} answered HTTP {exc.code}"
+    except (OSError, ValueError) as exc:
+        return base, (f"Langfuse isn't answering at {base} ({getattr(exc, 'reason', exc)}). Start it (README, "
+                      "\"Traces in Langfuse\"); until then the traces are dropped")
+    project = data[0].get("id") if data and isinstance(data[0], dict) else None
+    return (f"{base}/project/{project}/traces" if project else base), None
 
 
 def _summary(args, db, demo, url, dsn) -> None:
@@ -148,6 +181,13 @@ def _summary(args, db, demo, url, dsn) -> None:
         print("the page request, the access check, each tool call and Claude call (tokens and cost), and")
         print("the answer check. In free mode the Claude calls are the stand-in model's, with no tokens.")
         print("Lines can take up to 5 seconds to appear. The question and answer text are never in them.")
+    elif args.trace_to == "langfuse":
+        page, problem = args.langfuse
+        print(f"\nTracing: each question goes to Langfuse as one trace (the POST / ones): {page}")
+        print("Each Claude call is a generation there, with its model, tokens and cost (none in free mode,")
+        print("where a stand-in model answers). The question and answer text are not sent.")
+        if problem:
+            print(f"Warning: {problem}.")
     elif args.trace_to == "azure":
         print("\nTracing: each question goes to Application Insights as one trace.")
     else:
@@ -190,8 +230,9 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--port", type=int, default=8080)
             p.add_argument("--no-browser", action="store_true", help="don't open the browser")
             p.add_argument("--trace", choices=MODES, default=os.environ.get("PM_ADVISOR_TRACE", "auto"),
-                           help="where each question's trace goes: log (JSON lines here), azure (Application "
-                                "Insights), auto (Application Insights if configured), off")
+                           help="where each question's trace goes: log (JSON lines here), langfuse (LANGFUSE_* "
+                                "variables), azure (Application Insights), auto (Application Insights if "
+                                "configured), off")
     args = parser.parse_args(argv)
     from pm_advisor.search.embed import EmbeddingError
     try:

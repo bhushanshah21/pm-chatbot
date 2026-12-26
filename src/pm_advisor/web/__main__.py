@@ -17,7 +17,8 @@ PM_ADVISOR_SIMPLIFIER_PM_ID_LOOKUP_PATH), "table" (a login,pm_id CSV),
 
 --trace (or PM_ADVISOR_TRACE) says where each question's trace goes:
 Application Insights when APPLICATIONINSIGHTS_CONNECTION_STRING is set
-("auto"), JSON lines on stdout ("log"), or nowhere ("off"); see
+("auto"), Langfuse ("langfuse", with LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY
+and LANGFUSE_BASE_URL), JSON lines on stdout ("log"), or nowhere ("off"); see
 pm_advisor.ops.tracing. Log lines carry trace=<id> either way.
 """
 
@@ -173,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--embedder", choices=["auto", "azure", "openai", "fake"], default="auto")
     p.add_argument("--tz", default=os.environ.get("PM_ADVISOR_TZ", "America/Los_Angeles"))
     p.add_argument("--trace", choices=MODES, default=os.environ.get("PM_ADVISOR_TRACE", "auto"),
-                   help="where traces go: auto (Application Insights if configured), azure, log (stdout), off")
+                   help="where traces go: auto (Application Insights if configured), azure, langfuse, log (stdout), off")
     p.set_defaults(func=_serve)
     args = parser.parse_args(argv)
     setup_tracing("pm-advisor-web", mode=args.trace)
