@@ -404,6 +404,7 @@ class ChatService:
             one: dict = {}
             _add_usage(one, resp)
             model = getattr(resp, "model", None)
+            cost = cost_usd(model or requested, one)
             set_attributes(s, **{
                 "gen_ai.response.model": model, "gen_ai.response.id": getattr(resp, "id", None),
                 "gen_ai.response.finish_reasons": [resp.stop_reason] if resp.stop_reason else None,
@@ -412,7 +413,9 @@ class ChatService:
                 "gen_ai.usage.cache_read.input_tokens": one.get("cache_read_input_tokens", 0),
                 "gen_ai.usage.cache_creation.input_tokens": one.get("cache_creation_input_tokens", 0),
                 "pm.tool_uses": sum(1 for b in resp.content if getattr(b, "type", None) == "tool_use"),
-                "pm.cost_usd": cost_usd(model or requested, one)})
+                "pm.cost_usd": cost,
+                # The same figure under the name Langfuse reads a generation's cost from.
+                "gen_ai.usage.cost": cost})
             return resp
 
     def _run(self, tools: Tools, block, round_no: int = 0) -> dict:

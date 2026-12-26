@@ -30,6 +30,8 @@ from pm_advisor.demo import __main__ as cli
 from pm_advisor.demo.local import (FREE_NOTICE, FREE_ONLY, LIVE_NOTICE, READY, DemoError, build_app, database_state,
                                    login_name, setup, teardown)
 
+from .langfuse_helpers import PUBLIC, SECRET, FakeLangfuse
+
 PRIYA = "priya.raman@summitpeak.example"
 DANA = "dana.whitfield@summitpeak.example"
 
@@ -200,18 +202,21 @@ def test_down_removes_the_database_and_logins(server_dsn, name, capsys):
     assert "no demo database" in capsys.readouterr().out
 
 
-@pytest.mark.skipif(os.name == "nt", reason="stops the demo with a POSIX SIGTERM")
-def test_trace_log_prints_each_question_as_one_trace(server_dsn, name, tmp_path):
-    """The command itself with --trace log: one question is one trace of JSON
-    lines on the terminal, from the page request down to each tool call."""
+QUESTION = "What's the current value of the TerraFirm contract on Harborview?"
+TRACE_ENV = ("PM_ADVISOR_TRACE", "APPLICATIONINSIGHTS_CONNECTION_STRING", "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY",
+             "LANGFUSE_BASE_URL", "LANGFUSE_HOST")
+
+
+def run_demo_and_ask(server_dsn, name, out, extra_args, extra_env=None) -> str:
+    """Start the command itself, ask Priya's TerraFirm question over HTTP, stop
+    it as Ctrl+C would (so the last spans are written), and return its output."""
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
-    out = tmp_path / "demo.out"
-    env = {k: v for k, v in os.environ.items() if k not in ("PM_ADVISOR_TRACE", "APPLICATIONINSIGHTS_CONNECTION_STRING")}
+    env = {k: v for k, v in os.environ.items() if k not in TRACE_ENV} | (extra_env or {})
     with out.open("w") as fh:
         proc = subprocess.Popen([sys.executable, "-m", "pm_advisor.demo", "--admin-dsn", server_dsn,
-                                 "--database", name, "--port", str(port), "--no-browser", "--trace", "log"],
+                                 "--database", name, "--port", str(port), "--no-browser", *extra_args],
                                 stdout=fh, stderr=subprocess.STDOUT, env=env)
     try:
         browser = Browser.__new__(Browser)
@@ -225,20 +230,70 @@ def test_trace_log_prints_each_question_as_one_trace(server_dsn, name, tmp_path)
             except OSError:
                 time.sleep(0.5)
         browser.sign_in(PRIYA)
-        question = "What's the current value of the TerraFirm contract on Harborview?"
-        browser.ask(question)
+        browser.ask(QUESTION)
         assert "$1,400,325.00" in browser.answers()[0]
     finally:
-        proc.send_signal(signal.SIGTERM)                    # ends it like Ctrl+C: the last spans are written on the way out
+        proc.send_signal(signal.SIGTERM)                    # ends it like Ctrl+C
         proc.wait(timeout=30)
     text = out.read_text()
-    assert "Tracing: each question prints its spans here" in text and "Stopped." in text
-    spans = [json.loads(line) for line in text.splitlines() if line.startswith('{"ts"')]
-    root = next(s for s in spans if s["name"] == "POST /" and s.get("pm.status") == "answered")
+    assert "Stopped." in text, text
+    return text
+
+
+def assert_one_question_trace(spans: list[dict], attrs) -> None:
+    root = next(s for s in spans if s["name"] == "POST /" and attrs(s).get("pm.status") == "answered")
     trace = [s for s in spans if s["trace_id"] == root["trace_id"]]
     names = {s["name"] for s in trace}
     assert {"POST /", "access.allowed", "chat.ask", "claude.create", "tool find", "tool get_contract",
             "chat.check_answer"} <= names
     ask = next(s for s in trace if s["name"] == "chat.ask")
-    assert ask["pm.status"] == "answered" and ask["pm.tools"] == ["find", "get_contract"]
-    assert question not in text and "1,400,325" not in json.dumps(spans)
+    assert attrs(ask)["pm.status"] == "answered" and attrs(ask)["pm.tools"] == ["find", "get_contract"]
+    assert QUESTION not in json.dumps(spans) and "1,400,325" not in json.dumps(spans)
+
+
+@pytest.mark.skipif(os.name == "nt", reason="stops the demo with a POSIX SIGTERM")
+def test_trace_log_prints_each_question_as_one_trace(server_dsn, name, tmp_path):
+    """The command itself with --trace log: one question is one trace of JSON
+    lines on the terminal, from the page request down to each tool call."""
+    text = run_demo_and_ask(server_dsn, name, tmp_path / "demo.out", ["--trace", "log"])
+    assert "Tracing: each question prints its spans here" in text
+    spans = [json.loads(line) for line in text.splitlines() if line.startswith('{"ts"')]
+    assert_one_question_trace(spans, lambda s: s)
+    assert QUESTION not in text
+
+
+@pytest.mark.skipif(os.name == "nt", reason="stops the demo with a POSIX SIGTERM")
+def test_trace_langfuse_sends_each_question_to_langfuse(server_dsn, name, tmp_path):
+    """--trace langfuse: the same trace goes to Langfuse's OpenTelemetry endpoint
+    with the project's keys; each Claude call carries what makes it a generation
+    there, the asker is the trace's user, and no question or answer text is sent."""
+    fake = FakeLangfuse().start()
+    try:
+        text = run_demo_and_ask(server_dsn, name, tmp_path / "demo.out", ["--trace", "langfuse"],
+                                {"LANGFUSE_PUBLIC_KEY": PUBLIC, "LANGFUSE_SECRET_KEY": SECRET,
+                                 "LANGFUSE_BASE_URL": fake.url})
+    finally:
+        fake.stop()
+    assert f"Tracing: each question goes to Langfuse as one trace (the POST / ones): {fake.url}/project/" in text
+    assert "Warning" not in text
+    assert fake.batches and all(h.get("x-langfuse-ingestion-version") == "4" for h in fake.headers)
+    spans = fake.spans()
+    assert_one_question_trace(spans, lambda s: s["attributes"])
+    root = next(s for s in spans if s["name"] == "POST /" and s["attributes"].get("pm.status") == "answered")
+    assert root["attributes"]["user.id"] == PRIYA and root["resource"]["service.name"] == "pm-advisor-demo"
+    claude = [s["attributes"] for s in spans if s["name"] == "claude.create" and s["trace_id"] == root["trace_id"]]
+    assert claude and all(a["gen_ai.operation.name"] == "chat" and a["gen_ai.request.model"] == "replay"
+                          and a["gen_ai.usage.input_tokens"] == 0 for a in claude)
+
+
+def test_wrong_langfuse_keys_are_flagged_at_start(server_dsn):
+    fake = FakeLangfuse().start()
+    try:
+        page, problem = cli.check_langfuse({"LANGFUSE_PUBLIC_KEY": PUBLIC, "LANGFUSE_SECRET_KEY": "sk-lf-wrong",
+                                            "LANGFUSE_BASE_URL": fake.url})
+        assert page == fake.url and "doesn't accept" in problem
+        page, problem = cli.check_langfuse({"LANGFUSE_PUBLIC_KEY": PUBLIC, "LANGFUSE_SECRET_KEY": SECRET,
+                                            "LANGFUSE_BASE_URL": fake.url + "/"})
+        assert page == f"{fake.url}/project/demo-project/traces" and problem is None
+    finally:
+        fake.stop()

@@ -28,6 +28,14 @@ Where spans go (PM_ADVISOR_TRACE or setup_tracing(mode=...)):
          exporter signs in as the app's managed identity (AZURE_CLIENT_ID), which
          needs Monitoring Metrics Publisher on it (infra/modules/monitoring.bicep).
          Needs the "azure" extra: pip install -e ".[azure]"
+  langfuse
+         Langfuse, over OpenTelemetry (OTLP over HTTP) to
+         <LANGFUSE_BASE_URL>/api/public/otel/v1/traces, signed in with the
+         project's LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY. LANGFUSE_BASE_URL
+         (or LANGFUSE_HOST) defaults to http://localhost:3000, a local Langfuse.
+         Each Claude call shows there as a generation with its model, tokens and
+         cost; the question and answer text are not sent, as everywhere else.
+         Needs the "langfuse" extra (also in "dev").
   log    one JSON line per finished span on stdout, the shape of ops.logs.JsonLog
          (a laptop, or Log Analytics without Application Insights). Needs the
          "tracing" extra.
@@ -40,6 +48,7 @@ is imported. Tests install an in-memory exporter (tests/test_tracing.py).
 from __future__ import annotations
 
 import atexit
+import base64
 import datetime as dt
 import json
 import logging
@@ -55,7 +64,9 @@ __all__ = ["SpanKind", "Status", "StatusCode", "add_trace_ids_to_logs", "clean",
            "fail", "server_span", "set_attributes", "setup_tracing", "span", "span_record", "tracer"]
 
 TRACER_NAME = "pm_advisor"
-MODES = ("auto", "azure", "log", "off")
+MODES = ("auto", "azure", "langfuse", "log", "off")
+LANGFUSE_LOCAL = "http://localhost:3000"
+EXTRA = {"azure": "azure", "langfuse": "langfuse"}
 
 _configured: dict = {}
 
@@ -182,7 +193,7 @@ def setup_tracing(service_name: str, mode: str | None = None, env=None, stream=N
         from opentelemetry.sdk.trace.export import BatchSpanProcessor
     except ImportError:
         raise SystemExit(f"PM_ADVISOR_TRACE={mode} needs the OpenTelemetry SDK: "
-                         f"pip install -e \".[{'azure' if mode == 'azure' else 'tracing'}]\"") from None
+                         f"pip install -e \".[{EXTRA.get(mode, 'tracing')}]\"") from None
     resource = Resource.create({"service.name": service_name, "service.namespace": "pm-advisor",
                                 "deployment.environment": env.get("PM_ADVISOR_ENVIRONMENT", "dev")})
     provider = TracerProvider(resource=resource)
@@ -191,12 +202,42 @@ def setup_tracing(service_name: str, mode: str | None = None, env=None, stream=N
             raise SystemExit("PM_ADVISOR_TRACE=azure needs APPLICATIONINSIGHTS_CONNECTION_STRING "
                              "(the appInsightsConnectionString output of infra/main.bicep)")
         provider.add_span_processor(BatchSpanProcessor(_azure_exporter(connection, env)))
+    elif mode == "langfuse":
+        provider.add_span_processor(BatchSpanProcessor(langfuse_exporter(env)))
     else:
         provider.add_span_processor(BatchSpanProcessor(JsonLineSpanExporter(stream)))
     trace.set_tracer_provider(provider)
     _configured["provider"] = provider
     atexit.register(provider.shutdown)
     return provider
+
+
+def langfuse_base_url(env=None) -> str:
+    env = os.environ if env is None else env
+    return (env.get("LANGFUSE_BASE_URL") or env.get("LANGFUSE_HOST") or LANGFUSE_LOCAL).strip().rstrip("/")
+
+
+def langfuse_auth(env=None) -> str:
+    """The Basic credentials Langfuse takes for a project's key pair."""
+    env = os.environ if env is None else env
+    public, secret = env.get("LANGFUSE_PUBLIC_KEY", "").strip(), env.get("LANGFUSE_SECRET_KEY", "").strip()
+    if not (public and secret):
+        raise SystemExit("PM_ADVISOR_TRACE=langfuse needs LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY, the "
+                         "project's API keys (Langfuse: Settings, API Keys)")
+    return "Basic " + base64.b64encode(f"{public}:{secret}".encode()).decode()
+
+
+def langfuse_exporter(env=None):
+    """Spans to Langfuse's OpenTelemetry endpoint. The x-langfuse-ingestion-version
+    header asks a current Langfuse to show them at once rather than within minutes."""
+    env = os.environ if env is None else env
+    auth = langfuse_auth(env)
+    try:
+        from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+    except ImportError:
+        raise SystemExit('PM_ADVISOR_TRACE=langfuse needs the OTLP exporter: pip install -e ".[langfuse]"') from None
+    return OTLPSpanExporter(endpoint=f"{langfuse_base_url(env)}/api/public/otel/v1/traces", timeout=10,
+                            headers={"Authorization": auth, "x-langfuse-ingestion-version": "4"})
 
 
 def _azure_exporter(connection: str, env):

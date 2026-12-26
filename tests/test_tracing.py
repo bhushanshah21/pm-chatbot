@@ -6,6 +6,7 @@ in-memory exporter; the stand-in Simplifier is a real HTTP server on localhost.
 The same trace with the real tools on the database is in test_web_db.py.
 """
 
+import base64
 import datetime as dt
 import io
 import json
@@ -293,3 +294,44 @@ def test_the_azure_exporter_signs_in_as_the_managed_identity(monkeypatch):
     exporter = tracing._azure_exporter("InstrumentationKey=00000000-0000-0000-0000-000000000000;"
                                        "IngestionEndpoint=https://example.invalid/", env)
     assert isinstance(exporter._credential, ManagedIdentityCredential)
+
+
+def test_langfuse_settings():
+    """The keys are required; the server is a local Langfuse unless LANGFUSE_BASE_URL or LANGFUSE_HOST says
+    otherwise. That the endpoint takes them is the stand-in Langfuse test below."""
+    with pytest.raises(SystemExit, match="LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY"):
+        tracing.langfuse_exporter({"LANGFUSE_PUBLIC_KEY": "pk-lf-1"})
+    keys = {"LANGFUSE_PUBLIC_KEY": "pk-lf-1", "LANGFUSE_SECRET_KEY": " sk-lf-2 "}
+    assert tracing.langfuse_auth(keys) == "Basic " + base64.b64encode(b"pk-lf-1:sk-lf-2").decode()
+    assert tracing.langfuse_base_url(keys) == "http://localhost:3000"
+    assert tracing.langfuse_base_url({"LANGFUSE_HOST": "https://cloud.langfuse.com/"}) == "https://cloud.langfuse.com"
+    assert tracing.langfuse_base_url({"LANGFUSE_BASE_URL": "https://us.cloud.langfuse.com",
+                                      "LANGFUSE_HOST": "x"}) == "https://us.cloud.langfuse.com"
+
+
+def test_langfuse_gets_a_questions_spans_with_model_tokens_cost_and_user(world, spans):
+    """A question's spans through the Langfuse exporter to a stand-in Langfuse:
+    each Claude call carries the gen_ai attributes Langfuse turns into a
+    generation (model, tokens, cost), the asker is the trace's user, and the
+    question text is not sent."""
+    from .langfuse_helpers import PUBLIC, SECRET, FakeLangfuse
+
+    status, _, _ = ask_page(world)
+    assert status == "200 OK"
+    root, trace = question_trace(spans)
+    fake = FakeLangfuse().start()
+    try:
+        exporter = tracing.langfuse_exporter({"LANGFUSE_PUBLIC_KEY": PUBLIC, "LANGFUSE_SECRET_KEY": SECRET,
+                                              "LANGFUSE_BASE_URL": fake.url})
+        assert exporter.export(trace).name == "SUCCESS"
+        got = fake.spans()
+    finally:
+        fake.stop()
+    assert len(got) == len(trace)
+    sent_root = next(s for s in got if s["name"] == "POST /")
+    assert sent_root["attributes"]["user.id"] == PRIYA and sent_root["parent_id"] is None
+    claude = [s["attributes"] for s in got if s["name"] == "claude.create"]
+    assert [a["gen_ai.usage.input_tokens"] for a in claude] == [1200, 300]
+    assert all(a["gen_ai.operation.name"] == "chat" and a["gen_ai.response.model"] == MODEL
+               and a["gen_ai.usage.cost"] == a["pm.cost_usd"] > 0 for a in claude)
+    assert "Zebra-7731" not in json.dumps(got)

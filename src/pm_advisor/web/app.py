@@ -177,7 +177,8 @@ class ChatWebApp:
             return self._dev(environ, method, path)
         user = self.identify(environ)
         if user is not None:
-            set_attributes(current_span(), **{"enduser.id": user.login})
+            # user.id too: the name Langfuse lists people under.
+            set_attributes(current_span(), **{"enduser.id": user.login, "user.id": user.login})
         if user is None:
             return "302 Found", [("Location", self.sign_in_url), ("Cache-Control", "no-store")], b""
         if path == "/":
