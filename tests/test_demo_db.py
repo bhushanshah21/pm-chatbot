@@ -8,9 +8,16 @@ pm_advisor_demo database someone keeps on the same server.
 
 import html
 import http.cookiejar
+import json
+import os
 import re
 import secrets
+import signal
+import socket
+import subprocess
+import sys
 import threading
+import time
 import urllib.parse
 import urllib.request
 from wsgiref.simple_server import WSGIRequestHandler, make_server
@@ -191,3 +198,47 @@ def test_down_removes_the_database_and_logins(server_dsn, name, capsys):
         assert admin.execute("SELECT count(*) FROM pg_roles WHERE rolname = ANY(%s)", (logins,)).fetchone()[0] == 0
     assert cli.main(["down", "--admin-dsn", server_dsn, "--database", name]) == 0
     assert "no demo database" in capsys.readouterr().out
+
+
+@pytest.mark.skipif(os.name == "nt", reason="stops the demo with a POSIX SIGTERM")
+def test_trace_log_prints_each_question_as_one_trace(server_dsn, name, tmp_path):
+    """The command itself with --trace log: one question is one trace of JSON
+    lines on the terminal, from the page request down to each tool call."""
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    out = tmp_path / "demo.out"
+    env = {k: v for k, v in os.environ.items() if k not in ("PM_ADVISOR_TRACE", "APPLICATIONINSIGHTS_CONNECTION_STRING")}
+    with out.open("w") as fh:
+        proc = subprocess.Popen([sys.executable, "-m", "pm_advisor.demo", "--admin-dsn", server_dsn,
+                                 "--database", name, "--port", str(port), "--no-browser", "--trace", "log"],
+                                stdout=fh, stderr=subprocess.STDOUT, env=env)
+    try:
+        browser = Browser.__new__(Browser)
+        browser.base = f"http://127.0.0.1:{port}"
+        browser.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        for _ in range(240):
+            assert proc.poll() is None, out.read_text()
+            try:
+                browser.get("/health")
+                break
+            except OSError:
+                time.sleep(0.5)
+        browser.sign_in(PRIYA)
+        question = "What's the current value of the TerraFirm contract on Harborview?"
+        browser.ask(question)
+        assert "$1,400,325.00" in browser.answers()[0]
+    finally:
+        proc.send_signal(signal.SIGTERM)                    # ends it like Ctrl+C: the last spans are written on the way out
+        proc.wait(timeout=30)
+    text = out.read_text()
+    assert "Tracing: each question prints its spans here" in text and "Stopped." in text
+    spans = [json.loads(line) for line in text.splitlines() if line.startswith('{"ts"')]
+    root = next(s for s in spans if s["name"] == "POST /" and s.get("pm.status") == "answered")
+    trace = [s for s in spans if s["trace_id"] == root["trace_id"]]
+    names = {s["name"] for s in trace}
+    assert {"POST /", "access.allowed", "chat.ask", "claude.create", "tool find", "tool get_contract",
+            "chat.check_answer"} <= names
+    ask = next(s for s in trace if s["name"] == "chat.ask")
+    assert ask["pm.status"] == "answered" and ask["pm.tools"] == ["find", "get_contract"]
+    assert question not in text and "1,400,325" not in json.dumps(spans)

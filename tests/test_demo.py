@@ -53,3 +53,16 @@ def test_a_server_that_is_not_there_gets_a_hint(capsys):
 def test_the_demo_database_name_is_checked():
     with pytest.raises(DemoError, match="lower case"):
         setup("postgresql://postgres@127.0.0.1:1/postgres", name="Robert'); DROP", say=lambda _: None)
+
+
+def test_trace_takes_the_web_page_modes(monkeypatch):
+    seen = {}
+    monkeypatch.setattr(cli, "_up", lambda args: seen.setdefault("trace", args.trace) and 0)
+    monkeypatch.delenv("PM_ADVISOR_TRACE", raising=False)
+    cli.main(["--trace", "log"])
+    assert seen.pop("trace") == "log"
+    monkeypatch.setenv("PM_ADVISOR_TRACE", "off")
+    cli.main([])
+    assert seen.pop("trace") == "off"
+    with pytest.raises(SystemExit):
+        cli.main(["--trace", "loud"])

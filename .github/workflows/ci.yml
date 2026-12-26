@@ -47,7 +47,7 @@ jobs:
         # end over HTTP: no Claude call, no paid service. tests/test_demo_db.py
         # covers the same in detail.
         run: |
-          pm-advisor-demo --admin-dsn "$PM_ADVISOR_TEST_ADMIN_DSN" --no-browser --port 8080 > demo.log 2>&1 &
+          pm-advisor-demo --admin-dsn "$PM_ADVISOR_TEST_ADMIN_DSN" --no-browser --port 8080 --trace log > demo.log 2>&1 &
           python - <<'PY'
           import html, http.cookiejar, re, time, urllib.parse, urllib.request
           base = "http://127.0.0.1:8080"
@@ -67,8 +67,10 @@ jobs:
           assert "$1,400,325.00" in page, page
           print("answered:", question)
           PY
-          kill %1
+          kill %1           # stops like Ctrl+C, so the last spans are written on the way out
+          wait %1 || true
           cat demo.log
+          grep -q '"name": "chat.ask"' demo.log      # --trace log printed the question's trace
           pm-advisor-demo down --admin-dsn "$PM_ADVISOR_TEST_ADMIN_DSN"
       - name: Tests as a non-superuser admin, like the Azure Flexible Server admin
         run: |

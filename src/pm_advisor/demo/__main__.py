@@ -6,6 +6,9 @@
     # Live: Claude answers any question (ANTHROPIC_API_KEY); OpenAI embeddings if OPENAI_API_KEY is set
     pm-advisor-demo --admin-dsn ... --mode live
 
+    # Each question's trace (access check, tool calls, Claude calls, the answer check) as JSON lines here
+    pm-advisor-demo --admin-dsn ... --trace log
+
     # Remove the demo database and its logins
     pm-advisor-demo down --admin-dsn ...
 
@@ -16,6 +19,13 @@ search index, and opens the chat page with a sign-in page listing the sample
 people. The admin connection can also come from PM_ADVISOR_DEMO_ADMIN_DSN,
 or just the port from --db-port or PM_ADVISOR_DB_PORT (user and password
 postgres, as in docker-compose.yml).
+
+--trace (or PM_ADVISOR_TRACE) works as for pm-advisor-web serve: "log" prints
+every span of a question as one JSON line on this terminal, all with that
+question's trace ID; "azure" sends them to Application Insights
+(APPLICATIONINSIGHTS_CONNECTION_STRING, pip install -e ".[azure]"); "auto"
+(the default) does that only when the connection string is set; "off" sends
+nothing. The question and answer text are never on a span.
 """
 
 from __future__ import annotations
@@ -23,11 +33,13 @@ from __future__ import annotations
 import argparse
 import logging
 import os
+import signal
 import sys
 import webbrowser
 from wsgiref.simple_server import WSGIRequestHandler, make_server
 
 from pm_advisor.demo.local import DEFAULT_NAME, DemoError, build_app, describe_server, setup, teardown
+from pm_advisor.ops.tracing import LOG_FORMAT, MODES, add_trace_ids_to_logs, setup_tracing
 
 LOCAL = ("127.0.0.1", "localhost", "::1")
 
@@ -56,6 +68,10 @@ def choose_embedder(mode: str, kind: str):
     return embedder_from_env(kind)
 
 
+def _stop(signum, frame):
+    raise KeyboardInterrupt
+
+
 class _Quiet(WSGIRequestHandler):
     def log_message(self, fmt, *a):
         pass
@@ -66,6 +82,8 @@ def _up(args) -> int:
     if args.host not in LOCAL:
         raise DemoError("the demo lets anyone pick who they are, so it only listens on localhost")
     embedder = choose_embedder(args.mode, args.embedder)
+    tracing = setup_tracing("pm-advisor-demo", mode=args.trace)
+    args.trace_to = _trace_destination(args.trace) if tracing else None
     if args.mode == "live" and not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
         print("Note: live mode calls Claude, and ANTHROPIC_API_KEY isn't set. Set it first "
               "($env:ANTHROPIC_API_KEY = \"...\" in PowerShell), or answers will fail.", file=sys.stderr)
@@ -81,6 +99,7 @@ def _up(args) -> int:
         _summary(args, db, demo, url, dsn)
         if not args.no_browser:
             webbrowser.open(url + "dev/sign-in")
+        signal.signal(signal.SIGTERM, _stop)          # a stop from outside ends it like Ctrl+C
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
@@ -90,6 +109,12 @@ def _up(args) -> int:
     print(f"\nStopped. The demo database {db.name} is still there: add --reuse next time to start faster, "
           f"or run 'pm-advisor-demo down' to remove it.")
     return 0
+
+
+def _trace_destination(mode: str) -> str:
+    if mode == "log":
+        return "log"
+    return "azure"          # auto with a connection string, or azure
 
 
 def _summary(args, db, demo, url, dsn) -> None:
@@ -118,6 +143,15 @@ def _summary(args, db, demo, url, dsn) -> None:
         print("that free mode can't answer it. Run with --mode live to ask Claude anything.")
     else:
         print("Ask anything about the person's projects; the sample questions are on the page to start with.")
+    if args.trace_to == "log":
+        print("\nTracing: each question prints its spans here as JSON lines, one trace ID per question:")
+        print("the page request, the access check, each tool call and Claude call (tokens and cost), and")
+        print("the answer check. In free mode the Claude calls are the stand-in model's, with no tokens.")
+        print("Lines can take up to 5 seconds to appear. The question and answer text are never in them.")
+    elif args.trace_to == "azure":
+        print("\nTracing: each question goes to Application Insights as one trace.")
+    else:
+        print("\nTracing is off; add --trace log to see each question's steps here.")
     print("\nPress Ctrl+C to stop.")
     print(line, flush=True)
 
@@ -128,7 +162,8 @@ def _down(args) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    logging.basicConfig(level=os.environ.get("PM_ADVISOR_LOG_LEVEL", "WARNING"), format="%(levelname)s %(message)s")
+    add_trace_ids_to_logs()
+    logging.basicConfig(level=os.environ.get("PM_ADVISOR_LOG_LEVEL", "WARNING"), format=LOG_FORMAT)
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv or argv[0] not in ("up", "down", "-h", "--help"):
         argv.insert(0, "up")
@@ -154,6 +189,9 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--host", default="127.0.0.1")
             p.add_argument("--port", type=int, default=8080)
             p.add_argument("--no-browser", action="store_true", help="don't open the browser")
+            p.add_argument("--trace", choices=MODES, default=os.environ.get("PM_ADVISOR_TRACE", "auto"),
+                           help="where each question's trace goes: log (JSON lines here), azure (Application "
+                                "Insights), auto (Application Insights if configured), off")
     args = parser.parse_args(argv)
     from pm_advisor.search.embed import EmbeddingError
     try:

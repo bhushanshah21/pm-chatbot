@@ -53,16 +53,33 @@ pm-advisor-demo --admin-dsn postgresql://postgres:postgres@127.0.0.1:5443/postgr
 # Next time, start faster on the same data
 pm-advisor-demo --admin-dsn postgresql://postgres:postgres@127.0.0.1:5443/postgres --reuse
 
+# See each question's trace in this window, as JSON lines
+pm-advisor-demo --admin-dsn postgresql://postgres:postgres@127.0.0.1:5443/postgres --trace log
+
 # Remove the demo database and its logins
 pm-advisor-demo down --admin-dsn postgresql://postgres:postgres@127.0.0.1:5443/postgres
 ```
+
+**Tracing.** With `--trace log`, each question prints its spans in the
+demo's terminal as JSON lines, all with the question's trace ID: the page
+request, the access check and Simplifier calls, every tool call (which
+projects it touched, how many sources it added), every Claude call with its
+tokens and cost, and the number and citation check (see "Tracing: one
+question end to end" below). In free mode the Claude calls are the stand-in
+model's, so they carry no tokens or cost. A line can take up to 5 seconds to
+appear, and the question and answer text are never in it. `pip install -e
+".[dev]"` already includes what `log` needs. `--trace azure` sends the traces
+to Application Insights instead (`APPLICATIONINSIGHTS_CONNECTION_STRING`, and
+`pip install -e ".[azure]"`). The default, `auto`, does that only when the
+connection string is set, and otherwise traces nothing. `$env:PM_ADVISOR_TRACE`
+sets the same thing.
 
 `--db-port 5443` is a shorter way to say the same admin connection (user and
 password `postgres`, as in `docker-compose.yml`), and
 `$env:PM_ADVISOR_DEMO_ADMIN_DSN` saves typing it each time. The admin login
 needs to be allowed to create databases and roles. Other settings: `--port`
 for the chat page (default 8080), `--database` for another demo database
-name, `--no-browser`, and `--claude-model`. Press Ctrl+C to stop.
+name, `--no-browser`, `--claude-model` and `--trace`. Press Ctrl+C to stop.
 
 The review screen with its three planted errors is still its own demo,
 `pm-advisor-review demo` (step 4): in this one every sample PDF passes its
